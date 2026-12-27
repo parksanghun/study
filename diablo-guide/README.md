@@ -30,3 +30,9 @@ npx wrangler pages deploy dist --project-name=diablo-guide --branch=preview-rede
 ```
 
 이 명령은 검토용 preview 브랜치에만 배포합니다. 운영 도메인은 검증 및 별도 발행 승인 전까지 변경하지 않습니다.
+
+## 스킬 트리 시뮬레이터
+
+`#skills` 메뉴에서 8개 직업의 240개 기술을 조작할 수 있습니다. 게임 원본 데이터의 3탭·6행·3열, 요구 레벨·선행 연결을 적용합니다. 최대 하드포인트 20, 99레벨+퀘스트 12점=110, 레벨별 투자 한도를 검증합니다. 직업별 저장, 좌/우 클릭, 터치 +/- 버튼, 예시 빌드와 공유 링크를 지원합니다.
+
+데이터: [blizzhackers/d2data](https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758) skills/skilldesc의 사실값과 [한국어 직업별 기술 목록](https://d2rdrops.com/ko/wiki/classes/warlock/)을 대조했습니다. 원본 게임 아트 대신 자체 제작 아이콘을 사용합니다.
