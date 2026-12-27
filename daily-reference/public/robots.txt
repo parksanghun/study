@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://lifetips.date/sitemap.xml
