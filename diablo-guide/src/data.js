@@ -1,0 +1,260 @@
+const source='https://d2r.org/';
+export const items=[
+{id:'grief',n:'고뇌',en:'Grief',alias:'슬픔 페이즈 고뇌 슴딘',cat:'룬워드',slot:'무기',img:'grief',why:'슴딘의 직접 피해와 라탭 회복을 높이는 핵심 무기.',rolls:['피해 +340~400 (390~400 우선)','공격 속도 +30~40% (40 선호)'],use:'슴딘 · 질딘 · 야만용사',url:source+'runewords/grief'},
+{id:'seta',n:'세이크리드 타아지',en:'Sacred Targe',alias:'세타 4다이아 4솟',cat:'룬워드 재료',slot:'방패',img:'seta',why:'45올레 4소켓에 다이아 4개를 넣으면 모든 저항 121.',rolls:['기본 모든 저항 +45','4소켓 · 비에테 일반 방패'],use:'슴딘 · 성기사',url:source+'data/items/sacred-targe'},
+{id:'gface',n:'길리엄의 얼굴',en:"Guillaume’s Face",alias:'길뚜 길리엄 기욤',cat:'세트',slot:'투구',img:'helm',why:'강타 확률 35% · 패힛 30%를 한 부위에서 확보.',rolls:['강타 35%','타격 회복 속도 30%'],use:'슴딘 · 근접 캐릭터',url:source+'data/sets/orphans-call'},
+{id:'guardian',n:'수호천사',en:'Guardian Angel',alias:'팔라교복 가디언 엔젤',cat:'유니크',slot:'갑옷',img:'guardian',why:'최대 모든 저항 +15%로 95저항 세팅의 핵심.',rolls:['최대 모든 저항 +15%','막기 확률 +20% · 막기 속도 30%'],use:'횃불 · 우버 3바바 슴딘',url:source+'data/uniques/guardian-angel'},
+{id:'dracul',n:'드라쿨의 손아귀',en:"Dracul’s Grasp",alias:'뱀파장 드라큘 장갑',cat:'유니크',slot:'장갑',img:'dracul',why:'타격 시 라탭 및 상처 악화로 보스에서 회복·재생 억제.',rolls:['Life Tap 발동 5%','Open Wounds 25% · 힘 10~15'],use:'슴딘 · 근접 보스 세팅',url:source+'data/uniques/draculs-grasp'},
+{id:'stone',n:'보호자의 돌',en:"Protector’s Stone",alias:'물깎 주얼 거대주얼',cat:'주얼',slot:'소켓',img:'stone',why:'적 물리 저항을 깎아 보스 직접 피해를 증가.',rolls:['적 물리 피해 저항 -5~-10%','피해 증가 30~50%'],use:'슴딘 · 물리 활아마',url:source+'data/uniques/protectors-stone'},
+{id:'sunder',n:'새로워진 뼈의 분쇄',en:'Renewed Bone Break',alias:'물파참 뼈의분쇄 물깎참',cat:'참',slot:'인벤토리',img:'sunder',why:'물깎형은 피해 저항 감소가 핵심. 받는 물리 피해 10% 증가에 주의.',rolls:['적 물리 저항 -10% 우선','생명력 +50~65','FHR 18~24% 또는 모든 능력치 +7~8'],use:'슴딘 · 물리 빌드',url:source+'data/uniques/renewed-bone-break'},
+{id:'thunder',n:'감시자의 천둥',en:"Guardian’s Thunder",alias:'라깎 번개깎 라이트닝 주얼',cat:'주얼',slot:'소켓',img:'thunder',why:'번개 계열 빌드의 속성 피해와 저항 감소.',rolls:['번개 기술 피해 +5~10%','적의 번개 저항 -5~-10%'],use:'자벨마 · 체라소서',url:source+'data/uniques/guardians-thunder'},
+{id:'torch',n:'지옥불 횃불',en:'Hellfire Torch',alias:'팔라 횃불 성기사 횃불',cat:'참',slot:'인벤토리',img:null,why:'직업 기술 +3, 모든 능력치와 모든 저항. 우버 전용은 저항 우선.',rolls:['능력치 +10~20','모든 저항 +10~20','직업 기술 +3'],use:'전 직업',url:source+'data/uniques/hellfire-torch'},
+{id:'opalvein',n:'오팔맥',en:'Opalvein',alias:'오팔 맥 번개 화염 마법 링',cat:'유니크',slot:'반지',img:null,why:'속성/마법 또는 물리 피해 옵션을 빌드에 맞춰 선택.',rolls:['속성·마법 기술 피해 +3~5% 또는 물리 피해 증가 20~40%','모든 저항 6~8','처치 시 생명력/마나 회복 각 1~3'],use:'속성 캐스터 · 물리 빌드',url:'https://m.inven.co.kr/diablo2/item/detail.php?code=3017104'}
+];
+export const builds=[
+{id:'smite-p8',n:'8인방 횃불·우버 3바바 슴딘',en:'P8 Uber Smiter',alias:'풀방 팔라딘 성기사',cls:'성기사',type:'보스',img:'smite',patch:'시즌 16 · 3.4',state:'설계안 / P8 미실측',desc:'95 최대저항과 고뇌 직접 피해, 적 물리 저항 감소로 장기 보스전에 대응.',gear:['grief','seta','gface','guardian','dracul','stone','sunder'],stats:[['최대 원소 저항','95%'],['막기','75%'],['강타 확률','60%'],['누적 저항','320+']],skills:['강타(Smite) 20','신성한 방패(Holy Shield) 20','광신(Fanaticism) 20','화염·냉기·번개 저항 각각 10','95레벨 인내 9, 구원 1, 선행 6'],notes:'8인방 솔로 사례는 강화 이전 영상이며 현 시즌 동일 세팅은 미실측. 생명력 3,500+ 목표, 저인원부터 단계별 확인.',source:['https://www.youtube.com/watch?v=91cFbGfTw6o','https://news.blizzard.com/en-us/article/24261478/diablo-ii-resurrected-ladder-season-14-has-concluded']},
+{id:'smite-p1',n:'횃불·우버 3바바 안정형 슴딘',en:'Uber Smiter P1',alias:'1인방 횃불 슴딘 가성비',cls:'성기사',type:'보스',img:'helm',patch:'시즌 16 · 3.4',state:'데이터 기반 추천',desc:'저항 중심 세타 다이아작과 뱀파장으로 안정적인 라탭 유지.',gear:['grief','seta','gface','guardian','dracul'],stats:[['최대 원소 저항','95%'],['막기','75%'],['강타 확률','60%'],['누적 저항','295/320']],skills:['강타 20','신성한 방패 20','광신 20','화염·냉기·번개 저항 10씩','구원 1, 나머지 인내'],notes:'1인방 기준. 보스별 실제 저항과 버프 유지 확인.',source:['https://d2r.org/mechanics/smite']},
+{id:'warlock-bane',n:'재앙 활 악마술사',en:'Hex: Bane Warlock',alias:'데몬 크로스보우 안개 악술 워락',cls:'악마술사',type:'사냥',img:'fanat',patch:'시즌 16 · 3.4',state:'데이터 기반 추천',desc:'빠른 데몬 크로스보우 안개를 사용하는 마법 사냥형. 강력한 고급 물리 베이스와는 프레임을 비교.',gear:[],stats:[['무기','안개'],['베이스','Demon Crossbow'],['패캐','75 목표'],['관통','100%']],skills:['재앙(Hex: Bane) 20','거울상 칼날(Mirrored Blades) 20','Consume 20','세부 투자량은 레벨에 맞춰 조정'],notes:'일반 사냥 중심이며 모든 상황에서 콜로서스 크로스보우보다 강하다는 보장은 없음.',source:['https://d2r.org/data/skills/hex-bane','https://d2r.org/mechanics/mirrored-blades']},
+{id:'bow-amazon',n:'물리 활아마 영원 세팅',en:'Eternity Bow Amazon',alias:'아마존 그랜드 메이트런 신뢰 용병',cls:'아마존',type:'사냥',img:null,patch:'시즌 16 · 3.4',state:'비교 후보',desc:'+3 그랜드 메이트런 보우 영원과 신뢰 용병 조합 후보. 신뢰·윈드포스 대비 실측 검증 필요.',gear:['stone'],stats:[['베이스','GMB'],['영원 소켓','5'],['용병','Faith'],['공속','95 목표']],skills:['다발 사격 · 속사 · 유도 화살','관통·치명타 보완'],notes:'영원은 시즌 16 신규 확장 래더/오프라인 활 제작 가능. 스탠 제작은 확인 후 진행.',source:['https://d2r.org/runewords/eternity']}
+];
+export const runewords=[
+{n:'고뇌',en:'Grief',cat:'무기',r:'Eth Tir Lo Mal Ral',k:'에드 티르 로 말 랄',base:'5소켓 페이즈 블레이드(Phase Blade)',note:'추가 피해 +390~400 우선. 무기 기본 증뎀이 슴질에 적용되는 것으로 혼동 금지.',url:source+'runewords/grief',img:'grief'},
+{n:'치료',en:'Cure',cat:'용병 투구',r:'Shael Io Tal',k:'샤엘 이오 탈',base:'3소켓 에테 본 비지즈(Bone Visage) / 데몬헤드(Demonhead)',note:'정화 오라는 베이스와 무관. 용병 힘 요구치 확인.',url:source+'runewords/cure'},
+{n:'망명',en:'Exile',cat:'방패',r:'Vex Ohm Ist Dol',k:'벡스 오움 이스트 돌',base:'4소켓 에테 45올레 세이크리드 타아지',note:'15% 라탭과 방어력이 장점. 4다이아 세타 대비 저항 76 손실 보충.',url:source+'runewords/exile',img:'seta'},
+{n:'안개',en:'Mist',cat:'무기',r:'Cham Shael Gul Thul Ith',k:'참 샤엘 굴 주울 아이드',base:'5소켓 데몬 크로스보우(Demon Crossbow)',note:'재앙 악마술사 사냥형. 빠른 프레임과 실제 피해 비교.',url:source+'runewords/mist'},
+{n:'영원',en:'Eternity',cat:'무기',r:'Amn Ber Ist Sol Sur',k:'앰 베르 이스트 솔 수르',base:'5소켓 +3 그랜드 메이트런 보우(GMB)',note:'현재 래더/오프라인 활 허용. 모드별 제작 가능 여부 반드시 확인.',url:source+'runewords/eternity'},
+{n:'배신',en:'Treachery',cat:'갑옷',r:'Shael Thul Lem',k:'샤엘 주울 렘',base:'3소켓 일반 갑옷',note:'15레벨 흐리기 사전 발동 (+60 저항, 15% DR).',url:source+'runewords/treachery',img:'guardian'}
+];
+export const faq=[
+{q:'악의 소굴을 버스 받았는데 왜 퀘스트 완료가 안 될까?',en:'Den of Evil',tags:'퀘스트 악의 소굴 버스',a:'퀘스트 미완료 캐릭터가 소굴 안 몬스터를 최소 한 마리 처치해야 완료 조건이 충족될 수 있다. 내 캐릭터로 새 방을 만들고 한 마리 직접 처치 후 파티원이 나머지를 정리하게 한다.',url:'https://us.forums.blizzard.com/en/d2r/t/tips-sharingmostly-for-new-players/89988'},
+{q:'횃불 19/20과 20/19 중 어떤 게 좋을까?',en:'Hellfire Torch',tags:'횃불 저항 능력치',a:'우버용 슴딘은 저항이 목표에 못 미치면 19/20, 선고 상태에서도 목표 저항이 충족되면 20/19. 차이는 매우 작아서 가격도 고려.',url:source+'data/uniques/hellfire-torch'},
+{q:'물파참에서 가장 중요한 옵션 3개는?',en:'Renewed Bone Break',tags:'물파참 물깎 생명력 패힛',a:'슴딘은 물깎 -10%, 생명력 50+, FHR 18%+ (이미 패힛 목표를 달성했으면 모든 능력치). 받는 물리 피해 증가를 감수할 필요가 있는지 확인.',url:source+'data/uniques/renewed-bone-break'},
+{q:'탄크레드 부츠는 어디에서 파밍할까?',en:"Tancred’s Hobnails",tags:'탄크 연대기 카우 도박',a:'일반 노멀 카우킹이 좋은 후보지만 공포화·이벤트 여부에 따라 드롭 테이블이 달라진다. 확률은 현행 조건 확인 후 표기. 저레벨 Boots 도박도 대안.',url:'https://d2rdrops.com/wiki/set-items/tancreds-hobnails/'},
+{q:'안식에 접어듬 옵션은 무슨 의미일까?',en:'Slain Monsters Rest in Peace',tags:'안식 시체 폭발 니흘라탁',a:'해당 효과를 가진 캐릭터가 처치한 몬스터의 시체를 부활·시체폭발 등에 사용할 수 없게 한다. 죽일 때 적용되며 드롭은 그대로.',url:'https://www.theamazonbasin.com/wiki/index.php/Slain_Monsters_Rest_in_Peace'}
+];
+export const bosses=[
+{n:'횃불 · 우버 트리스트럼',en:'Uber Tristram',img:'baal',res:'누적 원소 저항 320+',desc:'메피스토 먼저 유인·분리. 선고 -125 대응, 라탭과 상처 악화 유지. 8인방 추가 보상 근거 없음.',url:source+'data/areas/uber-tristram'},
+{n:'탈릭',en:'Talic',img:'talic',res:'화염 저항 95% · 물리 50%',desc:'소용돌이·화염 공격. 기본 처치 순서 1순위. 왜성 등 보스별 생존 장비.',url:source+'data/monsters/talic-colossal1'},
+{n:'마도크',en:'Madawc',img:'madawc',res:'번개 저항 95% · 물리 30%',desc:'원거리 투척·번개. 마지막이면 감시자의 천둥/빛 중 하나.',url:source+'data/monsters/madawc-colossal2'},
+{n:'콜릭',en:'Korlic',img:'korlic',res:'냉기 저항 95% · 물리 66%',desc:'도약·눈보라. 마지막이면 보호자의 돌/서리 중 하나.',url:source+'data/monsters/korlic-colossal3'}
+];
+export const runeN='El Eld Tir Nef Eth Ith Tal Ral Ort Thul Amn Sol Shael Dol Hel Io Lum Ko Fal Lem Pul Um Mal Ist Gul Vex Ohm Lo Sur Ber Jah Cham Zod'.split(' ');
+export const runeK='엘 엘드 티르 네프 에드 아이드 탈 랄 오르트 주울 앰 솔 샤엘 돌 헬 이오 룸 코 팔 렘 풀 우움 말 이스트 굴 벡스 오움 로 수르 베르 자 참 조드'.split(' ');
+export const hrv=[...Array(14).fill(.0008),.0016,.0016,.01,.01,.01,.02,.04,.06,.1,.16,.25,.5,.75,1.25,1.75,3.5,3,.4,.9];
+export const ladder={Jah:28,Ber:25,Zod:19,Sur:12,Cham:8,Lo:7,Ohm:4,Vex:2};export const standard={Jah:14,Ber:13,Sur:8,Cham:12,Lo:7,Ohm:4,Vex:2.7};
+
+items.push(...[
+  {
+    "id": "infinity",
+    "n": "무한",
+    "en": "Infinity",
+    "alias": "무공 무한 선고 포탑",
+    "cat": "룬워드",
+    "slot": "무기",
+    "img": "spear",
+    "why": "극오염 포탑 본체가 착용해 선고 오라로 적 화염·번개 저항을 낮춘다.",
+    "rolls": [
+      "12레벨 선고 오라 고정",
+      "4소켓 베이스, 힘·민첩 요구치 우선",
+      "본체의 적 번개 저항 감소는 용병에게 이전되지 않음"
+    ],
+    "use": "극오염 포탑 악마술사",
+    "url": "https://d2r.org/runewords/infinity"
+  },
+  {
+    "id": "measured-wrath",
+    "n": "신중한 진노",
+    "en": "Measured Wrath",
+    "alias": "불탄 문헌 오염된 자 소환",
+    "cat": "유니크",
+    "slot": "마법서",
+    "img": "book",
+    "why": "오염된 자 소환과 본체 패캐·저항을 확보한다.",
+    "rolls": [
+      "오염된 자 소환 +3",
+      "모든 저항 +27~30",
+      "활력 +15~20",
+      "25% FCR 고정"
+    ],
+    "use": "극오염 포탑 악마술사",
+    "url": "https://diablo2.inven.co.kr/dataninfo/item/detail.php?code=1207201"
+  },
+  {
+    "id": "griffon",
+    "n": "그리폰의 눈",
+    "en": "Griffon's Eye",
+    "alias": "그리폰 다뎀 번개 용병",
+    "cat": "유니크",
+    "slot": "투구",
+    "img": "crown",
+    "why": "액트3 번개 용병의 번개 피해와 적 번개 저항 감소, 25패캐를 확보한다.",
+    "rolls": [
+      "적 번개 저항 -18~20%",
+      "번개 기술 피해 +12~14% 가성비 후보",
+      "25% FCR 고정"
+    ],
+    "use": "액트3 번개 용병 · 번개 캐스터",
+    "url": "https://d2r.org/data/uniques/griffons-eye"
+  },
+  {
+    "id": "lightning-facet",
+    "n": "무지개 자락 (번개)",
+    "en": "Rainbow Facet (Lightning)",
+    "alias": "번깎 주얼 라깎 라이트닝 5 5",
+    "cat": "주얼",
+    "slot": "소켓",
+    "img": "thunder",
+    "why": "용병 검 6개, 갑옷 4개에 일반 번개 주얼을 장착한다.",
+    "rolls": [
+      "번개 기술 피해 +5%",
+      "적 번개 저항 -5%",
+      "일반 주얼 10개, 투구 거대주얼 1개 별도"
+    ],
+    "use": "번개 용병 · 번개 캐스터",
+    "url": "https://d2r.org/data/uniques/rainbow-facet"
+  },
+  {
+    "id": "archon",
+    "n": "아콘 플레이트",
+    "en": "Archon Plate",
+    "alias": "아콘 4소켓 에테 노에테 용병 방어구",
+    "cat": "룬워드 재료",
+    "slot": "갑옷",
+    "img": "guardian",
+    "why": "번개 주얼 4개를 장착할 수 있는 경갑. 공유용은 내구도 때문에 노에테 추천.",
+    "rolls": [
+      "정확히 4소켓",
+      "일반 최대 방어 524, 힘 103",
+      "에테 최대 방어 786, 힘 93"
+    ],
+    "use": "액트3 번개 용병 · 번개 캐스터",
+    "url": "https://d2r.org/data/items/archon-plate"
+  },
+  {
+    "id": "spirit-monarch",
+    "n": "영혼 모너크",
+    "en": "Spirit Monarch",
+    "alias": "스피릿 33 패캐 에테 모너크",
+    "cat": "룬워드",
+    "slot": "방패",
+    "img": "seta",
+    "why": "그리폰 25패캐에 영혼 33~35패캐면 액트3 용병 58% 구간을 충족.",
+    "rolls": [
+      "33~35% FCR",
+      "에테리얼 힘 146 (일반 156)",
+      "힘 부족 시 각성의 벽 사용"
+    ],
+    "use": "액트3 번개 용병 · 캐스터",
+    "url": "https://d2r.org/tools/breakpoints/mercenary"
+  },
+  {
+    "id": "lidless",
+    "n": "각성의 벽",
+    "en": "Lidless Wall",
+    "alias": "리드리스 힘 낮은 패캐 방패",
+    "cat": "유니크",
+    "slot": "방패",
+    "img": "seta",
+    "why": "모너크 힘이 부족한 용병에게 저렴한 임시 대체 방패.",
+    "rolls": [
+      "힘 58, 모든 기술 +1",
+      "20% FCR (그리폰 합계 45%)",
+      "39% 패캐 구간"
+    ],
+    "use": "액트3 번개 용병 · 캐스터",
+    "url": "https://d2r.org/data/uniques/lidless-wall"
+  },
+  {
+    "id": "flame-rift",
+    "n": "새로워진 불길의 균열",
+    "en": "Renewed Flame Rift",
+    "alias": "화염 파괴참 화파참",
+    "cat": "참",
+    "slot": "인벤토리",
+    "img": "sunder",
+    "why": "오염된 자의 화염 면역 파괴에 필요. 본체 피해 증가·화깎은 소환수에 직접 적용되지 않는다.",
+    "rolls": [
+      "화염 면역 파괴, 본체 화저 -70%",
+      "생명력 +50~65",
+      "매찬 20~25%",
+      "모든 능력치 6~8 또는 패힛 18~24%"
+    ],
+    "use": "극오염 포탑 악마술사",
+    "url": "https://d2r.org/data/uniques/renewed-flame-rift"
+  },
+  {
+    "id": "metalgrid",
+    "n": "금속 격자",
+    "en": "Metalgrid",
+    "alias": "금속격자 아이언 골렘 통찰",
+    "cat": "유니크",
+    "slot": "목걸이",
+    "img": "amulet",
+    "why": "강철 골렘 충전 기술을 이용해 통찰의 명상 오라를 확보하는 선택지.",
+    "rolls": [
+      "모든 저항 +25~35",
+      "강철 골렘 충전 기술",
+      "골렘 소환에 사용한 재료는 소모됨"
+    ],
+    "use": "극오염 포탑 악마술사",
+    "url": "https://d2r.org/data/uniques/metalgrid"
+  }
+]);
+builds.unshift({
+  "id": "warlock-tainted",
+  "n": "극오염 포탑 악마술사",
+  "en": "Tainted Turret Warlock",
+  "alias": "오염된 자 악마술사 소환 포탑 무한 번개 용병 플럭스",
+  "cls": "악마술사",
+  "type": "사냥",
+  "img": "flame",
+  "patch": "시즌 16 · 3.4",
+  "state": "공개 가이드 참고 · P8 미실측",
+  "desc": "오염된 자 3기와 본체 무한 선고, 액트3 번개 용병을 조합하는 소환 중심 빌드.",
+  "gear": [
+    "infinity",
+    "measured-wrath",
+    "metalgrid",
+    "flame-rift",
+    "griffon",
+    "lightning-facet",
+    "archon",
+    "spirit-monarch",
+    "lidless",
+    "thunder"
+  ],
+  "stats": [
+    [
+      "오염된 자",
+      "3기"
+    ],
+    [
+      "본체 패캐",
+      "75% 이상"
+    ],
+    [
+      "용병 패캐",
+      "58% 이상"
+    ],
+    [
+      "용병 번개 주얼",
+      "10+1개"
+    ]
+  ],
+  "skills": [
+    "악마 숙련(Demonic Mastery) 20",
+    "피의 맹세(Blood Oath) 20",
+    "오염된 자 소환(Summon Tainted) 20",
+    "끓는 피(Blood Boil) 20",
+    "염소인간 1, 죽음의 징표 1, 파멸자 3, 포식 1",
+    "97레벨 예시: 무기력 11, 울분 1, 죽음 10"
+  ],
+  "notes": "원본 공개 빌드를 참고한 추천안이며 동일 세팅 풀방을 직접 검증하지 않았다. 본체 무한(Ber Mal Ber Ist), 수수께끼, 3악마 20패캐 투구, 신중한 진노, 금속격자, 마수, 거미 그물띠, 망령걸음, 악마 기술참. 용병은 6소켓 크리스탈 소드와 4소켓 아콘에 5/5 번개 주얼, 그리폰과 감시자의 천둥, 33~35패캐 에테 영혼 모너크. 용병 힘이 146 미만이면 각성의 벽. 화파참의 본체 화저 페널티를 보완하고 소환수를 순간이동으로 모은다.",
+  "source": [
+    "https://www.youtube.com/watch?v=dC87Z9zEhsY",
+    "https://d2r.org/mechanics/summon-tainted",
+    "https://d2r.org/tools/breakpoints/mercenary"
+  ]
+});
+runewords.push({"n": "무한", "en": "Infinity", "cat": "무기", "r": "Ber Mal Ber Ist", "k": "베르 말 베르 이스트", "base": "4소켓 허용 미늘창/창; 본체 요구 힘·민첩 우선", "note": "극오염 빌드는 본체 착용. 선고 오라는 고정이고 적 번개 저항 감소는 착용자의 피해에 적용.", "url": "https://d2r.org/runewords/infinity", "img": "spear"});
+faq.push({"q": "액트3 용병 영혼 모너크는 꼭 35패캐여야 할까?", "en": "Spirit Monarch FCR", "tags": "모너크 영혼 패캐 번개 용병 그리폰", "a": "그리폰의 25패캐와 영혼 33 이상이면 총 58 이상으로 같은 구간이다. 에테 모너크 힘 146 미만이면 각성의 벽으로 임시 운용한다.", "url": "https://d2r.org/tools/breakpoints/mercenary"});
