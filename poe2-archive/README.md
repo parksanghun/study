@@ -15,4 +15,4 @@ All game artwork and data © Grinding Gear Games. Non-affiliated reference tool,
 The same release artifact is deployed to both the existing `poe2-passive-archive.pages.dev` and the shorter project `poe2kr.pages.dev` (if Cloudflare assigns that exact subdomain). The sites remain separate browser origins; existing local saved plans remain on the original URL. A shared plan hash can be opened on either host. Neither project is deleted or redirected.
 
 ## 직업별 추천 테크트리 (2026-12-28)
-10개 직업마다 실제 1.0.1 노드 ID 기반 대표 빌드 1개, 초반 30P·중반 60P·후반 100P 목표(전직 2/4/8P)의 30개 설계 프리셋. `src/preset-recipes.js`의 수동 검토한 주요 노드와 공식 연결 경로로 `scripts/generate_presets.mjs`에서 생성·검증합니다. 공개 1.0 창작자 가이드는 빌드 방향의 참고 출처이며 원본 트리의 복제나 실전 DPS 검증 결과가 아닙니다. 미리보기는 현재 로컬 초안을 변경하지 않으며 명시적으로 적용할 때 실행 취소 기록으로 이전 계획을 보존합니다.
+10개 직업, 27개 선택 가능한 전직을 모두 포함한 추천 빌드 30개. 초반 30P·중반 60P·후반 100P 목표(전직 2/4/8P)의 90개 설계 프리셋. `src/preset-recipes.js`, `src/extra-preset-recipes.js`, `src/bonus-preset-recipes.js`의 수동 검토한 주요 노드와 공식 연결 경로로 `scripts/generate_presets.mjs`에서 생성·검증합니다. 공개 1.0 창작자 빌드 및 전직 가이드는 설계 방향의 참고 출처이며 원본 트리의 복제나 실전 DPS 검증 결과가 아닙니다. 미리보기는 현재 로컬 초안을 변경하지 않으며 명시적으로 적용할 때 실행 취소 기록으로 이전 계획을 보존합니다.
