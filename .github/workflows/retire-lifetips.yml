@@ -15,7 +15,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Verify approved retired project then delete only that project
+      - name: Detach only the approved custom domain and retire verified project
         shell: bash
         run: |
           set -euo pipefail
@@ -27,23 +27,40 @@ jobs:
           assert re.fullmatch(r"[0-9a-f]{32}",account), "Unexpected account ID"
           url="https://api.cloudflare.com/client/v4/accounts/"+account+"/pages/projects/daily-reference"
           headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"]}
-          def call(method):
+          allowed={"daily-reference.pages.dev","lifetips.date","www.lifetips.date"}
+          def call(method,path=""):
               try:
-                  with urllib.request.urlopen(urllib.request.Request(url,headers=headers,method=method),timeout=40) as response:
+                  with urllib.request.urlopen(urllib.request.Request(url+path,headers=headers,method=method),timeout=45) as response:
                       return response.status,json.load(response)
               except urllib.error.HTTPError as e:
-                  return e.code,json.load(e)
+                  try: data=json.load(e)
+                  except ValueError: data={}
+                  print("Cloudflare API",method,"HTTP",e.code,"errors:",[(a.get("code"),a.get("message")) for a in data.get("errors",[])])
+                  return e.code,data
+          def is_missing(status,data):
+              return status==404 or (status==400 and any("project" in str(e.get("message","")).lower() and ("not found" in str(e.get("message","")).lower() or "does not exist" in str(e.get("message","")).lower()) for e in data.get("errors",[])))
           status, data=call("GET")
+          if is_missing(status,data):
+              print("Already absent; no deletion performed.")
+              raise SystemExit(0)
           assert status==200 and data.get("success"), "Unable to verify project identity"
           p=data["result"]
           assert p["name"]=="daily-reference" and p["subdomain"]=="daily-reference.pages.dev", "Unexpected Pages project; stopping"
           domains=set(p.get("domains") or [])
-          assert domains <= {"daily-reference.pages.dev","lifetips.date","www.lifetips.date"}, "Unexpected domains attached; stopping"
-          print("Verified retired daily-reference project, domains:", sorted(domains))
+          assert domains <= allowed, "Unexpected domains attached; stopping"
+          print("Verified retired project domains:", sorted(domains))
+          for domain in sorted(domains & {"lifetips.date","www.lifetips.date"}):
+              status,result=call("DELETE","/domains/"+domain)
+              assert status==200 and result.get("success"), "Custom domain detachment not confirmed"
+              print("Detached Pages domain association:",domain)
+          status,data=call("GET")
+          assert status==200 and data.get("success")
+          remaining=set(data["result"].get("domains") or [])
+          assert remaining <= {"daily-reference.pages.dev"}, "Custom domain still attached; stopping"
           status, result=call("DELETE")
-          assert status==200 and result.get("success"), "Cloudflare did not confirm deletion"
+          assert status==200 and result.get("success"), "Cloudflare did not confirm project deletion"
           print("Cloudflare returned success for daily-reference deletion.")
           status, data=call("GET")
-          assert status==404 and not data.get("success"), "Project deletion could not be independently verified"
+          assert is_missing(status,data), "Project deletion could not be independently verified"
           print("Confirmed daily-reference Pages project and deployments removed. No domain registration or DNS zone deleted.")
           PY
