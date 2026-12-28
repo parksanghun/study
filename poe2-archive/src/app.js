@@ -17,6 +17,12 @@ const chosenPreset=cls=>presetsFor(cls).find(x=>x.id===selectedPresets[cls])||pr
 let data,planner,p,scope='main',selected=null,map,notice='공식 패시브 트리 1.0.1',saved={},vault=[],undo={},redo={},quick=true,searchList=[];
 function readStore(){try{const x=JSON.parse(localStorage.getItem(storeKey)||'{}');saved=x.drafts&&typeof x.drafts==='object'?x.drafts:{};vault=Array.isArray(x.vault)?x.vault.filter(b=>typeof b.name==='string'&&typeof b.id==='string'&&planner.sanitize(b.plan)).slice(0,40):[];quick=x.quick!==false;return x.active}catch{return null}}
 function persist(){if(preview)return;saved[p.cls]=p;try{localStorage.setItem(storeKey,JSON.stringify({drafts:saved,active:p.cls,vault,quick}))}catch{}}
+function persistVault(){if(!preview){persist();return}try{const latest=JSON.parse(localStorage.getItem(storeKey)||'{}');localStorage.setItem(storeKey,JSON.stringify({...latest,drafts:latest.drafts||saved,active:latest.active||preview.original.cls,vault,quick:latest.quick??quick}))}catch{}}
+function previewTitle(){return preview?.sharedHash?'공유 빌드 미리보기':'추천 미리보기'}
+function clearSharedHash(){if(preview?.sharedHash&&location.hash===preview.sharedHash)history.replaceState(history.state,'',location.pathname+location.search)}
+function readShared(){return location.hash.startsWith('#plan=')?decode(location.hash.slice(6),planner):null}
+function openShared(plan){preview={original:p,scope,selected,sharedHash:location.hash};p=plan;scope='main';selected=planner.root(p)}
+function refreshShared(){const plan=readShared();if(plan){stopPreview(false);openShared(plan);$('#node-search').value='';$('#node-filter').value='all';render('공유 빌드 · 적용 전까지 기존 초안은 유지됩니다.');centerClassStrip();map.fitAllocated()}else if(preview?.sharedHash)stopPreview();}
 function hist(obj){return obj[p.cls]||(obj[p.cls]=[])}
 function change(next,msg){if(preview){say('미리보기 중입니다. 내 빌드로 적용한 뒤 수정하세요.');return}if(next===p){say(msg);return}hist(undo).push(p);if(hist(undo).length>100)hist(undo).shift();redo[p.cls]=[];p=next;persist();render(msg)}
 function say(s){notice=s||'';$('#notice').textContent=notice}
@@ -28,8 +34,8 @@ function renderClass(){
  $('#budget').value=p.budget;$('#asc-budget').value=p.ascBudget;$('#quick-invest').checked=quick;for(const el of [$('#budget'),$('#asc-budget'),$('#ascendancy'),$('#quick-invest'),...document.querySelectorAll('[data-budget-step],[data-asc-step]')])el.disabled=!!preview;
 }
 function centerClassStrip(){const strip=$('#class-select'),b=strip.querySelector('.class-card.active');if(b&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft=b.offsetLeft-strip.offsetLeft-strip.clientWidth/2+b.offsetWidth/2}
-function renderSummary(){const c=planner.counts(p);$('#summary').innerHTML='<div class="stat"><span>사용한 패시브</span><strong>'+c.main+'<em> / '+c.total+' P</em></strong></div><div class="stat green"><span>남은 패시브</span><strong>'+c.left+'<em> P</em></strong></div><div class="stat"><span>전직 사용</span><strong>'+c.asc+'<em> / '+p.ascBudget+' P</em></strong></div><div class="stat green"><span>남은 전직</span><strong>'+c.ascLeft+'<em> P</em></strong></div>';$('#undo').disabled=!!preview||!hist(undo).length;$('#redo').disabled=!!preview||!hist(redo).length;$('#reset').disabled=!!preview;$('#save-build').disabled=!!preview;$('#export-current').textContent=preview?'미리보기 내보내기 ↓':'현재 트리 내보내기 ↓';
- const banner=$('#preview-banner');banner.hidden=!preview;banner.innerHTML=preview?'<div class="rec-preview-actions"><span><strong>추천 미리보기</strong> 기존 빌드는 변경하지 않았어요.</span><button data-exit-preview>종료</button><button data-apply-preview class="primary">내 빌드로 적용</button></div>':''}
+function renderSummary(){const c=planner.counts(p);$('#summary').innerHTML='<div class="stat"><span>사용한 패시브</span><strong>'+c.main+'<em> / '+c.total+' P</em></strong></div><div class="stat green"><span>남은 패시브</span><strong>'+c.left+'<em> P</em></strong></div><div class="stat"><span>전직 사용</span><strong>'+c.asc+'<em> / '+p.ascBudget+' P</em></strong></div><div class="stat green"><span>남은 전직</span><strong>'+c.ascLeft+'<em> P</em></strong></div>';$('#undo').disabled=!!preview||!hist(undo).length;$('#redo').disabled=!!preview||!hist(redo).length;$('#reset').disabled=!!preview;$('#save-build').disabled=false;$('#save-build').textContent=preview?'별도 저장':'저장';$('#export-current').textContent=preview?'미리보기 내보내기 ↓':'현재 트리 내보내기 ↓';
+ const banner=$('#preview-banner');banner.hidden=!preview;banner.innerHTML=preview?'<div class="rec-preview-actions"><span><strong>'+previewTitle()+'</strong> 기존 초안은 그대로 유지됩니다.</span><button data-save-preview>별도 보관</button><button data-exit-preview>종료</button><button data-apply-preview class="primary">내 빌드로 적용</button></div>':''}
 function search(){
  const q=$('#node-search').value.trim(),filter=$('#node-filter').value,active=q||filter!=='all',target=aliasQuery(q);
  searchList=[];
@@ -77,17 +83,17 @@ function renderRecommendations(){
 
  box.innerHTML='<div class="recommend-head"><div><span class="rec-eyebrow">BUILD RECOMMENDATIONS · 1.0.1</span><h2>직업별 추천 테크트리</h2></div><button data-all-presets aria-expanded="'+showAllPresets+'">'+(showAllPresets?'전체 접기':'10개 직업 한눈에 보기')+'</button></div>'+cards+picks+'<div class="rec-overview"><img class="rec-portrait" src="./assets/'+esc(a?.art||c.art)+'" alt=""><div><span class="badge">'+esc(c.ko)+' · '+esc(ascName(a))+'</span><h3>'+esc(spec.title)+'</h3><p class="rec-skills">'+esc(spec.skills)+'</p><p>'+esc(spec.intro)+'</p></div></div><div class="rec-stages">'+spec.stages.map((st,i)=>'<button class="stage-card '+(active?.id===st.id?'active':'')+'" data-preview-stage="'+st.id+'" aria-pressed="'+(active?.id===st.id)+'"><span class="stage-number">0'+(i+1)+' · '+esc(st.label)+'</span><strong>'+st.normal+'<small> / '+st.budget+'P</small></strong><span>전직 '+st.ascUsed+'/'+st.asc+'P · 주요 '+st.notableCount+'개</span><p>'+esc(spec.priorities[i])+'</p><b>'+(active?.id===st.id?'✓ 미리보는 중':'트리 미리보기 →')+'</b></button>').join('')+'</div><div class="rec-export-row"><span>추천 단계 바로 내보내기</span>'+spec.stages.map(st=>'<button data-export-stage="'+st.id+'">'+esc(st.label)+' ↓</button>').join('')+'</div><details class="rec-details"><summary>'+esc(shown.label)+' 단계 주요 기술과 참고 자료</summary><div class="rec-targets">'+shown.highlights.map(i=>'<span title="'+esc(koStats(planner.effective(shown.plan,i)).join(' / '))+'">'+esc(koName(planner.effective(shown.plan,i)))+'</span>').join('')+'</div><p><strong>전직 :</strong> '+shown.ascHighlights.map(i=>esc(koName(planner.effective(shown.plan,i)))).join(' · ')+'</p><p>'+esc(spec.caution)+'</p><p><a href="'+esc(spec.source.url)+'" target="_blank" rel="noopener noreferrer">1.0 빌드 참고: '+esc(spec.source.name)+' ↗</a></p></details><div class="rec-note">공식 노드 효과와 공개 1.0 빌드의 방향을 참고한 자체 설계 예시. 실전 DPS·장비·무기 세트 검증은 하지 않았습니다. P는 보유 포인트 기준이며 캐릭터 레벨이 아닙니다.</div>'+(preview?'<div class="rec-preview-actions"><span><strong>미리보기 모드</strong> 기존 빌드는 보존됩니다.</span><button data-exit-preview>미리보기 종료</button><button class="primary" data-apply-preview>내 빌드로 적용</button></div>':'');
 }
-function stopPreview(shouldRender=true){if(!preview)return;p=preview.original;scope=preview.scope;selected=preview.selected;preview=null;if(shouldRender){render('기존 빌드로 돌아왔습니다.');map.centerStart()}}
+function stopPreview(shouldRender=true){if(!preview)return;clearSharedHash();p=preview.original;scope=preview.scope;selected=preview.selected;preview=null;if(shouldRender){render('기존 빌드로 돌아왔습니다.');centerClassStrip();map.centerStart()}}
 function beginPreview(id){
  const spec=chosenPreset(p.cls),st=spec?.stages.find(x=>x.id===id);if(!st)return;
- if(!preview)preview={original:p,scope,selected,spec:spec.id,stage:id};else{preview.stage=id;preview.spec=spec.id;}
+ if(!preview)preview={original:p,scope,selected,spec:spec.id,stage:id};else{clearSharedHash();delete preview.sharedHash;preview.stage=id;preview.spec=spec.id;}
  p=JSON.parse(JSON.stringify(st.plan));scope='main';selected=planner.root(p,scope);
  $('#node-search').value='';$('#node-filter').value='all';render('추천 '+st.label+' 단계 · 미리보기 중 (기존 빌드 보존)');map.fitAllocated();$('#map-label').textContent='추천 '+st.label+' · '+spec.title;
  $('#summary').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function applyPreview(){
- if(!preview)return;const next=p,old=preview.original;if(old.allocated.length&&!confirm('기존 작업 중인 빌드를 추천 빌드로 교체할까요? 실행 취소로 되돌릴 수 있습니다.'))return;
- p=old;preview=null;scope='main';selected=planner.root(next,'main');change(next,'추천 빌드 적용 완료 · 자유롭게 수정할 수 있습니다.');map.fitAllocated()
+ if(!preview)return;const next=p,old=preview.original.cls===next.cls?preview.original:planner.sanitize(saved[next.cls])||blank(next.cls);if(old.allocated.length&&!confirm('이 직업의 기존 초안을 미리보기 빌드로 교체할까요? 실행 취소로 되돌릴 수 있습니다.'))return;
+ clearSharedHash();p=old;preview=null;scope='main';selected=planner.root(next,'main');change(next,'빌드 적용 완료 · 자유롭게 수정할 수 있습니다.');map.fitAllocated()
 }
 function switchClass(id){
  if(id===p.cls)return;stopPreview(false);persist();p=planner.sanitize(saved[id])||blank(id);scope='main';selected=planner.root(p);
@@ -96,7 +102,7 @@ function switchClass(id){
 function render(msg=''){
  if(msg)say(msg);renderClass();renderSummary();renderRecommendations();
  for(const b of document.querySelectorAll('[data-scope]')){b.setAttribute('aria-pressed',String(scope===b.dataset.scope));b.disabled=b.dataset.scope==='asc'&&!p.asc}
- $('#map-label').textContent=(preview?'추천 미리보기 · ':'')+(scope==='asc'?(ascName(planner.asc(p))||'전직'):'공용 패시브 · '+planner.cls(p).ko);
+ $('#map-label').textContent=(preview?previewTitle()+' · ':'')+(scope==='asc'?(ascName(planner.asc(p))||'전직'):'공용 패시브 · '+planner.cls(p).ko);
  if(!selected||!planner.visible(p,data.nodes[selected],scope))selected=planner.root(p,scope);
  search();const res=selectedPath();map.setState(p,scope,selected,res.path,searchList);renderInspector();renderAlloc();renderVault();
 }
@@ -149,8 +155,7 @@ async function importJSON(file){
   if(vault.length>=40)throw Error('보관함이 가득 찼습니다. 기존 빌드를 먼저 삭제하세요.');
   vault.unshift({id:crypto.randomUUID?.()||String(Date.now()),name,plan});
   // Importing a backup never overwrites the working draft, even during preview.
-  if(preview){const current=p,activePreview=preview;preview=null;p=activePreview.original;persist();p=current;preview=activePreview;}
-  else persist();
+  persistVault();
   renderVault();say('“'+name+'” JSON 백업을 보관함에 추가했습니다. 불러오기로 열 수 있어요.');$('#saved-list').scrollIntoView({block:'nearest',behavior:'smooth'});
  }catch(e){say('JSON 가져오기 실패: '+(e.message||'잘못된 파일'))}
 }
@@ -171,29 +176,30 @@ function bind(){
  $('#zoom-in').addEventListener('click',()=>map.zoom(1.35));$('#zoom-out').addEventListener('click',()=>map.zoom(.74));$('#fit-map').addEventListener('click',()=>map.fit());$('#center-start').addEventListener('click',()=>map.centerStart());$('#fit-allocated').addEventListener('click',()=>map.fitAllocated());
  $('#undo').addEventListener('click',()=>restore('undo'));$('#redo').addEventListener('click',()=>restore('redo'));
  $('#reset').addEventListener('click',()=>{if(preview)return;if(!p.allocated.length||confirm('현재 직업의 투자만 초기화할까요? 보관한 빌드는 유지됩니다.')){change({...p,allocated:[],choices:{}},'초기화 완료');map.centerStart()}});
- $('#save-build').addEventListener('click',()=>{if(preview)return;if(vault.length>=40){say('보관함이 가득 찼습니다. 기존 빌드 하나를 삭제하세요.');return}const name=$('#build-name').value.trim().slice(0,60)||planner.cls(p).ko+' 빌드 '+(vault.length+1);vault.unshift({id:crypto.randomUUID?.()||String(Date.now()),name,plan:JSON.parse(JSON.stringify(p))});$('#build-name').value='';persist();renderVault();say('“'+name+'” 저장 완료')});
+ $('#save-build').addEventListener('click',()=>{if(vault.length>=40){say('보관함이 가득 찼습니다. 기존 빌드 하나를 삭제하세요.');return}const name=$('#build-name').value.trim().slice(0,60)||currentExportName().slice(0,60)+' '+(vault.length+1);vault.unshift({id:crypto.randomUUID?.()||String(Date.now()),name,plan:JSON.parse(JSON.stringify(p))});$('#build-name').value='';persistVault();renderVault();say('“'+name+'” 저장 완료'+(preview?' · 기존 초안 유지':'') )});
+ window.addEventListener('hashchange',refreshShared);
  $('#share-build').addEventListener('click',()=>copy(location.origin+location.pathname+'#plan='+encode(p)));
  $('#copy-list').addEventListener('click',()=>{const c=planner.counts(p);copy([planner.cls(p).ko+' · '+(ascName(planner.asc(p))||'전직 없음')+' · '+c.main+'P / 전직 '+c.asc+'P',...p.allocated.map(i=>{const n=planner.effective(p,i);return koName(n)+' ('+n.name+' · #'+i+') '+koStats(n).join(' / ')})].join('\n'))});
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.allPresets!==undefined){showAllPresets=!showAllPresets;renderRecommendations();return}if(d.presetClass){switchClass(d.presetClass);showAllPresets=false;renderRecommendations();return}
-  if(d.selectPreset){const spec=presetsFor(p.cls).find(r=>r.id===d.selectPreset);if(!spec||chosenPreset(p.cls)?.id===spec.id)return;stopPreview(false);selectedPresets[p.cls]=spec.id;$('#node-search').value='';$('#node-filter').value='all';render('추천 빌드 선택 · '+spec.title);map.centerStart();return}
+  if(d.selectPreset){const spec=presetsFor(p.cls).find(r=>r.id===d.selectPreset);if(!spec||chosenPreset(p.cls)?.id===spec.id)return;if(preview&&!preview.sharedHash&&preview.original.cls===p.cls)stopPreview(false);selectedPresets[p.cls]=spec.id;$('#node-search').value='';$('#node-filter').value='all';render('추천 빌드 선택 · '+spec.title);map.centerStart();return}
   if(d.exportFormat){performExport(d.exportFormat);return}
   if(d.exportStage){const spec=chosenPreset(p.cls),st=spec?.stages.find(x=>x.id===d.exportStage);if(st)openExport(st.plan,spec.title+' · '+st.label+' '+st.normal+'P');return}
   if(d.exportSaved){const item=vault.find(x=>x.id===d.exportSaved);if(item)openExport(item.plan,item.name);return}
-  if(d.previewStage){beginPreview(d.previewStage);return}if(d.exitPreview!==undefined){stopPreview();return}if(d.applyPreview!==undefined){applyPreview();return}
+  if(d.savePreview!==undefined){$('#save-build').click();return}if(d.previewStage){beginPreview(d.previewStage);return}if(d.exitPreview!==undefined){stopPreview();return}if(d.applyPreview!==undefined){applyPreview();return}
   if(d.focus){focus(d.focus);return}if(d.invest!==undefined){invest();return}if(d.refund){refund(+d.refund);return}
   if(d.budgetStep){editBudget('budget',p.budget+Number(d.budgetStep));return}if(d.ascStep){editBudget('ascBudget',p.ascBudget+Number(d.ascStep));return}
   if(d.choice){change(planner.setChoice(p,selected,d.choice),'능력치 선택 완료');return}if(d.variant){change(planner.setChoice(p,selected,+d.variant),'선택 효과 변경');return}
   if(d.load){stopPreview(false);const v=vault.find(b=>b.id===d.load),n=v&&planner.sanitize(v.plan);if(n){persist();p=n;scope='main';selected=planner.root(p);persist();render('“'+v.name+'” 불러오기 완료');map.centerStart()}return}
-  if(d.delete){const v=vault.find(b=>b.id===d.delete);if(v&&confirm('“'+v.name+'” 삭제할까요?')){vault=vault.filter(x=>x.id!==d.delete);persist();renderVault();say('빌드 삭제 완료')}return}
+  if(d.delete){const v=vault.find(b=>b.id===d.delete);if(v&&confirm('“'+v.name+'” 삭제할까요?')){vault=vault.filter(x=>x.id!==d.delete);persistVault();renderVault();say('빌드 삭제 완료')}return}
  });
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();restore(e.shiftKey?'redo':'undo')}if(e.key==='Enter'&&e.target.id==='build-name')$('#save-build').click()});
 }
 async function main(){
  try{const response=await fetch('./tree.json?v=export-1.0.1');if(!response.ok)throw Error('데이터 응답 '+response.status);data=await response.json();planner=new Planner(data);try{const r=await fetch('./presets.json?v=builds-1.0.1');if(r.ok){const j=await r.json();if(j.version===data.version)recommendations=j.generated.filter(x=>planner.classes.has(x.cls)&&x.stages.every(s=>planner.valid(s.plan)))}}catch{}const active=readStore();
-  p=location.hash.startsWith('#plan=')?decode(location.hash.slice(6),planner):null;p=p||planner.sanitize(saved[active])||blank('Warrior');persist();selected=planner.root(p);
+  p=planner.sanitize(saved[active])||blank('Warrior');selected=planner.root(p);const incoming=readShared();if(incoming)openShared(incoming);else if(!location.hash.startsWith('#plan='))persist();
   $('#version').textContent='POE2 '+data.version+' · GGG 공식';$('#intro-count').innerHTML='<span><b>'+data.classes.length+'</b>직업</span><span><b>'+data.classes.reduce((s,c)=>s+c.asc.length,0)+'</b>전직</span><span><b>'+Object.keys(data.nodes).length.toLocaleString()+'</b>표시 데이터 노드</span>';$('#source-link').href=data.source;
-  map=new TreeMap($('#tree-canvas'),data,planner,{select,refund});bind();$('#export-current').disabled=false;$('#import-trigger').disabled=false;render('공식 1.0.1 데이터 로드 완료 · 시작점 근처 기술을 선택하세요.');centerClassStrip();map.centerStart();
+  map=new TreeMap($('#tree-canvas'),data,planner,{select,refund});bind();$('#export-current').disabled=false;$('#import-trigger').disabled=false;render(incoming?'공유 빌드 · 적용 전까지 기존 초안은 유지됩니다.':location.hash.startsWith('#plan=')?'공유 링크가 올바르지 않습니다. 기존 초안을 표시합니다.':'공식 1.0.1 데이터 로드 완료 · 시작점 근처 기술을 선택하세요.');centerClassStrip();if(incoming)map.fitAllocated();else map.centerStart();
  }catch(e){say('데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.');$('#version').textContent='로드 실패';console.error(e)}
 }
 main();
