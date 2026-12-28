@@ -52,7 +52,7 @@ for i,n in rawnodes.items():
  if i=='root' or not n.get('id') or not n.get('name'):continue
  a=n.get('ascendancyId')
  if a and a not in allowedasc:continue
- d=rec(n);d['x']=round(n['x'],2);d['y']=round(n['y'],2);d['group']=n['group']
+ d=rec(n);d['passiveId']=n['id'];d['x']=round(n['x'],2);d['y']=round(n['y'],2);d['group']=n['group']
  if a:d['asc']=a
  kind='start' if n.get('classStartIndex') else 'ascStart' if n.get('isAscendancyStart') else 'mastery' if n.get('isMastery') else 'quest' if n.get('isFree') and not a else 'blighted' if n.get('isBlighted') else 'choice' if n.get('isMultipleChoiceOption') else 'keystone' if n.get('isKeystone') else 'socket' if n.get('isJewelSocket') else 'notable' if n.get('isNotable') else 'normal'
  d['kind']=kind
@@ -122,6 +122,7 @@ def bounds(nodes):
  x=[n['x'] for n in nodes];y=[n['y'] for n in nodes];return [min(x),min(y),max(x),max(y)]
 main=[n for n in nodes.values() if not n.get('asc') and n['kind'] not in ('quest','blighted')]
 tree={'version':VERSION,'commit':SHA,'locale':{'language':'ko','source':locale['source'],'count':locale['count']},'source':'https://github.com/grindinggear/poe2-skilltree-export/tree/'+SHA,'classes':class_rows,'nodes':nodes,'edges':list(edges.values()),'overrides':ov,'bounds':bounds(main),'icons':frames('skills.json'),'disabledIcons':frames('skills-disabled.json'),'frames':frames('frame.json')}
+assert len({n['passiveId'] for n in nodes.values()})==len(nodes)
 assert len(class_rows)==10 and sum(len(c['asc']) for c in class_rows)==27
 assert all(str(c['start']) in nodes for c in class_rows)
 assert all(str(a['start']) in nodes for c in class_rows for a in c['asc'])
