@@ -1,0 +1,1517 @@
+{
+  "copyright": "Game artwork © Blizzard Entertainment, Inc. Unofficial noncommercial reference; no affiliation. Item art represents base/appearance variants, not roll-specific renders.",
+  "images": {
+    "item:grief": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/phase-blade/",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "item:seta": {
+      "image": "https://d2rdrops.com/icons/armor/shield/targe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/sacred-targe/",
+      "file": "./src/art/img-3f741f136c12.webp"
+    },
+    "item:gface": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/great_helm.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/guillaumes-face/",
+      "file": "./src/art/img-845ce6a31767.webp"
+    },
+    "item:guardian": {
+      "image": "https://d2rdrops.com/icons/armor/armor/plate_mail.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/guardian-angel/",
+      "file": "./src/art/img-3663d2429936.webp"
+    },
+    "item:dracul": {
+      "image": "https://d2rdrops.com/icons/armor/glove/heavy_gloves.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/draculs-grasp/",
+      "file": "./src/art/img-6eaa182446cf.webp"
+    },
+    "item:stone": {
+      "image": "https://raw.githubusercontent.com/clates/d2-rolls/main/public/img/gem/perfect_diamond6.webp",
+      "reference": "https://github.com/clates/d2-rolls/tree/main/public/img/gem",
+      "file": "./src/art/img-ea64668904d8.webp"
+    },
+    "item:sunder": {
+      "image": "https://d2rdrops.com/icons/misc/charm/charm_large.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/renewed-bone-break/",
+      "file": "./src/art/img-020f784cef46.webp"
+    },
+    "item:thunder": {
+      "image": "https://raw.githubusercontent.com/clates/d2-rolls/main/public/img/gem/perfect_diamond2.webp",
+      "reference": "https://github.com/clates/d2-rolls/tree/main/public/img/gem",
+      "file": "./src/art/img-2bd49990947f.webp"
+    },
+    "item:torch": {
+      "image": "https://d2rdrops.com/icons/misc/torch/torch.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/hellfire-torch/",
+      "file": "./src/art/img-e5d373cb8a65.webp"
+    },
+    "item:opalvein": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/opalvein/",
+      "file": "./src/art/img-7f4ff5420f20.webp"
+    },
+    "item:infinity": {
+      "image": "https://d2rdrops.com/icons/weapon/spear/trident.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/stygian-pike/",
+      "file": "./src/art/img-3e0245d8dcd3.webp"
+    },
+    "item:measured-wrath": {
+      "image": "https://d2rdrops.com/icons/armor/grimoires/measured_wrath.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/measured-wrath/",
+      "file": "./src/art/img-da9155bd37f0.webp"
+    },
+    "item:griffon": {
+      "image": "https://d2rdrops.com/icons/armor/circlet/diadem.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/griffons-eye/",
+      "file": "./src/art/img-fca873c809db.webp"
+    },
+    "item:lightning-facet": {
+      "image": "https://raw.githubusercontent.com/clates/d2-rolls/main/public/img/gem/perfect_diamond2.webp",
+      "reference": "https://github.com/clates/d2-rolls/tree/main/public/img/gem",
+      "file": "./src/art/img-2bd49990947f.webp"
+    },
+    "item:archon": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "item:spirit-monarch": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/monarch/",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "item:lidless": {
+      "image": "https://d2rdrops.com/icons/armor/shield/lidless_wall.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/lidless-wall/",
+      "file": "./src/art/img-79396fa3ce2c.webp"
+    },
+    "item:flame-rift": {
+      "image": "https://d2rdrops.com/icons/misc/charm/charm_large.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/renewed-flame-rift/",
+      "file": "./src/art/img-020f784cef46.webp"
+    },
+    "item:metalgrid": {
+      "image": "https://d2rdrops.com/icons/misc/amulet/amulet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/metalgrid/",
+      "file": "./src/art/img-df9ba8173c3f.webp"
+    },
+    "item:monarch-base": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/monarch/",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "item:crystal-sword-4": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/crystal-sword/",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "item:polearm-4": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/scythe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/thresher/",
+      "file": "./src/art/img-5332dd579284.webp"
+    },
+    "item:eth-polearm": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/war_scythe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/giant-thresher/",
+      "file": "./src/art/img-9c9b6f58138e.webp"
+    },
+    "item:shako": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/cap_hat.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/harlequin-crest/",
+      "file": "./src/art/img-cf1a7a6de5d3.webp"
+    },
+    "item:arachnid": {
+      "image": "https://d2rdrops.com/icons/armor/belt/sash_l.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/arachnid-mesh/",
+      "file": "./src/art/img-3e6adb62f4cc.webp"
+    },
+    "item:soj": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/the-stone-of-jordan/",
+      "file": "./src/art/img-7f4ff5420f20.webp"
+    },
+    "item:skiller": {
+      "image": "https://d2rdrops.com/icons/misc/charm/charm_large.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/renewed-bone-break/",
+      "file": "./src/art/img-020f784cef46.webp"
+    },
+    "item:anni": {
+      "image": "https://d2rdrops.com/icons/misc/quest/mephisto_soul_stone.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/annihilus/",
+      "file": "./src/art/img-50b51c0bd5dd.webp"
+    },
+    "item:res-sc": {
+      "image": "https://d2rdrops.com/icons/misc/charm/charm_small.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/annihilus/",
+      "file": "./src/art/img-6bfda2acead7.webp"
+    },
+    "item:life-res-sc": {
+      "image": "https://d2rdrops.com/icons/misc/charm/charm_small.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/annihilus/",
+      "file": "./src/art/img-6bfda2acead7.webp"
+    },
+    "item:ias-ed-jewel": {
+      "image": "https://raw.githubusercontent.com/clates/d2-rolls/main/public/img/gem/perfect_diamond5.webp",
+      "reference": "https://github.com/clates/d2-rolls/tree/main/public/img/gem",
+      "file": "./src/art/img-74d591e503b5.webp"
+    },
+    "item:eth-elite-weapon": {
+      "image": "https://d2rdrops.com/icons/weapon/axe/war_axe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/berserker-axe/",
+      "file": "./src/art/img-2f5db5ddd98f.webp"
+    },
+    "item:magic-helm-3": {
+      "image": "https://d2rdrops.com/icons/armor/circlet/tiara.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/tiara/",
+      "file": "./src/art/img-a5a80b22f104.webp"
+    },
+    "item:armor-4": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Grief": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/phase-blade/",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "rw:Cure": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/bone_helm.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/bone-visage/",
+      "file": "./src/art/img-750c414473d0.webp"
+    },
+    "rw:Exile": {
+      "image": "https://d2rdrops.com/icons/armor/shield/targe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/sacred-targe/",
+      "file": "./src/art/img-3f741f136c12.webp"
+    },
+    "rw:Mist": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/repeating_crossbow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/demon-crossbow/",
+      "file": "./src/art/img-938a2ef76c2e.webp"
+    },
+    "rw:Eternity": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/reflex_bow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/grand-matron-bow/",
+      "file": "./src/art/img-8ef602330fbc.webp"
+    },
+    "rw:Treachery": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Infinity": {
+      "image": "https://d2rdrops.com/icons/weapon/spear/trident.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/stygian-pike/",
+      "file": "./src/art/img-3e0245d8dcd3.webp"
+    },
+    "rw:Spirit": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/monarch/",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "rw:Insight": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/scythe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/thresher/",
+      "file": "./src/art/img-5332dd579284.webp"
+    },
+    "rw:Lore": {
+      "image": "https://d2rdrops.com/icons/armor/circlet/circlet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/circlet/",
+      "file": "./src/art/img-9cc7d975bbae.webp"
+    },
+    "rw:Smoke": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Crescent Moon": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/phase-blade/",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "rw:Enigma": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Fortitude": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Stealth": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/archon-plate/",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Ancient’s Pledge": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/kite-shield/",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "build:warlock-tainted": {
+      "image": "https://d2rdrops.com/icons/skills/summon-tainted.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-tainted/",
+      "file": "./src/art/img-33efbba915e1.webp"
+    },
+    "build:smite-p8": {
+      "image": "https://d2rdrops.com/icons/skills/smite.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/smite/",
+      "file": "./src/art/img-ce2c46e0afe1.webp"
+    },
+    "build:smite-p1": {
+      "image": "https://d2rdrops.com/icons/skills/smite.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/smite/",
+      "file": "./src/art/img-ce2c46e0afe1.webp"
+    },
+    "build:warlock-bane": {
+      "image": "https://d2rdrops.com/icons/skills/hex-bane.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hex-bane/",
+      "file": "./src/art/img-2ca45e7e5cee.webp"
+    },
+    "build:bow-amazon": {
+      "image": "https://d2rdrops.com/icons/skills/multiple-shot.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/multiple-shot/",
+      "file": "./src/art/img-576611078762.webp"
+    },
+    "build:hammerdin": {
+      "image": "https://d2rdrops.com/icons/skills/blessed-hammer.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blessed-hammer/",
+      "file": "./src/art/img-a5b254359c6d.webp"
+    },
+    "build:blizzard-sorc": {
+      "image": "https://d2rdrops.com/icons/skills/blizzard.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blizzard/",
+      "file": "./src/art/img-2156ef2dbc8b.webp"
+    },
+    "build:lightning-sorc": {
+      "image": "https://d2rdrops.com/icons/skills/lightning.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning/",
+      "file": "./src/art/img-62d1d0c1b4c4.webp"
+    },
+    "build:javazon": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-fury.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-fury/",
+      "file": "./src/art/img-dc9d3bd9b4c3.webp"
+    },
+    "build:fohdin": {
+      "image": "https://d2rdrops.com/icons/skills/fist-of-the-heavens.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fist-of-the-heavens/",
+      "file": "./src/art/img-c86d6e3fcc24.webp"
+    },
+    "build:poison-nec": {
+      "image": "https://d2rdrops.com/icons/skills/poison-nova.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-nova/",
+      "file": "./src/art/img-236de7c73069.webp"
+    },
+    "build:trapsin": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-sentry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-sentry/",
+      "file": "./src/art/img-18612a440d1f.webp"
+    },
+    "build:whirlwind-barb": {
+      "image": "https://d2rdrops.com/icons/skills/whirlwind.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/whirlwind/",
+      "file": "./src/art/img-535752015e2f.webp"
+    },
+    "build:fury-druid": {
+      "image": "https://d2rdrops.com/icons/skills/fury.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fury/",
+      "file": "./src/art/img-909353bdc4de.webp"
+    },
+    "boss:baal": {
+      "image": "https://d2rdrops.com/monsters/mephisto.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/targets/uber-mephisto/",
+      "file": "./src/art/img-61c6cd97874c.webp"
+    },
+    "boss:talic": {
+      "image": "https://d2rdrops.com/monsters/colossal1.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/targets/uber-talic/",
+      "file": "./src/art/img-2e9075586c96.webp"
+    },
+    "boss:madawc": {
+      "image": "https://d2rdrops.com/monsters/colossal2.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/targets/uber-madawc/",
+      "file": "./src/art/img-72cf060a6b93.webp"
+    },
+    "boss:korlic": {
+      "image": "https://d2rdrops.com/monsters/colossal3.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/targets/uber-korlic/",
+      "file": "./src/art/img-b8afbd0877cc.webp"
+    },
+    "rune:El": {
+      "image": "https://d2rdrops.com/icons/misc/rune/el_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/el-rune/",
+      "file": "./src/art/img-9f217ae4500b.webp"
+    },
+    "rune:Eld": {
+      "image": "https://d2rdrops.com/icons/misc/rune/eld_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/eld-rune/",
+      "file": "./src/art/img-1a5580fdd13f.webp"
+    },
+    "rune:Tir": {
+      "image": "https://d2rdrops.com/icons/misc/rune/tir_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/tir-rune/",
+      "file": "./src/art/img-64a273297eac.webp"
+    },
+    "rune:Nef": {
+      "image": "https://d2rdrops.com/icons/misc/rune/nef_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/nef-rune/",
+      "file": "./src/art/img-5fb535c80a16.webp"
+    },
+    "rune:Eth": {
+      "image": "https://d2rdrops.com/icons/misc/rune/eth_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/eth-rune/",
+      "file": "./src/art/img-f8efbbab45d3.webp"
+    },
+    "rune:Ith": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ith_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ith-rune/",
+      "file": "./src/art/img-516fe6369528.webp"
+    },
+    "rune:Tal": {
+      "image": "https://d2rdrops.com/icons/misc/rune/tal_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/tal-rune/",
+      "file": "./src/art/img-a8a5a0b9ed8b.webp"
+    },
+    "rune:Ral": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ral_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ral-rune/",
+      "file": "./src/art/img-62d5cb130703.webp"
+    },
+    "rune:Ort": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ort_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ort-rune/",
+      "file": "./src/art/img-870f522fe70c.webp"
+    },
+    "rune:Thul": {
+      "image": "https://d2rdrops.com/icons/misc/rune/thul_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/thul-rune/",
+      "file": "./src/art/img-41d4286ab904.webp"
+    },
+    "rune:Amn": {
+      "image": "https://d2rdrops.com/icons/misc/rune/amn_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/amn-rune/",
+      "file": "./src/art/img-cfe75e347da5.webp"
+    },
+    "rune:Sol": {
+      "image": "https://d2rdrops.com/icons/misc/rune/sol_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/sol-rune/",
+      "file": "./src/art/img-3b2d5af44e5f.webp"
+    },
+    "rune:Shael": {
+      "image": "https://d2rdrops.com/icons/misc/rune/shael_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/shael-rune/",
+      "file": "./src/art/img-944d84e54378.webp"
+    },
+    "rune:Dol": {
+      "image": "https://d2rdrops.com/icons/misc/rune/dol_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/dol-rune/",
+      "file": "./src/art/img-c647c9c04717.webp"
+    },
+    "rune:Hel": {
+      "image": "https://d2rdrops.com/icons/misc/rune/hel_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/hel-rune/",
+      "file": "./src/art/img-741159348361.webp"
+    },
+    "rune:Io": {
+      "image": "https://d2rdrops.com/icons/misc/rune/io_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/io-rune/",
+      "file": "./src/art/img-746a2ca0af37.webp"
+    },
+    "rune:Lum": {
+      "image": "https://d2rdrops.com/icons/misc/rune/lum_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/lum-rune/",
+      "file": "./src/art/img-3ac9b393f9aa.webp"
+    },
+    "rune:Ko": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ko_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ko-rune/",
+      "file": "./src/art/img-51ea7bff18c3.webp"
+    },
+    "rune:Fal": {
+      "image": "https://d2rdrops.com/icons/misc/rune/fal_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/fal-rune/",
+      "file": "./src/art/img-68e91f2f2735.webp"
+    },
+    "rune:Lem": {
+      "image": "https://d2rdrops.com/icons/misc/rune/lem_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/lem-rune/",
+      "file": "./src/art/img-a00f471af3ee.webp"
+    },
+    "rune:Pul": {
+      "image": "https://d2rdrops.com/icons/misc/rune/pul_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/pul-rune/",
+      "file": "./src/art/img-7f11c56b5e0d.webp"
+    },
+    "rune:Um": {
+      "image": "https://d2rdrops.com/icons/misc/rune/um_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/um-rune/",
+      "file": "./src/art/img-74d31225b9ae.webp"
+    },
+    "rune:Mal": {
+      "image": "https://d2rdrops.com/icons/misc/rune/mal_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/mal-rune/",
+      "file": "./src/art/img-fb168c2b6de8.webp"
+    },
+    "rune:Ist": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ist_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ist-rune/",
+      "file": "./src/art/img-30cafc081f6e.webp"
+    },
+    "rune:Gul": {
+      "image": "https://d2rdrops.com/icons/misc/rune/gul_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/gul-rune/",
+      "file": "./src/art/img-49777bada682.webp"
+    },
+    "rune:Vex": {
+      "image": "https://d2rdrops.com/icons/misc/rune/vex_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/vex-rune/",
+      "file": "./src/art/img-c574f526bf02.webp"
+    },
+    "rune:Ohm": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ohm_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ohm-rune/",
+      "file": "./src/art/img-c65c3215dcd3.webp"
+    },
+    "rune:Lo": {
+      "image": "https://d2rdrops.com/icons/misc/rune/lo_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/lo-rune/",
+      "file": "./src/art/img-aca1aa5b967e.webp"
+    },
+    "rune:Sur": {
+      "image": "https://d2rdrops.com/icons/misc/rune/sur_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/sur-rune/",
+      "file": "./src/art/img-33f2b9cfba41.webp"
+    },
+    "rune:Ber": {
+      "image": "https://d2rdrops.com/icons/misc/rune/ber_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/ber-rune/",
+      "file": "./src/art/img-6e6d6da1a85b.webp"
+    },
+    "rune:Jah": {
+      "image": "https://d2rdrops.com/icons/misc/rune/jah_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/jah-rune/",
+      "file": "./src/art/img-0236e8217735.webp"
+    },
+    "rune:Cham": {
+      "image": "https://d2rdrops.com/icons/misc/rune/cham_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/cham-rune/",
+      "file": "./src/art/img-78021527f610.webp"
+    },
+    "rune:Zod": {
+      "image": "https://d2rdrops.com/icons/misc/rune/zod_rune.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/runes/zod-rune/",
+      "file": "./src/art/img-75d83a143b06.webp"
+    },
+    "class:ama": {
+      "image": "https://d2rdrops.com/icons/hireables/amazonicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/amazon/",
+      "file": "./src/art/img-5fcdb0d28eae.webp"
+    },
+    "class:sor": {
+      "image": "https://d2rdrops.com/icons/hireables/sorceressicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/sorceress/",
+      "file": "./src/art/img-279e6ee4f859.webp"
+    },
+    "class:nec": {
+      "image": "https://d2rdrops.com/icons/hireables/necromancericon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/necromancer/",
+      "file": "./src/art/img-12c5fdf95b67.webp"
+    },
+    "class:pal": {
+      "image": "https://d2rdrops.com/icons/hireables/paladinicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/paladin/",
+      "file": "./src/art/img-2911faf5a172.webp"
+    },
+    "class:bar": {
+      "image": "https://d2rdrops.com/icons/hireables/barbarianicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/barbarian/",
+      "file": "./src/art/img-ac1179ec0c11.webp"
+    },
+    "class:dru": {
+      "image": "https://d2rdrops.com/icons/hireables/druidicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/druid/",
+      "file": "./src/art/img-a428f586309d.webp"
+    },
+    "class:ass": {
+      "image": "https://d2rdrops.com/icons/hireables/assassinicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/assassin/",
+      "file": "./src/art/img-fdd1ffca2209.webp"
+    },
+    "class:war": {
+      "image": "https://d2rdrops.com/icons/hireables/warlockicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/warlock/",
+      "file": "./src/art/img-61385b4413e5.webp"
+    },
+    "hero": {
+      "image": "https://d2rdrops.com/monsters/baalcrab.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/targets/baal/",
+      "file": "./src/art/img-2baac92ddd2b.webp"
+    }
+  },
+  "skills": {
+    "6": {
+      "image": "https://d2rdrops.com/icons/skills/magic-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/magic-arrow/"
+    },
+    "7": {
+      "image": "https://d2rdrops.com/icons/skills/fire-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-arrow/"
+    },
+    "11": {
+      "image": "https://d2rdrops.com/icons/skills/cold-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cold-arrow/"
+    },
+    "12": {
+      "image": "https://d2rdrops.com/icons/skills/multiple-shot.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/multiple-shot/"
+    },
+    "16": {
+      "image": "https://d2rdrops.com/icons/skills/exploding-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/exploding-arrow/"
+    },
+    "21": {
+      "image": "https://d2rdrops.com/icons/skills/ice-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/ice-arrow/"
+    },
+    "22": {
+      "image": "https://d2rdrops.com/icons/skills/guided-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/guided-arrow/"
+    },
+    "26": {
+      "image": "https://d2rdrops.com/icons/skills/strafe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/strafe/"
+    },
+    "27": {
+      "image": "https://d2rdrops.com/icons/skills/immolation-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/immolation-arrow/"
+    },
+    "31": {
+      "image": "https://d2rdrops.com/icons/skills/freezing-arrow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/freezing-arrow/"
+    },
+    "8": {
+      "image": "https://d2rdrops.com/icons/skills/inner-sight.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/inner-sight/"
+    },
+    "9": {
+      "image": "https://d2rdrops.com/icons/skills/critical-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/critical-strike/"
+    },
+    "13": {
+      "image": "https://d2rdrops.com/icons/skills/dodge.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dodge/"
+    },
+    "17": {
+      "image": "https://d2rdrops.com/icons/skills/slow-missiles.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/slow-missiles/"
+    },
+    "18": {
+      "image": "https://d2rdrops.com/icons/skills/avoid.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/avoid/"
+    },
+    "23": {
+      "image": "https://d2rdrops.com/icons/skills/penetrate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/penetrate/"
+    },
+    "28": {
+      "image": "https://d2rdrops.com/icons/skills/decoy.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/decoy/"
+    },
+    "29": {
+      "image": "https://d2rdrops.com/icons/skills/evade.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/evade/"
+    },
+    "32": {
+      "image": "https://d2rdrops.com/icons/skills/valkyrie.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/valkyrie/"
+    },
+    "33": {
+      "image": "https://d2rdrops.com/icons/skills/pierce.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/pierce/"
+    },
+    "10": {
+      "image": "https://d2rdrops.com/icons/skills/jab.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/jab/"
+    },
+    "14": {
+      "image": "https://d2rdrops.com/icons/skills/power-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/power-strike/"
+    },
+    "15": {
+      "image": "https://d2rdrops.com/icons/skills/poison-javelin.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-javelin/"
+    },
+    "19": {
+      "image": "https://d2rdrops.com/icons/skills/impale.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/impale/"
+    },
+    "20": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-bolt/"
+    },
+    "24": {
+      "image": "https://d2rdrops.com/icons/skills/charged-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/charged-strike/"
+    },
+    "25": {
+      "image": "https://d2rdrops.com/icons/skills/plague-javelin.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/plague-javelin/"
+    },
+    "30": {
+      "image": "https://d2rdrops.com/icons/skills/fend.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fend/"
+    },
+    "34": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-strike/"
+    },
+    "35": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-fury.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-fury/"
+    },
+    "36": {
+      "image": "https://d2rdrops.com/icons/skills/fire-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-bolt/"
+    },
+    "37": {
+      "image": "https://d2rdrops.com/icons/skills/warmth.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/warmth/"
+    },
+    "41": {
+      "image": "https://d2rdrops.com/icons/skills/inferno.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/inferno/"
+    },
+    "46": {
+      "image": "https://d2rdrops.com/icons/skills/blaze.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blaze/"
+    },
+    "47": {
+      "image": "https://d2rdrops.com/icons/skills/fire-ball.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-ball/"
+    },
+    "51": {
+      "image": "https://d2rdrops.com/icons/skills/fire-wall.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-wall/"
+    },
+    "52": {
+      "image": "https://d2rdrops.com/icons/skills/enchant.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/enchant/"
+    },
+    "56": {
+      "image": "https://d2rdrops.com/icons/skills/meteor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/meteor/"
+    },
+    "61": {
+      "image": "https://d2rdrops.com/icons/skills/fire-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-mastery/"
+    },
+    "62": {
+      "image": "https://d2rdrops.com/icons/skills/hydra.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hydra/"
+    },
+    "38": {
+      "image": "https://d2rdrops.com/icons/skills/charged-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/charged-bolt/"
+    },
+    "42": {
+      "image": "https://d2rdrops.com/icons/skills/static-field.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/static-field/"
+    },
+    "43": {
+      "image": "https://d2rdrops.com/icons/skills/telekinesis.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/telekinesis/"
+    },
+    "48": {
+      "image": "https://d2rdrops.com/icons/skills/nova.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/nova/"
+    },
+    "49": {
+      "image": "https://d2rdrops.com/icons/skills/lightning.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning/"
+    },
+    "53": {
+      "image": "https://d2rdrops.com/icons/skills/chain-lightning.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/chain-lightning/"
+    },
+    "54": {
+      "image": "https://d2rdrops.com/icons/skills/teleport.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/teleport/"
+    },
+    "57": {
+      "image": "https://d2rdrops.com/icons/skills/thunder-storm.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/thunder-storm/"
+    },
+    "58": {
+      "image": "https://d2rdrops.com/icons/skills/energy-shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/energy-shield/"
+    },
+    "63": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-mastery/"
+    },
+    "39": {
+      "image": "https://d2rdrops.com/icons/skills/ice-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/ice-bolt/"
+    },
+    "40": {
+      "image": "https://d2rdrops.com/icons/skills/frozen-armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/frozen-armor/"
+    },
+    "44": {
+      "image": "https://d2rdrops.com/icons/skills/frost-nova.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/frost-nova/"
+    },
+    "45": {
+      "image": "https://d2rdrops.com/icons/skills/ice-blast.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/ice-blast/"
+    },
+    "50": {
+      "image": "https://d2rdrops.com/icons/skills/shiver-armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shiver-armor/"
+    },
+    "55": {
+      "image": "https://d2rdrops.com/icons/skills/glacial-spike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/glacial-spike/"
+    },
+    "59": {
+      "image": "https://d2rdrops.com/icons/skills/blizzard.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blizzard/"
+    },
+    "60": {
+      "image": "https://d2rdrops.com/icons/skills/chilling-armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/chilling-armor/"
+    },
+    "64": {
+      "image": "https://d2rdrops.com/icons/skills/frozen-orb.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/frozen-orb/"
+    },
+    "65": {
+      "image": "https://d2rdrops.com/icons/skills/cold-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cold-mastery/"
+    },
+    "66": {
+      "image": "https://d2rdrops.com/icons/skills/amplify-damage.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/amplify-damage/"
+    },
+    "71": {
+      "image": "https://d2rdrops.com/icons/skills/dim-vision.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dim-vision/"
+    },
+    "72": {
+      "image": "https://d2rdrops.com/icons/skills/weaken.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/weaken/"
+    },
+    "76": {
+      "image": "https://d2rdrops.com/icons/skills/iron-maiden.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/iron-maiden/"
+    },
+    "77": {
+      "image": "https://d2rdrops.com/icons/skills/terror.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/terror/"
+    },
+    "81": {
+      "image": "https://d2rdrops.com/icons/skills/confuse.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/confuse/"
+    },
+    "82": {
+      "image": "https://d2rdrops.com/icons/skills/life-tap.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/life-tap/"
+    },
+    "86": {
+      "image": "https://d2rdrops.com/icons/skills/attract.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/attract/"
+    },
+    "87": {
+      "image": "https://d2rdrops.com/icons/skills/decrepify.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/decrepify/"
+    },
+    "91": {
+      "image": "https://d2rdrops.com/icons/skills/lower-resist.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lower-resist/"
+    },
+    "67": {
+      "image": "https://d2rdrops.com/icons/skills/teeth.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/teeth/"
+    },
+    "68": {
+      "image": "https://d2rdrops.com/icons/skills/bone-armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bone-armor/"
+    },
+    "73": {
+      "image": "https://d2rdrops.com/icons/skills/poison-dagger.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-dagger/"
+    },
+    "74": {
+      "image": "https://d2rdrops.com/icons/skills/corpse-explosion.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/corpse-explosion/"
+    },
+    "78": {
+      "image": "https://d2rdrops.com/icons/skills/bone-wall.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bone-wall/"
+    },
+    "83": {
+      "image": "https://d2rdrops.com/icons/skills/poison-explosion.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-explosion/"
+    },
+    "84": {
+      "image": "https://d2rdrops.com/icons/skills/bone-spear.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bone-spear/"
+    },
+    "88": {
+      "image": "https://d2rdrops.com/icons/skills/bone-prison.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bone-prison/"
+    },
+    "92": {
+      "image": "https://d2rdrops.com/icons/skills/poison-nova.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-nova/"
+    },
+    "93": {
+      "image": "https://d2rdrops.com/icons/skills/bone-spirit.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bone-spirit/"
+    },
+    "69": {
+      "image": "https://d2rdrops.com/icons/skills/skeleton-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/skeleton-mastery/"
+    },
+    "70": {
+      "image": "https://d2rdrops.com/icons/skills/raise-skeleton.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/raise-skeleton/"
+    },
+    "75": {
+      "image": "https://d2rdrops.com/icons/skills/clay-golem.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/clay-golem/"
+    },
+    "79": {
+      "image": "https://d2rdrops.com/icons/skills/golem-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/golem-mastery/"
+    },
+    "80": {
+      "image": "https://d2rdrops.com/icons/skills/raise-skeletal-mage.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/raise-skeletal-mage/"
+    },
+    "85": {
+      "image": "https://d2rdrops.com/icons/skills/blood-golem.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blood-golem/"
+    },
+    "89": {
+      "image": "https://d2rdrops.com/icons/skills/summon-resist.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-resist/"
+    },
+    "90": {
+      "image": "https://d2rdrops.com/icons/skills/iron-golem.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/iron-golem/"
+    },
+    "94": {
+      "image": "https://d2rdrops.com/icons/skills/fire-golem.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-golem/"
+    },
+    "95": {
+      "image": "https://d2rdrops.com/icons/skills/revive.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/revive/"
+    },
+    "96": {
+      "image": "https://d2rdrops.com/icons/skills/sacrifice.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/sacrifice/"
+    },
+    "97": {
+      "image": "https://d2rdrops.com/icons/skills/smite.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/smite/"
+    },
+    "101": {
+      "image": "https://d2rdrops.com/icons/skills/holy-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/holy-bolt/"
+    },
+    "106": {
+      "image": "https://d2rdrops.com/icons/skills/zeal.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/zeal/"
+    },
+    "107": {
+      "image": "https://d2rdrops.com/icons/skills/charge.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/charge/"
+    },
+    "111": {
+      "image": "https://d2rdrops.com/icons/skills/vengeance.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/vengeance/"
+    },
+    "112": {
+      "image": "https://d2rdrops.com/icons/skills/blessed-hammer.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blessed-hammer/"
+    },
+    "116": {
+      "image": "https://d2rdrops.com/icons/skills/conversion.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/conversion/"
+    },
+    "117": {
+      "image": "https://d2rdrops.com/icons/skills/holy-shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/holy-shield/"
+    },
+    "121": {
+      "image": "https://d2rdrops.com/icons/skills/fist-of-the-heavens.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fist-of-the-heavens/"
+    },
+    "98": {
+      "image": "https://d2rdrops.com/icons/skills/might.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/might/"
+    },
+    "102": {
+      "image": "https://d2rdrops.com/icons/skills/holy-fire.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/holy-fire/"
+    },
+    "103": {
+      "image": "https://d2rdrops.com/icons/skills/thorns.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/thorns/"
+    },
+    "108": {
+      "image": "https://d2rdrops.com/icons/skills/blessed-aim.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blessed-aim/"
+    },
+    "113": {
+      "image": "https://d2rdrops.com/icons/skills/concentration.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/concentration/"
+    },
+    "114": {
+      "image": "https://d2rdrops.com/icons/skills/holy-freeze.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/holy-freeze/"
+    },
+    "118": {
+      "image": "https://d2rdrops.com/icons/skills/holy-shock.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/holy-shock/"
+    },
+    "119": {
+      "image": "https://d2rdrops.com/icons/skills/sanctuary.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/sanctuary/"
+    },
+    "122": {
+      "image": "https://d2rdrops.com/icons/skills/fanaticism.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fanaticism/"
+    },
+    "123": {
+      "image": "https://d2rdrops.com/icons/skills/conviction.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/conviction/"
+    },
+    "99": {
+      "image": "https://d2rdrops.com/icons/skills/prayer.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/prayer/"
+    },
+    "100": {
+      "image": "https://d2rdrops.com/icons/skills/resist-fire.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/resist-fire/"
+    },
+    "104": {
+      "image": "https://d2rdrops.com/icons/skills/defiance.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/defiance/"
+    },
+    "105": {
+      "image": "https://d2rdrops.com/icons/skills/resist-cold.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/resist-cold/"
+    },
+    "109": {
+      "image": "https://d2rdrops.com/icons/skills/cleansing.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cleansing/"
+    },
+    "110": {
+      "image": "https://d2rdrops.com/icons/skills/resist-lightning.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/resist-lightning/"
+    },
+    "115": {
+      "image": "https://d2rdrops.com/icons/skills/vigor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/vigor/"
+    },
+    "120": {
+      "image": "https://d2rdrops.com/icons/skills/meditation.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/meditation/"
+    },
+    "124": {
+      "image": "https://d2rdrops.com/icons/skills/redemption.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/redemption/"
+    },
+    "125": {
+      "image": "https://d2rdrops.com/icons/skills/salvation.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/salvation/"
+    },
+    "126": {
+      "image": "https://d2rdrops.com/icons/skills/bash.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bash/"
+    },
+    "132": {
+      "image": "https://d2rdrops.com/icons/skills/leap.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/leap/"
+    },
+    "133": {
+      "image": "https://d2rdrops.com/icons/skills/double-swing.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/double-swing/"
+    },
+    "139": {
+      "image": "https://d2rdrops.com/icons/skills/stun.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/stun/"
+    },
+    "140": {
+      "image": "https://d2rdrops.com/icons/skills/double-throw.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/double-throw/"
+    },
+    "143": {
+      "image": "https://d2rdrops.com/icons/skills/leap-attack.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/leap-attack/"
+    },
+    "144": {
+      "image": "https://d2rdrops.com/icons/skills/concentrate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/concentrate/"
+    },
+    "147": {
+      "image": "https://d2rdrops.com/icons/skills/frenzy.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/frenzy/"
+    },
+    "151": {
+      "image": "https://d2rdrops.com/icons/skills/whirlwind.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/whirlwind/"
+    },
+    "152": {
+      "image": "https://d2rdrops.com/icons/skills/berserk.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/berserk/"
+    },
+    "127": {
+      "image": "https://d2rdrops.com/icons/skills/blade-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blade-mastery/"
+    },
+    "128": {
+      "image": "https://d2rdrops.com/icons/skills/axe-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/axe-mastery/"
+    },
+    "129": {
+      "image": "https://d2rdrops.com/icons/skills/mace-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/mace-mastery/"
+    },
+    "134": {
+      "image": "https://d2rdrops.com/icons/skills/polearm-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/polearm-mastery/"
+    },
+    "135": {
+      "image": "https://d2rdrops.com/icons/skills/throwing-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/throwing-mastery/"
+    },
+    "136": {
+      "image": "https://d2rdrops.com/icons/skills/spear-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/spear-mastery/"
+    },
+    "141": {
+      "image": "https://d2rdrops.com/icons/skills/increased-stamina.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/increased-stamina/"
+    },
+    "145": {
+      "image": "https://d2rdrops.com/icons/skills/iron-skin.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/iron-skin/"
+    },
+    "148": {
+      "image": "https://d2rdrops.com/icons/skills/increased-speed.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/increased-speed/"
+    },
+    "153": {
+      "image": "https://d2rdrops.com/icons/skills/natural-resistance.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/natural-resistance/"
+    },
+    "130": {
+      "image": "https://d2rdrops.com/icons/skills/howl.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/howl/"
+    },
+    "131": {
+      "image": "https://d2rdrops.com/icons/skills/find-potion.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/find-potion/"
+    },
+    "137": {
+      "image": "https://d2rdrops.com/icons/skills/taunt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/taunt/"
+    },
+    "138": {
+      "image": "https://d2rdrops.com/icons/skills/shout.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shout/"
+    },
+    "142": {
+      "image": "https://d2rdrops.com/icons/skills/find-item.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/find-item/"
+    },
+    "146": {
+      "image": "https://d2rdrops.com/icons/skills/battle-cry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/battle-cry/"
+    },
+    "149": {
+      "image": "https://d2rdrops.com/icons/skills/battle-orders.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/battle-orders/"
+    },
+    "150": {
+      "image": "https://d2rdrops.com/icons/skills/grim-ward.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/grim-ward/"
+    },
+    "154": {
+      "image": "https://d2rdrops.com/icons/skills/war-cry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/war-cry/"
+    },
+    "155": {
+      "image": "https://d2rdrops.com/icons/skills/battle-command.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/battle-command/"
+    },
+    "221": {
+      "image": "https://d2rdrops.com/icons/skills/raven.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/raven/"
+    },
+    "222": {
+      "image": "https://d2rdrops.com/icons/skills/poison-creeper.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/poison-creeper/"
+    },
+    "226": {
+      "image": "https://d2rdrops.com/icons/skills/oak-sage.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/oak-sage/"
+    },
+    "227": {
+      "image": "https://d2rdrops.com/icons/skills/summon-spirit-wolf.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-spirit-wolf/"
+    },
+    "231": {
+      "image": "https://d2rdrops.com/icons/skills/carrion-vine.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/carrion-vine/"
+    },
+    "236": {
+      "image": "https://d2rdrops.com/icons/skills/heart-of-wolverine.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/heart-of-wolverine/"
+    },
+    "237": {
+      "image": "https://d2rdrops.com/icons/skills/summon-dire-wolf.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-dire-wolf/"
+    },
+    "241": {
+      "image": "https://d2rdrops.com/icons/skills/solar-creeper.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/solar-creeper/"
+    },
+    "246": {
+      "image": "https://d2rdrops.com/icons/skills/spirit-of-barbs.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/spirit-of-barbs/"
+    },
+    "247": {
+      "image": "https://d2rdrops.com/icons/skills/summon-grizzly.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-grizzly/"
+    },
+    "223": {
+      "image": "https://d2rdrops.com/icons/skills/werewolf.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/werewolf/"
+    },
+    "224": {
+      "image": "https://d2rdrops.com/icons/skills/lycanthropy.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lycanthropy/"
+    },
+    "228": {
+      "image": "https://d2rdrops.com/icons/skills/werebear.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/werebear/"
+    },
+    "232": {
+      "image": "https://d2rdrops.com/icons/skills/feral-rage.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/feral-rage/"
+    },
+    "233": {
+      "image": "https://d2rdrops.com/icons/skills/maul.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/maul/"
+    },
+    "238": {
+      "image": "https://d2rdrops.com/icons/skills/rabies.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/rabies/"
+    },
+    "239": {
+      "image": "https://d2rdrops.com/icons/skills/fire-claws.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-claws/"
+    },
+    "242": {
+      "image": "https://d2rdrops.com/icons/skills/hunger.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hunger/"
+    },
+    "243": {
+      "image": "https://d2rdrops.com/icons/skills/shock-wave.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shock-wave/"
+    },
+    "248": {
+      "image": "https://d2rdrops.com/icons/skills/fury.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fury/"
+    },
+    "225": {
+      "image": "https://d2rdrops.com/icons/skills/firestorm.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/firestorm/"
+    },
+    "229": {
+      "image": "https://d2rdrops.com/icons/skills/molten-boulder.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/molten-boulder/"
+    },
+    "230": {
+      "image": "https://d2rdrops.com/icons/skills/arctic-blast.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/arctic-blast/"
+    },
+    "234": {
+      "image": "https://d2rdrops.com/icons/skills/fissure.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fissure/"
+    },
+    "235": {
+      "image": "https://d2rdrops.com/icons/skills/cyclone-armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cyclone-armor/"
+    },
+    "240": {
+      "image": "https://d2rdrops.com/icons/skills/twister.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/twister/"
+    },
+    "244": {
+      "image": "https://d2rdrops.com/icons/skills/volcano.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/volcano/"
+    },
+    "245": {
+      "image": "https://d2rdrops.com/icons/skills/tornado.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/tornado/"
+    },
+    "249": {
+      "image": "https://d2rdrops.com/icons/skills/armageddon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/armageddon/"
+    },
+    "250": {
+      "image": "https://d2rdrops.com/icons/skills/hurricane.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hurricane/"
+    },
+    "251": {
+      "image": "https://d2rdrops.com/icons/skills/fire-blast.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fire-blast/"
+    },
+    "256": {
+      "image": "https://d2rdrops.com/icons/skills/shock-web.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shock-web/"
+    },
+    "257": {
+      "image": "https://d2rdrops.com/icons/skills/blade-sentinel.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blade-sentinel/"
+    },
+    "261": {
+      "image": "https://d2rdrops.com/icons/skills/charged-bolt-sentry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/charged-bolt-sentry/"
+    },
+    "262": {
+      "image": "https://d2rdrops.com/icons/skills/wake-of-fire.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/wake-of-fire/"
+    },
+    "266": {
+      "image": "https://d2rdrops.com/icons/skills/blade-fury.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blade-fury/"
+    },
+    "271": {
+      "image": "https://d2rdrops.com/icons/skills/lightning-sentry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/lightning-sentry/"
+    },
+    "272": {
+      "image": "https://d2rdrops.com/icons/skills/wake-of-inferno.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/wake-of-inferno/"
+    },
+    "276": {
+      "image": "https://d2rdrops.com/icons/skills/death-sentry.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/death-sentry/"
+    },
+    "277": {
+      "image": "https://d2rdrops.com/icons/skills/blade-shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blade-shield/"
+    },
+    "252": {
+      "image": "https://d2rdrops.com/icons/skills/claw-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/claw-mastery/"
+    },
+    "253": {
+      "image": "https://d2rdrops.com/icons/skills/psychic-hammer.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/psychic-hammer/"
+    },
+    "258": {
+      "image": "https://d2rdrops.com/icons/skills/burst-of-speed.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/burst-of-speed/"
+    },
+    "263": {
+      "image": "https://d2rdrops.com/icons/skills/weapon-block.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/weapon-block/"
+    },
+    "264": {
+      "image": "https://d2rdrops.com/icons/skills/cloak-of-shadows.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cloak-of-shadows/"
+    },
+    "267": {
+      "image": "https://d2rdrops.com/icons/skills/fade.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fade/"
+    },
+    "268": {
+      "image": "https://d2rdrops.com/icons/skills/shadow-warrior.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shadow-warrior/"
+    },
+    "273": {
+      "image": "https://d2rdrops.com/icons/skills/mind-blast.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/mind-blast/"
+    },
+    "278": {
+      "image": "https://d2rdrops.com/icons/skills/venom.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/venom/"
+    },
+    "279": {
+      "image": "https://d2rdrops.com/icons/skills/shadow-master.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/shadow-master/"
+    },
+    "254": {
+      "image": "https://d2rdrops.com/icons/skills/tiger-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/tiger-strike/"
+    },
+    "255": {
+      "image": "https://d2rdrops.com/icons/skills/dragon-talon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dragon-talon/"
+    },
+    "259": {
+      "image": "https://d2rdrops.com/icons/skills/fists-of-fire.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/fists-of-fire/"
+    },
+    "260": {
+      "image": "https://d2rdrops.com/icons/skills/dragon-claw.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dragon-claw/"
+    },
+    "265": {
+      "image": "https://d2rdrops.com/icons/skills/cobra-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cobra-strike/"
+    },
+    "269": {
+      "image": "https://d2rdrops.com/icons/skills/claws-of-thunder.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/claws-of-thunder/"
+    },
+    "270": {
+      "image": "https://d2rdrops.com/icons/skills/dragon-tail.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dragon-tail/"
+    },
+    "274": {
+      "image": "https://d2rdrops.com/icons/skills/blades-of-ice.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blades-of-ice/"
+    },
+    "275": {
+      "image": "https://d2rdrops.com/icons/skills/dragon-flight.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/dragon-flight/"
+    },
+    "280": {
+      "image": "https://d2rdrops.com/icons/skills/phoenix-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/phoenix-strike/"
+    },
+    "373": {
+      "image": "https://d2rdrops.com/icons/skills/summon-goatman.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-goatman/"
+    },
+    "374": {
+      "image": "https://d2rdrops.com/icons/skills/demonic-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/demonic-mastery/"
+    },
+    "375": {
+      "image": "https://d2rdrops.com/icons/skills/death-mark.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/death-mark/"
+    },
+    "376": {
+      "image": "https://d2rdrops.com/icons/skills/summon-tainted.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-tainted/"
+    },
+    "377": {
+      "image": "https://d2rdrops.com/icons/skills/summon-defiler.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/summon-defiler/"
+    },
+    "378": {
+      "image": "https://d2rdrops.com/icons/skills/blood-oath.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blood-oath/"
+    },
+    "379": {
+      "image": "https://d2rdrops.com/icons/skills/engorge.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/engorge/"
+    },
+    "380": {
+      "image": "https://d2rdrops.com/icons/skills/blood-boil.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blood-boil/"
+    },
+    "381": {
+      "image": "https://d2rdrops.com/icons/skills/consume.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/consume/"
+    },
+    "382": {
+      "image": "https://d2rdrops.com/icons/skills/bind-demon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/bind-demon/"
+    },
+    "383": {
+      "image": "https://d2rdrops.com/icons/skills/levitation-mastery.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/levitation-mastery/"
+    },
+    "384": {
+      "image": "https://d2rdrops.com/icons/skills/eldritch-blast.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/eldritch-blast/"
+    },
+    "385": {
+      "image": "https://d2rdrops.com/icons/skills/hex-bane.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hex-bane/"
+    },
+    "386": {
+      "image": "https://d2rdrops.com/icons/skills/hex-siphon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hex-siphon/"
+    },
+    "387": {
+      "image": "https://d2rdrops.com/icons/skills/psychic-ward.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/psychic-ward/"
+    },
+    "388": {
+      "image": "https://d2rdrops.com/icons/skills/echoing-strike.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/echoing-strike/"
+    },
+    "389": {
+      "image": "https://d2rdrops.com/icons/skills/hex-purge.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/hex-purge/"
+    },
+    "390": {
+      "image": "https://d2rdrops.com/icons/skills/blade-warp.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/blade-warp/"
+    },
+    "391": {
+      "image": "https://d2rdrops.com/icons/skills/cleave.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/cleave/"
+    },
+    "392": {
+      "image": "https://d2rdrops.com/icons/skills/mirrored-blades.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/mirrored-blades/"
+    },
+    "393": {
+      "image": "https://d2rdrops.com/icons/skills/sigil-lethargy.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/sigil-lethargy/"
+    },
+    "394": {
+      "image": "https://d2rdrops.com/icons/skills/ring-of-fire.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/ring-of-fire/"
+    },
+    "395": {
+      "image": "https://d2rdrops.com/icons/skills/miasma-bolt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/miasma-bolt/"
+    },
+    "396": {
+      "image": "https://d2rdrops.com/icons/skills/sigil-rancor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/sigil-rancor/"
+    },
+    "397": {
+      "image": "https://d2rdrops.com/icons/skills/enhanced-entropy.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/enhanced-entropy/"
+    },
+    "398": {
+      "image": "https://d2rdrops.com/icons/skills/flame-wave.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/flame-wave/"
+    },
+    "399": {
+      "image": "https://d2rdrops.com/icons/skills/miasma-chain.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/miasma-chain/"
+    },
+    "400": {
+      "image": "https://d2rdrops.com/icons/skills/sigil-death.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/sigil-death/"
+    },
+    "401": {
+      "image": "https://d2rdrops.com/icons/skills/apocalypse.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/apocalypse/"
+    },
+    "402": {
+      "image": "https://d2rdrops.com/icons/skills/abyss.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/skills/abyss/"
+    }
+  }
+}

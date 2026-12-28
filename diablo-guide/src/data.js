@@ -1149,3 +1149,9 @@ export const lootRules=[
   "부적은 스킬·저항·생명력 등 옵션의 조합이 중요하다.",
   "룬 시세는 고정값이 아니므로 기준일과 실제 거래 기록을 확인한다."
 ];
+
+// Each guide now uses its own real in-game image, rather than a shared generic symbol.
+items.forEach(x=>x.img="item:"+x.id);
+builds.forEach(x=>x.img="build:"+x.id);
+runewords.forEach(x=>x.img="rw:"+x.en);
+bosses.forEach(x=>x.img="boss:"+x.img);
