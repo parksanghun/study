@@ -21,3 +21,10 @@ test('workshop totals repeated runes and multiple copies without counting excess
  assert.equal(r.missing,14);
  assert.deepEqual(cleanWorkshop({picks:{Unknown:5,Spirit:2},stock:{Ber:12,Unknown:4}}),{picks:{Spirit:2},stock:{Ber:12}});
 });
+import {stepCount,enoughStock} from '../src/workshop.js';
+test('fast quantity controls clamp boundaries and never overwrite excess stock',()=>{
+ assert.equal(stepCount(0,-1),0);assert.equal(stepCount(2,1),3);
+ assert.equal(stepCount(999,1),999);assert.equal(stepCount(12,-1),11);
+ assert.equal(enoughStock(1,4),4);assert.equal(enoughStock(8,4),8);
+ assert.equal(enoughStock(0,2000),999);
+});
