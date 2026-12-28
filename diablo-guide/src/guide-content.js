@@ -1,3 +1,4 @@
+import {hybridPath} from './hybrid-guide.js?v=herald-20261229';
 export const seasonURL='https://news.blizzard.com/ko-kr/article/24316567/ii-16';
 const arreat='https://classic.battle.net/diablo2exp/items/';
 const tz='https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded';
@@ -85,3 +86,5 @@ Object.assign(upgradePaths,{
  'frenzy-barb':[['입문','흡수 무기·연기','명중과 생존'],['중급','고뇌·선혈 기수·대군주의 진노','쌍수 공속 검증'],['고급','인내 등 물리 장비','실전 면역 대응']],
  'fire-druid':[['입문','잎새·전승·잠행','화염 기술과 저항'],['중급','영혼·구교복·마수','기술과 패캐'],['고급','파괴참·특화 장비·고급 참','면역과 생존']]
 });
+
+upgradePaths['warlock-tainted-abyss']=hybridPath;

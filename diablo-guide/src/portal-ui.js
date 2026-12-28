@@ -1,7 +1,10 @@
-import {items,builds,runewords,runeN,runeK} from './data.js?v=archive-20261228';
+import {hybridGear,hybridSections,hybridPoints} from './hybrid-guide.js?v=herald-20261229';
+import {skillClasses} from './skill-data.js';
+import {skillArt} from './icons.js?v=archive-20261228';
+import {items,builds,runewords,runeN,runeK} from './data.js?v=herald-20261229';
 import {imgs} from './icons.js?v=archive-20261228';
-import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=archive-20261228';
-import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=ux-20261228';
+import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=herald-20261229';
+import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=herald-20261229';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pic=(k,cl='')=>imgs[k]?'<img src="'+imgs[k]+'" class="'+cl+'" alt="" loading="lazy">':'';
 const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
@@ -72,4 +75,10 @@ export function workshopPage(){
  const list=Object.entries(workshop.picks).map(([en,n])=>{const w=runewords.find(x=>x.en===en);return '<article class="recipe-row">'+pic(w.img)+'<div class="recipe-info"><strong>'+esc(w.n)+' <small>'+esc(w.en)+'</small></strong><p>'+esc(w.r)+' · '+esc(w.base)+'</p></div>'+stepper('recipe',en,n,w.n+' 제작 수량',1)+'<button class="action mini" data-remove-recipe="'+esc(en)+'">삭제</button></article>'}).join('');
  const quick=['Infinity','Enigma','Call to Arms','Spirit','Cure','Grief','Insight'];
  return section('룬워드 제작 재료 계산기','장비를 추가하고 +/− 또는 필요량 버튼으로 빠르게 재료를 맞추세요.')+'<div class="card workshop-picker"><div class="workshop-popular"><strong>자주 만드는 룬워드</strong><div class="quick-recipes">'+quick.map(en=>{const w=runewords.find(w=>w.en===en);return '<button type="button" class="chip quick-recipe" data-quick-recipe="'+esc(en)+'">'+pic(w.img)+'<span>'+esc(w.n)+'</span><b>+'+ (recipeCount(en)?' · '+recipeCount(en):'')+'</b></button>'}).join('')+'</div></div><label>이름 검색 <input id="recipe-query" placeholder="예: 무한, Spirit, Ber" aria-label="룬워드 이름 검색" value="'+esc(recipeQuery)+'"></label><label>제작할 룬워드<select id="recipe-picker" aria-label="룬워드 선택">'+choices.replace('value="'+esc(selectedRecipe)+'"','value="'+esc(selectedRecipe)+'" selected')+'</select></label><button class="action primary" data-add-recipe '+(!choices?'disabled':'')+'>추가 +</button><button class="action" data-reset-recipes>제작 목록 비우기</button></div><div class="recipe-list">'+(list||'<p class="muted">예: 무한 1개, 소집 1개, 영혼 2개</p>')+'</div><div id="workshop-results">'+workshopResults()+'</div><p class="callout warning">3.4에서 신규 업데이트된 룬워드는 RotW 래더·오프라인 등 모드 조건 확인 후 제작하세요. '+link(seasonURL,'공식 패치')+'</p>';
+}
+
+export function hybridDetails(){
+ const skills=skillClasses.war.skills.filter(s=>hybridPoints[s.id]);
+ const skillIcon=s=>{const [cls,c,r]=skillArt[s.id];return '<span class="hybrid-skill-icon" aria-hidden="true" style="background-image:url(./src/art/skills-'+cls+'.webp);background-position:'+(c*20)+'% '+(r*25)+'%"></span>'};
+ return '<div class="portal-section-head"><h2>부위별 구성 · 기존 투자 재사용</h2><small>3.4 · P8 설계 예시</small></div><div class="hybrid-gear">'+hybridGear.map(([slot,n,desc,art])=>'<article class="card hybrid-gear-row">'+pic(art)+'<div><small>'+esc(slot)+'</small><h3>'+esc(n)+'</h3><p>'+esc(desc)+'</p></div></article>').join('')+'</div><div class="portal-section-head"><h2>97레벨 스킬 배분</h2><small>직접 투자 108P · 퀘스트 +12</small></div><div class="card"><div class="hybrid-skill-grid">'+skills.map(s=>'<div class="hybrid-skill">'+skillIcon(s)+'<div><b>'+esc(s.name)+'</b><small>'+esc(s.en)+'</small></div><strong>'+hybridPoints[s.id]+'</strong></div>').join('')+'</div><div class="actions"><button class="action primary" data-hybrid-plan>108P 스킬트리 불러오기</button></div><p class="footnote">기존 투자 계획은 확인 후 교체됩니다. 기술별 시너지 수치는 시뮬레이터에서 확인할 수 있습니다.</p></div><div class="portal-section-head"><h2>5단계 전령 실전 운용</h2></div><div class="article-content">'+hybridSections.map(([t,b],i)=>'<section class="card article-block"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>';
 }

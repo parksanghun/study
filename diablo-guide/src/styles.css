@@ -21,3 +21,16 @@
 }
 .workshop-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.workshop-filters{display:flex;flex-wrap:wrap;gap:6px}.workshop-filters button[aria-pressed=true]{border-color:#af8a54;color:var(--gold);background:#3b3023}.workshop-filters button:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){.workshop-filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.workshop-filters .action{min-height:40px;font-size:12px;padding:6px 7px}}
+
+/* Hybrid Herald build: local game art + compact mobile-readable gear and skill grid. */
+.hybrid-gear,.hybrid-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hybrid-gear-row{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.hybrid-gear-row>img{width:60px;height:60px;object-fit:contain;flex:0 0 60px}
+.hybrid-gear-row h3{font-size:1rem;margin:5px 0}.hybrid-gear-row p{margin:4px 0;font-size:.9rem;line-height:1.65}
+.hybrid-gear-row small,.hybrid-skill small,.synergy-row small{display:block;color:var(--muted,#a79f93);font-size:.78rem}
+.hybrid-skill{display:flex;gap:10px;align-items:center;border-bottom:1px solid #554431;padding:8px 0;min-width:0}
+.hybrid-skill>div{flex:1;min-width:0}.hybrid-skill strong{color:#e5cb87;font-size:1.25rem}
+.hybrid-skill-icon,.synergy-row .game-skill-art{width:42px;height:42px;flex:0 0 42px;display:inline-block;background-size:600% 500%;background-repeat:no-repeat;border:1px solid #7f6545}
+.synergy-panel{border-top:1px solid #675235;margin-top:14px;padding-top:8px}.synergy-panel h4{margin:4px 0 10px;color:#e5cb87}.synergy-panel>small{display:block;color:#bcaa97;margin:10px 0 6px}
+.synergy-row{width:100%;display:flex;align-items:center;text-align:left;gap:8px;padding:6px;border:1px solid #594733;background:#231d17;color:#eadcca;margin:4px 0;border-radius:5px;min-height:50px}.synergy-row span:nth-child(2){flex:1;min-width:0}.synergy-row strong{color:#e5cb87;white-space:nowrap}.synergy-panel p{line-height:1.5;font-size:.86rem}.synergy-row:hover{border-color:#d8b471}
+@media(max-width:650px){.hybrid-gear,.hybrid-skill-grid{grid-template-columns:1fr}.hybrid-gear-row>img{width:48px;height:48px;flex-basis:48px}}

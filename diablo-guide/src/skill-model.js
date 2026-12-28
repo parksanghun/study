@@ -1,3 +1,4 @@
+import {hybridPoints} from './hybrid-guide.js?v=herald-20261229';
 import {skillClasses} from './skill-data.js';
 export const maxLevel=99;
 export const allQuests=511;
@@ -64,3 +65,5 @@ export function decodePlan(hash){
  return valid(p)?p:null;
 }
 export function turretPreset(){const points={373:1,374:20,375:1,376:20,377:3,378:20,379:1,380:20,393:11,396:1,400:10};const p={...blank('war'),level:97,points};return valid(p)?p:blank('war')}
+
+export function hybridPreset(){const p={...blank('war'),level:97,points:{...hybridPoints}};return valid(p)?p:blank('war')}
