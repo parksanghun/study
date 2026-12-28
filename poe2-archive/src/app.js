@@ -1,0 +1,114 @@
+import {Planner,blank,encode,decode} from './model.js?v=1';
+import {TreeMap} from './map.js?v=1';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const kindLabels={start:'직업 시작점',ascStart:'전직 시작점',mastery:'숙련 그룹',notable:'주요 노드',normal:'일반 노드',socket:'주얼 소켓',keystone:'핵심 노드',choice:'전직 선택지'};
+const ascKo={'Infernalist':'인퍼널리스트','Blood Mage':'블러드 메이지','Lich':'리치','Abyssal Lich':'어비설 리치','Deadeye':'데드아이','Pathfinder':'패스파인더','Master at Arms':'마스터 앳 암즈','Knight':'나이트','Assassin':'어쌔신','Infiltrator':'인필트레이터','Titan':'타이탄','Warbringer':'워브링어','Smith of Kitava':'키타바의 대장장이','Stormweaver':'스톰위버','Chronomancer':'크로노맨서','Disciple of Varashta':'바라슈타의 제자','Amazon':'아마존','Spirit Walker':'스피릿 워커','Ritualist':'리추얼리스트','Tactician':'택티션','Witchhunter':'위치헌터','Gemling Legionnaire':'젬링 리저네어','Martial Artist':'마셜 아티스트','Invoker':'인보커','Acolyte of Chayula':'차율라의 수행사제','Oracle':'오라클','Shaman':'샤먼'};
+const korean={'생명력':'life','체력':'life','마나':'mana','힘':'strength','민첩':'dexterity','지능':'intelligence','번개':'lightning','화염':'fire','냉기':'cold','카오스':'chaos','독':'poison','출혈':'bleeding','치명타':'critical','치명':'critical','공격 속도':'attack speed','공속':'attack speed','시전 속도':'cast speed','시속':'cast speed','주문':'spell','공격':'attack','방어도':'armour','회피':'evasion','에너지 보호막':'energy shield','보호막':'energy shield','소환수':'minion','소환':'minion','정신력':'spirit','방패':'shield','막기':'block','저항':'resistance','투사체':'projectile','활':'bow','쇠뇌':'crossbow','지팡이':'staff','양손':'two handed','한손':'one handed','물리':'physical','주얼':'jewel','격노':'rage','점화':'ignite','감전':'shock','동결':'freeze','이동 속도':'movement speed','이동속도':'movement speed','토템':'totem','범위':'area','재사용':'cooldown','회복':'recovery','흡수':'leech','화상':'burning','소켓':'socket','핵심':'keystone','주요':'notable'};
+const nameKo={Strength:'힘',Dexterity:'민첩',Intelligence:'지능',Attribute:'능력치',Life:'생명력',Mana:'마나',Armour:'방어도',Evasion:'회피','Energy Shield':'에너지 보호막','Lightning Damage':'번개 피해','Fire Damage':'화염 피해','Cold Damage':'냉기 피해','Physical Damage':'물리 피해','Spell Damage':'주문 피해','Attack Damage':'공격 피해','Attack Speed':'공격 속도','Cast Speed':'시전 속도','Minion Damage':'소환수 피해','Jewel Socket':'주얼 소켓','Critical Strike Chance':'치명타 확률','Critical Damage Bonus':'치명타 피해 보너스'};
+const normal=s=>String(s).normalize('NFKC').toLowerCase().replace(/[-_\s]/g,'');
+const aliasQuery=q=>{let x=q.trim();for(const k of Object.keys(korean).sort((a,b)=>b.length-a.length))x=x.replaceAll(k,korean[k]);return normal(x)};
+const storeKey='wraeclast-passive-1.0.1-v1';
+let data,planner,p,scope='main',selected=null,map,notice='공식 패시브 트리 1.0.1',saved={},vault=[],undo={},redo={},quick=true,searchList=[];
+function readStore(){try{const x=JSON.parse(localStorage.getItem(storeKey)||'{}');saved=x.drafts&&typeof x.drafts==='object'?x.drafts:{};vault=Array.isArray(x.vault)?x.vault.filter(b=>typeof b.name==='string'&&typeof b.id==='string'&&planner.sanitize(b.plan)).slice(0,40):[];quick=x.quick!==false;return x.active}catch{return null}}
+function persist(){saved[p.cls]=p;try{localStorage.setItem(storeKey,JSON.stringify({drafts:saved,active:p.cls,vault,quick}))}catch{}}
+function hist(obj){return obj[p.cls]||(obj[p.cls]=[])}
+function change(next,msg){if(next===p){say(msg);return}hist(undo).push(p);if(hist(undo).length>100)hist(undo).shift();redo[p.cls]=[];p=next;persist();render(msg)}
+function say(s){notice=s||'';$('#notice').textContent=notice}
+function restore(direction){const src=direction==='undo'?undo:redo,dest=direction==='undo'?redo:undo,prev=hist(src).pop();if(!prev)return;hist(dest).push(p);p=prev;if(scope==='asc'&&!p.asc)scope='main';if(!selected||!planner.visible(p,data.nodes[selected],scope))selected=planner.root(p,scope);persist();render(direction==='undo'?'이전 상태로 돌아갔습니다.':'다시 적용했습니다.')}
+function renderClass(){
+ $('#class-select').innerHTML=data.classes.map(c=>'<button class="class-card '+(p.cls===c.id?'active':'')+'" data-class="'+c.id+'" aria-pressed="'+(p.cls===c.id)+'"><img src="./assets/'+c.art+'" alt=""><b>'+esc(c.ko)+'</b><small>'+esc(c.id)+'</small></button>').join('');
+ const c=planner.cls(p),a=planner.asc(p);$('#ascendancy').innerHTML='<option value="">전직 선택 안 함</option>'+c.asc.map(a=>'<option value="'+a.id+'" '+(p.asc===a.id?'selected':'')+'>'+esc(ascKo[a.name]||a.name)+' · '+esc(a.name)+'</option>').join('');
+ $('#asc-art').innerHTML=a?.art?'<img src="./assets/'+esc(a.art)+'" alt="'+esc(a.name)+'">':'';
+ $('#budget').value=p.budget;$('#asc-budget').value=p.ascBudget;$('#quick-invest').checked=quick;
+}
+function centerClassStrip(){const strip=$('#class-select'),b=strip.querySelector('.class-card.active');if(b&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft=b.offsetLeft-strip.offsetLeft-strip.clientWidth/2+b.offsetWidth/2}
+function renderSummary(){const c=planner.counts(p);$('#summary').innerHTML='<div class="stat"><span>사용한 패시브</span><strong>'+c.main+'<em> / '+c.total+' P</em></strong></div><div class="stat green"><span>남은 패시브</span><strong>'+c.left+'<em> P</em></strong></div><div class="stat"><span>전직 사용</span><strong>'+c.asc+'<em> / '+p.ascBudget+' P</em></strong></div><div class="stat green"><span>남은 전직</span><strong>'+c.ascLeft+'<em> P</em></strong></div>';$('#undo').disabled=!hist(undo).length;$('#redo').disabled=!hist(redo).length}
+function search(){
+ const q=$('#node-search').value.trim(),filter=$('#node-filter').value,active=q||filter!=='all',target=aliasQuery(q);
+ searchList=[];
+ if(active)for(const [id,n] of Object.entries(data.nodes)){
+  if(!planner.visible(p,n,scope)||['start','ascStart','mastery'].includes(n.kind))continue;
+  if(filter==='allocated'&&!p.allocated.includes(+id))continue;
+  if(filter!=='all'&&filter!=='allocated'&&n.kind!==filter)continue;
+  const v=planner.effective(p,+id),terms=normal([v.name,...v.stats,kindLabels[n.kind],nameKo[v.name]||'',...(v.variants||[]).flatMap(x=>x.stats)].join(' '));
+  if(target&&!terms.includes(target)&&!terms.includes(normal(q)))continue;
+  searchList.push(+id)
+ }
+ // Prefer notables/keystones for text search, keep proximity to the active start as tiebreak.
+ const root=data.nodes[planner.root(p,scope)];
+ if(root)searchList.sort((a,b)=>{const va=data.nodes[a],vb=data.nodes[b],priority=x=>x.kind==='keystone'?0:x.kind==='notable'?1:x.kind==='socket'?2:3;return priority(va)-priority(vb)||Math.hypot(va.x-root.x,va.y-root.y)-Math.hypot(vb.x-root.x,vb.y-root.y)});
+ const box=$('#search-results');box.hidden=!active;box.innerHTML=active?'<div class="result-meta">'+searchList.length+'개 일치 · 최대 100개 표시 · 선택하면 지도로 이동</div>'+(searchList.length?searchList.slice(0,100).map(id=>{const v=planner.effective(p,id);return '<button class="result '+(selected===id?'hit':'')+'" data-focus="'+id+'"><span><b>'+esc(nameKo[v.name]?nameKo[v.name]+' · '+v.name:v.name)+'</b><small>'+esc(v.stats.join(' · '))+'</small></span><i>'+esc(kindLabels[v.kind]||v.kind)+' '+(p.allocated.includes(id)?'✓':'')+'</i></button>'}).join(''):'<p class="result-meta">검색 결과 없음 · 영문 키워드로도 찾아보세요.</p>'):'';
+}
+function selectedPath(){return selected?planner.path(p,selected):{path:[],error:'선택된 기술이 없습니다.'}}
+function renderInspector(){
+ const root=planner.root(p,scope),n=selected?planner.effective(p,selected):null,used=p.allocated.includes(selected);
+ if(!n){$('#inspector').innerHTML='<h2>기술 정보</h2><p>지도에서 기술을 터치하거나 이름을 검색하세요.</p>';$('#map-selection').innerHTML='<span>기술 아이콘을 선택하세요.</span>';return}
+ const path=selectedPath(),isRoot=selected===root,displayName=isRoot?(scope==='main'?planner.cls(p).ko+' · '+p.cls:(planner.asc(p)?.name||n.name)):nameKo[n.name]?nameKo[n.name]+' · '+n.name:n.name;
+ let status=used?'✓ 투자 완료':isRoot?'시작점 · 0P':path.error?path.error:path.cost+'P 필요 · '+path.path.length+'개 연결';
+ const canAdd=!used&&!isRoot&&!path.error&&path.path.length>0;
+ let choices='';
+ if(used&&n.attribute)choices='<div class="choice-controls">'+[['str','힘'],['dex','민첩'],['int','지능']].map(([v,label])=>'<button data-choice="'+v+'" aria-pressed="'+(p.choices[selected]===v)+'">'+label+' +5</button>').join('')+'</div>';
+ if(used&&n.variants?.length)choices='<div class="choice-controls">'+n.variants.map((x,i)=>'<button data-variant="'+x.id+'" aria-pressed="'+(p.choices[selected]===x.id)+'">선택 '+(i+1)+' · '+esc(x.stats[0])+'</button>').join('')+'</div>';
+ $('#inspector').innerHTML='<h2>기술 정보</h2><div class="node-title">'+(isRoot?'<img class="node-root-art" src="./assets/'+esc(scope==='main'?planner.cls(p).art:(planner.asc(p)?.art||planner.cls(p).art))+'" alt="">':'<canvas id="node-icon" width="100" height="100"></canvas>')+'<div><h3>'+esc(displayName)+'</h3><small>'+esc(kindLabels[n.kind]||n.kind)+' · #'+selected+'</small></div></div><div class="node-stats">'+(n.stats.length?n.stats.map(t=>'<p>'+esc(t).replace(/\n/g,'<br>')+'</p>').join(''):'<p>'+(isRoot?'이 지점에서 트리가 시작됩니다.':'원본 데이터에 별도 능력치 설명이 없습니다.')+'</p>')+'</div>'+choices+'<p class="node-path '+(path.error&&!used&&!isRoot?'warning':'')+'">'+esc(status)+'</p>'+(canAdd&&path.path.length>1?'<p class="node-path">경로: '+path.path.map(id=>esc(planner.effective(p,id).name)).join(' → ')+'</p>':'')+'<div class="node-actions"><button class="primary" data-invest '+(canAdd?'':'disabled')+'>'+(canAdd?path.cost+'P 투자':'투자')+'</button><button data-refund="'+selected+'" '+(used?'':'disabled')+'>회수</button><button data-focus="'+selected+'">지도 이동</button></div>';
+ $('#map-selection').innerHTML='<span><strong>'+esc(displayName)+'</strong><small>'+esc(status)+'</small></span>'+(canAdd?'<button class="primary" data-invest>'+path.cost+'P 투자</button>':used?'<button data-refund="'+selected+'">회수</button>':'');
+ const icon=$('#node-icon');if(icon&&map)map.drawIcon(icon.getContext('2d'),n,50,50,47,true);
+}
+function renderAlloc(){
+ const list=p.allocated;
+ $('#alloc-panel').innerHTML='<h2>투자한 기술 <span class="badge">'+list.length+'</span></h2><div class="alloc-list">'+(list.length?list.map(id=>{const v=planner.effective(p,id);return '<div class="alloc-row"><button data-focus="'+id+'">'+(v.asc?'✦ ':'')+esc(nameKo[v.name]||v.name)+'</button><button data-refund="'+id+'" aria-label="'+esc(v.name)+' 회수">−</button></div>'}).join(''):'<p>아직 투자하지 않았습니다.</p>')+'</div>';
+}
+function renderVault(){
+ $('#saved-list').innerHTML=vault.length?vault.map(b=>{const c=planner.counts(b.plan);return '<div class="saved-row"><span><b>'+esc(b.name)+'</b><small>'+esc(planner.cls(b.plan).ko)+' · '+c.main+'P / 전직 '+c.asc+'P</small></span><button data-load="'+esc(b.id)+'">불러오기</button><button data-delete="'+esc(b.id)+'">삭제</button></div>'}).join(''):'<p>아직 저장한 빌드가 없습니다.</p>';
+}
+function render(msg=''){
+ if(msg)say(msg);renderClass();renderSummary();
+ for(const b of document.querySelectorAll('[data-scope]')){b.setAttribute('aria-pressed',String(scope===b.dataset.scope));b.disabled=b.dataset.scope==='asc'&&!p.asc}
+ $('#map-label').textContent=scope==='asc'?(planner.asc(p)?.name||'전직'):'공용 패시브 · '+planner.cls(p).ko;
+ if(!selected||!planner.visible(p,data.nodes[selected],scope))selected=planner.root(p,scope);
+ search();const res=selectedPath();map.setState(p,scope,selected,res.path,searchList);renderInspector();renderAlloc();renderVault();
+}
+function select(id,clicked=false){
+ const n=data.nodes[id];if(!n)return;if(planner.scope(n)!==scope){scope=planner.scope(n);if(scope==='asc'&&!p.asc)return}
+ selected=id;
+ const res=planner.path(p,id);
+ if(clicked&&quick&&!res.error&&res.path.length===1&&res.cost<=1){const result=planner.allocate(p,id);if(result.plan!==p){change(result.plan,planner.effective(result.plan,id).name+' 투자 완료 · '+result.cost+'P');return}}
+ render();
+}
+function focus(id){id=+id;select(id,false);map.focus(id);$('#canvas-shell').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function invest(){if(!selected)return;const res=planner.allocate(p,selected);if(res.plan===p){say(res.error);renderInspector();return}change(res.plan,planner.effective(res.plan,selected).name+' · '+res.cost+'P 투자 완료')}
+function refund(id){const res=planner.refund(p,id);change(res.plan,res.error||planner.effective(p,id).name+' 회수 완료')}
+function editBudget(key,n){const value=Math.max(0,Math.min(key==='budget'?180:12,Math.trunc(Number(n)||0))),next={...p,[key]:value};if(!planner.valid(next)){say('이미 사용한 포인트보다 목표를 낮출 수 없습니다.');renderClass();return}change(next,'목표 포인트 변경')}
+async function copy(text){try{await navigator.clipboard.writeText(text);say('복사 완료!')}catch{const t=$('#copy-fallback');t.hidden=false;t.value=text;t.focus();t.select();say('복사할 내용을 선택했습니다.')}}
+function bind(){
+ $('#class-select').addEventListener('click',e=>{const b=e.target.closest('[data-class]');if(!b||b.dataset.class===p.cls)return;persist();p=planner.sanitize(saved[b.dataset.class])||blank(b.dataset.class);scope='main';selected=planner.root(p);$('#node-search').value='';$('#node-filter').value='all';persist();render(planner.cls(p).ko+' 시작 트리');centerClassStrip();map.centerStart()});
+ $('#ascendancy').addEventListener('change',e=>{const res=planner.changeAsc(p,e.target.value);if(res.error){say(res.error);renderClass();return}if(res.removed&&!confirm('기존 전직과 의존 기술 '+res.removed+'개를 회수할까요?')){renderClass();return}scope=res.plan.asc?'asc':'main';selected=planner.root(res.plan,scope);change(res.plan,scope==='asc'?'전직 트리 선택':'전직 해제');map.centerStart()});
+ $('#budget').addEventListener('change',e=>editBudget('budget',e.target.value));$('#asc-budget').addEventListener('change',e=>editBudget('ascBudget',e.target.value));
+ $('#quick-invest').addEventListener('change',e=>{quick=e.target.checked;persist();say(quick?'인접 기술은 한 번 클릭하면 투자합니다.':'모든 기술을 먼저 선택하고 투자 버튼으로 확정합니다.')});
+ for(const b of document.querySelectorAll('[data-scope]'))b.addEventListener('click',()=>{scope=b.dataset.scope;selected=planner.root(p,scope);$('#node-filter').value='all';render();map.centerStart()});
+ $('#node-search').addEventListener('input',()=>{search();map.setState(p,scope,selected,selectedPath().path,searchList)});
+ $('#node-filter').addEventListener('change',()=>{search();map.setState(p,scope,selected,selectedPath().path,searchList)});
+ $('#clear-search').addEventListener('click',()=>{$('#node-search').value='';$('#node-filter').value='all';render();$('#node-search').focus()});
+ $('#node-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&searchList.length){e.preventDefault();focus(searchList[0])}});
+ $('#zoom-in').addEventListener('click',()=>map.zoom(1.35));$('#zoom-out').addEventListener('click',()=>map.zoom(.74));$('#fit-map').addEventListener('click',()=>map.fit());$('#center-start').addEventListener('click',()=>map.centerStart());
+ $('#undo').addEventListener('click',()=>restore('undo'));$('#redo').addEventListener('click',()=>restore('redo'));
+ $('#reset').addEventListener('click',()=>{if(!p.allocated.length||confirm('현재 직업의 투자만 초기화할까요? 보관한 빌드는 유지됩니다.')){change({...p,allocated:[],choices:{}},'초기화 완료');map.centerStart()}});
+ $('#save-build').addEventListener('click',()=>{if(vault.length>=40){say('보관함이 가득 찼습니다. 기존 빌드 하나를 삭제하세요.');return}const name=$('#build-name').value.trim().slice(0,60)||planner.cls(p).ko+' 빌드 '+(vault.length+1);vault.unshift({id:crypto.randomUUID?.()||String(Date.now()),name,plan:JSON.parse(JSON.stringify(p))});$('#build-name').value='';persist();renderVault();say('“'+name+'” 저장 완료')});
+ $('#share-build').addEventListener('click',()=>copy(location.origin+location.pathname+'#plan='+encode(p)));
+ $('#copy-list').addEventListener('click',()=>{const c=planner.counts(p);copy([planner.cls(p).ko+' · '+(planner.asc(p)?.name||'전직 없음')+' · '+c.main+'P / 전직 '+c.asc+'P',...p.allocated.map(i=>{const n=planner.effective(p,i);return n.name+' (#'+i+') '+n.stats.join(' / ')})].join('\n'))});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.focus){focus(d.focus);return}if(d.invest!==undefined){invest();return}if(d.refund){refund(+d.refund);return}
+  if(d.budgetStep){editBudget('budget',p.budget+Number(d.budgetStep));return}if(d.ascStep){editBudget('ascBudget',p.ascBudget+Number(d.ascStep));return}
+  if(d.choice){change(planner.setChoice(p,selected,d.choice),'능력치 선택 완료');return}if(d.variant){change(planner.setChoice(p,selected,+d.variant),'선택 효과 변경');return}
+  if(d.load){const v=vault.find(b=>b.id===d.load),n=v&&planner.sanitize(v.plan);if(n){persist();p=n;scope='main';selected=planner.root(p);persist();render('“'+v.name+'” 불러오기 완료');map.centerStart()}return}
+  if(d.delete){const v=vault.find(b=>b.id===d.delete);if(v&&confirm('“'+v.name+'” 삭제할까요?')){vault=vault.filter(x=>x.id!==d.delete);persist();renderVault();say('빌드 삭제 완료')}return}
+ });
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();restore(e.shiftKey?'redo':'undo')}if(e.key==='Enter'&&e.target.id==='build-name')$('#save-build').click()});
+}
+async function main(){
+ try{const response=await fetch('./tree.json?v=1.0.1');if(!response.ok)throw Error('데이터 응답 '+response.status);data=await response.json();planner=new Planner(data);const active=readStore();
+  p=location.hash.startsWith('#plan=')?decode(location.hash.slice(6),planner):null;p=p||planner.sanitize(saved[active])||blank('Warrior');persist();selected=planner.root(p);
+  $('#version').textContent='POE2 '+data.version+' · GGG 공식';$('#intro-count').innerHTML='<span><b>'+data.classes.length+'</b>직업</span><span><b>'+data.classes.reduce((s,c)=>s+c.asc.length,0)+'</b>전직</span><span><b>'+Object.keys(data.nodes).length.toLocaleString()+'</b>표시 데이터 노드</span>';$('#source-link').href=data.source;
+  map=new TreeMap($('#tree-canvas'),data,planner,{select,refund});bind();render('공식 1.0.1 데이터 로드 완료 · 시작점 근처 기술을 선택하세요.');centerClassStrip();map.centerStart();
+ }catch(e){say('데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.');$('#version').textContent='로드 실패';console.error(e)}
+}
+main();
