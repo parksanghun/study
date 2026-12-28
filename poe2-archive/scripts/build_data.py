@@ -79,6 +79,27 @@ for i,n in rawnodes.items():
 ov_ids={str(v) for c in class_rows for v in c['overrides'].values()}|{str(v) for c in class_rows for a in c['asc'] for v in a['overrides'].values()}
 ov={i:rec(overrides[i]) for i in ov_ids if i in overrides}
 assert len(ov)==len(ov_ids),(len(ov),len(ov_ids))
+# Korean game localization, captured from the paired public English/Korean game
+# exports after exact 1.0.1 English name/stat comparison against GGG.
+locale=json.loads((ROOT/'locales/metadata.json').read_text())
+assert locale['version']==VERSION and locale['officialCommit']==SHA
+localized={}
+for f in locale['files']:
+ for ids,name,stats,*variants in json.loads((ROOT/'locales'/f).read_text()):
+  for i in ids:
+   assert i not in localized,i
+   localized[i]=(name,stats,variants[0] if variants else {})
+assert len(localized)==locale['count']==len(nodes)+len(ov)
+for prefix,rows in [('n',nodes),('o',ov)]:
+ for i,n in rows.items():
+  name,stats,variants=localized[prefix+i]
+  assert len(stats)==len(n['stats']),i
+  n['koName']=name;n['koStats']=stats
+  for v in n.get('variants',[]):
+   v['koStats']=variants[str(v['id'])]
+   assert len(v['koStats'])==len(v['stats']),i
+for c in class_rows:
+ for a in c['asc']:a['ko']=locale['asc'][a['id']]
 # Crop official class art (class0), no generated character substitutes.
 # Ascendancy art sheets use indices from the original classes array even for unimplemented choices.
 for c in class_rows:
@@ -100,7 +121,7 @@ def frames(f):
 def bounds(nodes):
  x=[n['x'] for n in nodes];y=[n['y'] for n in nodes];return [min(x),min(y),max(x),max(y)]
 main=[n for n in nodes.values() if not n.get('asc') and n['kind'] not in ('quest','blighted')]
-tree={'version':VERSION,'commit':SHA,'source':'https://github.com/grindinggear/poe2-skilltree-export/tree/'+SHA,'classes':class_rows,'nodes':nodes,'edges':list(edges.values()),'overrides':ov,'bounds':bounds(main),'icons':frames('skills.json'),'disabledIcons':frames('skills-disabled.json'),'frames':frames('frame.json')}
+tree={'version':VERSION,'commit':SHA,'locale':{'language':'ko','source':locale['source'],'count':locale['count']},'source':'https://github.com/grindinggear/poe2-skilltree-export/tree/'+SHA,'classes':class_rows,'nodes':nodes,'edges':list(edges.values()),'overrides':ov,'bounds':bounds(main),'icons':frames('skills.json'),'disabledIcons':frames('skills-disabled.json'),'frames':frames('frame.json')}
 assert len(class_rows)==10 and sum(len(c['asc']) for c in class_rows)==27
 assert all(str(c['start']) in nodes for c in class_rows)
 assert all(str(a['start']) in nodes for c in class_rows for a in c['asc'])

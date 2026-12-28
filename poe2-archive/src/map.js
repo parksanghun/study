@@ -67,7 +67,7 @@ export class TreeMap {
    const rr=Math.max(r,2.0/s);c.beginPath();c.arc(n.x,n.y,rr,0,Math.PI*2);c.fillStyle=on?'#ad8240':path?'#446b87':n.kind==='mastery'?'#303932':'#1d2324';c.fill();
    if(s>.065&&n.kind!=='start'&&n.kind!=='ascStart'&&n.kind!=='mastery')this.drawIcon(c,n,n.x,n.y,rr*.82,on||path||sel);
    c.lineWidth=(sel?2.5:on||path||found?1.7:1)/s;c.strokeStyle=border;c.stroke();
-   if(n.kind==='start'||n.kind==='ascStart'){c.fillStyle=on?'#eac78d':'#756d5b';c.font='bold '+Math.max(80,11/s)+'px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText(on?'◆':'◇',n.x,n.y);if(s>.07){c.font=Math.max(65,11/s)+'px system-ui';c.fillStyle=on?'#f4ddb0':'#b7ad99';c.fillText(id===this.root?(this.scope==='main'?this.planner.cls(this.p).id:this.planner.asc(this.p)?.name||n.name):'시작점',n.x,n.y+rr+70)}} 
+   if(n.kind==='start'||n.kind==='ascStart'){c.fillStyle=on?'#eac78d':'#756d5b';c.font='bold '+Math.max(80,11/s)+'px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText(on?'◆':'◇',n.x,n.y);if(s>.07){c.font=Math.max(65,11/s)+'px system-ui';c.fillStyle=on?'#f4ddb0':'#b7ad99';c.fillText(id===this.root?(this.scope==='main'?this.planner.cls(this.p).ko:this.planner.asc(this.p)?.ko||n.koName||n.name):'시작점',n.x,n.y+rr+70)}} 
    if(sel||found){c.beginPath();c.arc(n.x,n.y,rr+6/s,0,Math.PI*2);c.strokeStyle=sel?'#f7d18a88':'#8fd9ff88';c.lineWidth=1.5/s;c.stroke()}
   }
   c.restore()

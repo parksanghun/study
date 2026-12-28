@@ -16,8 +16,8 @@ export class Planner {
   const cls=this.cls(p),a=this.asc(p),over=a?.overrides?.[id]??cls?.overrides?.[id];
   let result=over?{...n,...this.d.overrides[over]}:n;
   const choice=p.choices?.[id];
-  if(n.attribute&&['str','dex','int'].includes(choice))result={...result,name:{str:'Strength',dex:'Dexterity',int:'Intelligence'}[choice],stats:['+5 to '+{str:'Strength',dex:'Dexterity',int:'Intelligence'}[choice]]};
-  if(result.variants&&choice){let v=result.variants.find(x=>x.id===choice);if(v)result={...result,stats:v.stats}}
+  if(n.attribute&&['str','dex','int'].includes(choice))result={...result,name:{str:'Strength',dex:'Dexterity',int:'Intelligence'}[choice],stats:['+5 to '+{str:'Strength',dex:'Dexterity',int:'Intelligence'}[choice]],koName:{str:'힘',dex:'민첩',int:'지능'}[choice],koStats:[{str:'힘',dex:'민첩',int:'지능'}[choice]+' +5']};
+  if(result.variants&&choice){let v=result.variants.find(x=>x.id===choice);if(v)result={...result,stats:v.stats,koStats:v.koStats||v.stats}}
   return result;
  }
  unlocked(p,n,set=new Set(p.allocated)){
