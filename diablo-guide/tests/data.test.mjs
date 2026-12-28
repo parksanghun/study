@@ -16,3 +16,8 @@ test('Latest turret guide and spirit threshold included',()=>{
   assert.ok(runewords.some(x=>x.en==='Infinity'&&x.r==='Ber Mal Ber Ist'));
   assert.ok(faq.some(x=>x.en==='Spirit Monarch FCR'));
 });
+test('Legacy index content preserved in redesigned guide',()=>{
+ for(const id of ['hammerdin','blizzard-sorc','lightning-sorc','javazon','fohdin','poison-nec','trapsin','whirlwind-barb','fury-druid'])assert.ok(builds.some(b=>b.id===id),id);
+ for(const en of ['Spirit','Insight','Lore','Smoke','Crescent Moon','Enigma','Fortitude'])assert.ok(runewords.some(r=>r.en===en),en);
+ for(const id of ['monarch-base','crystal-sword-4','shako','arachnid','soj','skiller','anni','res-sc','life-res-sc','ias-ed-jewel','armor-4'])assert.ok(items.some(i=>i.id===id),id);
+});
