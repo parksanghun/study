@@ -550,6 +550,266 @@
       "image": "https://d2rdrops.com/monsters/baalcrab.webp",
       "reference": "https://d2rdrops.com/ko/wiki/targets/baal/",
       "file": "./src/art/img-2baac92ddd2b.webp"
+    },
+    "item:titans-revenge": {
+      "image": "https://d2rdrops.com/icons/weapon/javelin/maiden_javelin.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/titans-revenge/",
+      "file": "./src/art/img-50dc14295ca2.webp"
+    },
+    "item:thunderstroke": {
+      "image": "https://d2rdrops.com/icons/weapon/javelin/maiden_javelin.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/thunderstroke/",
+      "file": "./src/art/img-50dc14295ca2.webp"
+    },
+    "item:windforce": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/long_war_bow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/windforce/",
+      "file": "./src/art/img-8e18cf36dafe.webp"
+    },
+    "item:deaths-web": {
+      "image": "https://d2rdrops.com/icons/weapon/wand/grim_wand.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/deaths-web/",
+      "file": "./src/art/img-46a4469905ae.webp"
+    },
+    "item:the-oculus": {
+      "image": "https://d2rdrops.com/icons/weapon/orb/dragon_stone.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/the-oculus/",
+      "file": "./src/art/img-9ba12725c6ed.webp"
+    },
+    "item:skin-of-the-vipermagi": {
+      "image": "https://d2rdrops.com/icons/armor/armor/leather_armor.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/skin-of-the-vipermagi/",
+      "file": "./src/art/img-edf09fd1e0aa.webp"
+    },
+    "item:magefist": {
+      "image": "https://d2rdrops.com/icons/armor/glove/light_gauntlets.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/magefist/",
+      "file": "./src/art/img-66a7f201de47.webp"
+    },
+    "item:frostburn": {
+      "image": "https://d2rdrops.com/icons/armor/glove/gaunlets_h.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/frostburn/",
+      "file": "./src/art/img-c6ccb844e2a0.webp"
+    },
+    "item:raven-frost": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/raven-frost/",
+      "file": "./src/art/img-7f4ff5420f20.webp"
+    },
+    "item:dwarf-star": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/dwarf-star/",
+      "file": "./src/art/img-7f4ff5420f20.webp"
+    },
+    "item:gore-rider": {
+      "image": "https://d2rdrops.com/icons/armor/boot/plate_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/gore-rider/",
+      "file": "./src/art/img-d1d13ceb511b.webp"
+    },
+    "item:goblin-toe": {
+      "image": "https://d2rdrops.com/icons/armor/boot/light_plate_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/goblin-toe/",
+      "file": "./src/art/img-0f9116c44401.webp"
+    },
+    "item:war-traveler": {
+      "image": "https://d2rdrops.com/icons/armor/boot/light_plate_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/war-traveler/",
+      "file": "./src/art/img-0f9116c44401.webp"
+    },
+    "item:thundergods-vigor": {
+      "image": "https://d2rdrops.com/icons/armor/belt/girdle_h.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/thundergods-vigor/",
+      "file": "./src/art/img-6972f9dd1d13.webp"
+    },
+    "item:verdungos-hearty-cord": {
+      "image": "https://d2rdrops.com/icons/armor/belt/belt_m.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/verdungos-hearty-cord/",
+      "file": "./src/art/img-d29900d4ecd9.webp"
+    },
+    "item:razortail": {
+      "image": "https://d2rdrops.com/icons/armor/belt/light_belt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/razortail/",
+      "file": "./src/art/img-0971a5f3b484.webp"
+    },
+    "item:highlords-wrath": {
+      "image": "https://d2rdrops.com/icons/misc/amulet/amulet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/highlords-wrath/",
+      "file": "./src/art/img-df9ba8173c3f.webp"
+    },
+    "item:atmas-scarab": {
+      "image": "https://d2rdrops.com/icons/misc/amulet/amulet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/atmas-scarab/",
+      "file": "./src/art/img-df9ba8173c3f.webp"
+    },
+    "item:the-reapers-toll": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/scythe.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/the-reapers-toll/",
+      "file": "./src/art/img-5332dd579284.webp"
+    },
+    "item:andariels-visage": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/mask.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/andariels-visage/",
+      "file": "./src/art/img-1b1f4c0001d7.webp"
+    },
+    "item:vampire-gaze": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/bone_helm.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/vampire-gaze/",
+      "file": "./src/art/img-750c414473d0.webp"
+    },
+    "item:kiras-guardian": {
+      "image": "https://d2rdrops.com/icons/armor/circlet/tiara.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/kiras-guardian/",
+      "file": "./src/art/img-a5a80b22f104.webp"
+    },
+    "item:herald-of-zakarum": {
+      "image": "https://d2rdrops.com/icons/armor/shield/aerin_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/herald-of-zakarum/",
+      "file": "./src/art/img-7790eeea1610.webp"
+    },
+    "item:stormshield": {
+      "image": "https://d2rdrops.com/icons/armor/shield/steelclash.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/stormshield/",
+      "file": "./src/art/img-274c28e7f61c.webp"
+    },
+    "item:natures-peace": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/natures-peace/",
+      "file": "./src/art/img-7f4ff5420f20.webp"
+    },
+    "item:laying-of-hands": {
+      "image": "https://d2rdrops.com/icons/armor/glove/gloves_l.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/laying-of-hands/",
+      "file": "./src/art/img-66dabcb96ca7.webp"
+    },
+    "item:griswolds-honor": {
+      "image": "https://d2rdrops.com/icons/armor/shield/crown_shield.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/griswolds-honor/",
+      "file": "./src/art/img-3ef4ad51033f.webp"
+    },
+    "item:griswolds-redemption": {
+      "image": "https://d2rdrops.com/icons/weapon/scepter/war_scepter.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/griswolds-redemption/",
+      "file": "./src/art/img-3a2b426cf239.webp"
+    },
+    "rw:Call to Arms": {
+      "image": "https://d2rdrops.com/icons/weapon/mace/flail.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-f941942bef49.webp"
+    },
+    "rw:Heart of the Oak": {
+      "image": "https://d2rdrops.com/icons/weapon/mace/flail.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-f941942bef49.webp"
+    },
+    "rw:Faith": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/reflex_bow.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-8ef602330fbc.webp"
+    },
+    "rw:Duress": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Black": {
+      "image": "https://d2rdrops.com/icons/weapon/mace/flail.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+      "file": "./src/art/img-f941942bef49.webp"
+    },
+    "rw:Strength": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "rw:Rhyme": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "rw:Leaf": {
+      "image": "https://d2rdrops.com/icons/weapon/staff/long_staff.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+      "file": "./src/art/img-d36b27dec9e0.webp"
+    },
+    "rw:Malice": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "rw:Lawbringer": {
+      "image": "https://d2rdrops.com/icons/weapon/sword/crystal_sword.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-1e5798fc7628.webp"
+    },
+    "rw:Obedience": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/scythe.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-5332dd579284.webp"
+    },
+    "rw:Pride": {
+      "image": "https://d2rdrops.com/icons/weapon/polearm/scythe.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-5332dd579284.webp"
+    },
+    "rw:Chains of Honor": {
+      "image": "https://d2rdrops.com/icons/armor/armor/light_plate.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-93c92b7530d6.webp"
+    },
+    "rw:Phoenix": {
+      "image": "https://d2rdrops.com/icons/armor/shield/kite_shield.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-15b716d7dbc7.webp"
+    },
+    "rw:Dream": {
+      "image": "https://d2rdrops.com/icons/armor/circlet/circlet.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-9cc7d975bbae.webp"
+    },
+    "rw:Beast": {
+      "image": "https://d2rdrops.com/icons/weapon/axe/war_axe.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-2f5db5ddd98f.webp"
+    },
+    "rw:Breath of the Dying": {
+      "image": "https://d2rdrops.com/icons/weapon/axe/war_axe.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-2f5db5ddd98f.webp"
+    },
+    "rw:Death": {
+      "image": "https://d2rdrops.com/icons/weapon/axe/war_axe.webp",
+      "reference": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+      "file": "./src/art/img-2f5db5ddd98f.webp"
+    },
+    "item:deaths-fathom": {
+      "image": "https://d2rdrops.com/icons/weapon/orb/dragon_stone.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/deaths-fathom/",
+      "file": "./src/art/img-9ba12725c6ed.webp"
+    },
+    "item:maras-kaleidoscope": {
+      "image": "https://d2rdrops.com/icons/misc/amulet/amulet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/maras-kaleidoscope/",
+      "file": "./src/art/img-df9ba8173c3f.webp"
+    },
+    "build:fire-sorc": {
+      "image": "https://d2rdrops.com/icons/hireables/sorceressicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/",
+      "file": "./src/art/img-279e6ee4f859.webp"
+    },
+    "build:summon-nec": {
+      "image": "https://d2rdrops.com/icons/hireables/necromancericon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/",
+      "file": "./src/art/img-12c5fdf95b67.webp"
+    },
+    "build:frenzy-barb": {
+      "image": "https://d2rdrops.com/icons/hireables/barbarianicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/",
+      "file": "./src/art/img-ac1179ec0c11.webp"
+    },
+    "build:fire-druid": {
+      "image": "https://d2rdrops.com/icons/hireables/druidicon.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/classes/",
+      "file": "./src/art/img-a428f586309d.webp"
     }
   },
   "skills": {

@@ -41,7 +41,7 @@ export const bosses=[
 export const runeN='El Eld Tir Nef Eth Ith Tal Ral Ort Thul Amn Sol Shael Dol Hel Io Lum Ko Fal Lem Pul Um Mal Ist Gul Vex Ohm Lo Sur Ber Jah Cham Zod'.split(' ');
 export const runeK='엘 엘드 티르 네프 에드 아이드 탈 랄 오르트 주울 앰 솔 샤엘 돌 헬 이오 룸 코 팔 렘 풀 우움 말 이스트 굴 벡스 오움 로 수르 베르 자 참 조드'.split(' ');
 export const hrv=[...Array(14).fill(.0008),.0016,.0016,.01,.01,.01,.02,.04,.06,.1,.16,.25,.5,.75,1.25,1.75,3.5,3,.4,.9];
-export const ladder={Jah:28,Ber:25,Zod:19,Sur:12,Cham:8,Lo:7,Ohm:4,Vex:2};export const standard={Jah:14,Ber:13,Sur:8,Cham:12,Lo:7,Ohm:4,Vex:2.7};
+export const ladder={Ist:1,Jah:28,Ber:25,Zod:19,Sur:12,Cham:8,Lo:7,Ohm:4,Vex:2};export const standard={Ist:1,Jah:14,Ber:13,Sur:8,Cham:12,Lo:7,Ohm:4,Vex:2.7};
 
 items.push(...[
   {
@@ -1149,6 +1149,917 @@ export const lootRules=[
   "부적은 스킬·저항·생명력 등 옵션의 조합이 중요하다.",
   "룬 시세는 고정값이 아니므로 기준일과 실제 거래 기록을 확인한다."
 ];
+
+// Catalog expansion · 2026-12-28: source-linked factual rolls and representative artwork.
+items.push(...[
+ {
+  "id": "titans-revenge",
+  "n": "거인의 복수",
+  "en": "Titan's Revenge",
+  "alias": "자벨마 타이탄",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:titans-revenge",
+  "why": "편의성과 투창 수급을 중시하는 자벨마의 대표 무기.",
+  "rolls": [
+   "피해 증가 150–200%",
+   "생명력 흡수 5–9%",
+   "투창 기술 +2 및 아마존 기술 +2"
+  ],
+  "use": "아마존",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/titans-revenge/"
+ },
+ {
+  "id": "thunderstroke",
+  "n": "천둥일격",
+  "en": "Thunderstroke",
+  "alias": "신타이탄",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:thunderstroke",
+  "why": "전류의 일격 및 번개 저항 감소를 활용하는 보스·고급 사냥용.",
+  "rolls": [
+   "투창 기술 +2–4",
+   "적 번개 저항 -15%",
+   "공속 15%"
+  ],
+  "use": "아마존",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/thunderstroke/"
+ },
+ {
+  "id": "windforce",
+  "n": "바람살",
+  "en": "Windforce",
+  "alias": "윈포",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:windforce",
+  "why": "높은 레벨 비례 최대 피해와 밀쳐내기가 있는 물리 활.",
+  "rolls": [
+   "마나 흡수 6–8%",
+   "공속 20%",
+   "레벨 비례 최대 피해"
+  ],
+  "use": "아마존",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/windforce/"
+ },
+ {
+  "id": "deaths-web",
+  "n": "죽음의 거미줄",
+  "en": "Death's Web",
+  "alias": "데쓰웹 독네크",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:deaths-web",
+  "why": "독 저항 감소가 핵심인 독 강령술사 무기.",
+  "rolls": [
+   "적 독 저항 -40~-50%",
+   "독과 뼈 기술 +1–2",
+   "모든 기술 +2"
+  ],
+  "use": "강령술사",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/deaths-web/"
+ },
+ {
+  "id": "the-oculus",
+  "n": "망울",
+  "en": "The Oculus",
+  "alias": "오큘러스",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:the-oculus",
+  "why": "패캐·저항·매찬을 동시에 확보하는 원소술사 파밍 장비. 피격 순간이동에 주의.",
+  "rolls": [
+   "원소술사 기술 +3",
+   "패캐 30%",
+   "매찬 50%"
+  ],
+  "use": "원소술사",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/the-oculus/"
+ },
+ {
+  "id": "skin-of-the-vipermagi",
+  "n": "독사마술사의 가죽",
+  "en": "Skin of the Vipermagi",
+  "alias": "소서 구교복",
+  "cat": "유니크",
+  "slot": "갑옷",
+  "img": "item:skin-of-the-vipermagi",
+  "why": "수수께끼 전 단계에서 패캐와 저항을 저렴하게 확보.",
+  "rolls": [
+   "모든 저항 20–35",
+   "패캐 30%",
+   "마법 피해 감소 9–13"
+  ],
+  "use": "캐스터",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/skin-of-the-vipermagi/"
+ },
+ {
+  "id": "magefist",
+  "n": "마수",
+  "en": "Magefist",
+  "alias": "메피장",
+  "cat": "유니크",
+  "slot": "장갑",
+  "img": "item:magefist",
+  "why": "캐스터의 패캐 장갑, 화염 빌드에 추가 이점.",
+  "rolls": [
+   "패캐 20%",
+   "화염 기술 +1",
+   "마나 재생 25%"
+  ],
+  "use": "캐스터 · 악마술사",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/magefist/"
+ },
+ {
+  "id": "frostburn",
+  "n": "서리불꽃",
+  "en": "Frostburn",
+  "alias": "프로스트번",
+  "cat": "유니크",
+  "slot": "장갑",
+  "img": "item:frostburn",
+  "why": "최대 마나가 필요한 세팅용. 패캐 장갑과 비교.",
+  "rolls": [
+   "최대 마나 +40%",
+   "방어 증가 10–20%"
+  ],
+  "use": "마나 중심 빌드",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/frostburn/"
+ },
+ {
+  "id": "raven-frost",
+  "n": "칠흑 서리",
+  "en": "Raven Frost",
+  "alias": "레이븐링 레이븐",
+  "cat": "유니크",
+  "slot": "반지",
+  "img": "item:raven-frost",
+  "why": "빙결 방지와 민첩을 확보하는 근접·슴딘용.",
+  "rolls": [
+   "민첩 15–20",
+   "명중률 150–250",
+   "빙결 방지"
+  ],
+  "use": "근접 · 슴딘 · 활아마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/raven-frost/"
+ },
+ {
+  "id": "dwarf-star",
+  "n": "왜성",
+  "en": "Dwarf Star",
+  "alias": "드워프링",
+  "cat": "유니크",
+  "slot": "반지",
+  "img": "item:dwarf-star",
+  "why": "화염 흡수와 금화 수급. 횃불·트라빈컬에서 검토.",
+  "rolls": [
+   "화염 흡수 15%",
+   "마법 피해 감소 12–15",
+   "생명력 +40"
+  ],
+  "use": "슴딘 · 삥바바",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/dwarf-star/"
+ },
+ {
+  "id": "gore-rider",
+  "n": "선혈 기수",
+  "en": "Gore Rider",
+  "alias": "고어라이더",
+  "cat": "유니크",
+  "slot": "장화",
+  "img": "item:gore-rider",
+  "why": "강타·치명적 공격·상처 악화를 함께 제공.",
+  "rolls": [
+   "강타 15%",
+   "치명적 공격 15%",
+   "상처 악화 10%"
+  ],
+  "use": "근접 · 활아마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/gore-rider/"
+ },
+ {
+  "id": "goblin-toe",
+  "n": "고블린 발가락",
+  "en": "Goblin Toe",
+  "alias": "고블린토",
+  "cat": "유니크",
+  "slot": "장화",
+  "img": "item:goblin-toe",
+  "why": "강타 수치를 우선할 때 좋은 저예산 횃불용 장화.",
+  "rolls": [
+   "강타 25%",
+   "이동 속도 보너스 없음"
+  ],
+  "use": "슴딘",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/goblin-toe/"
+ },
+ {
+  "id": "war-traveler",
+  "n": "전쟁 여행자",
+  "en": "War Traveler",
+  "alias": "배추",
+  "cat": "유니크",
+  "slot": "장화",
+  "img": "item:war-traveler",
+  "why": "매찬과 추가 물리 피해를 동시에 얻는 파밍 장화.",
+  "rolls": [
+   "매찬 30–50%",
+   "피해 15–25 추가",
+   "힘·활력 +10"
+  ],
+  "use": "전 직업 · 활아마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/war-traveler/"
+ },
+ {
+  "id": "thundergods-vigor",
+  "n": "천둥신의 박력",
+  "en": "Thundergod's Vigor",
+  "alias": "선더갓 썬더갓",
+  "cat": "유니크",
+  "slot": "벨트",
+  "img": "item:thundergods-vigor",
+  "why": "번개 저항 상한과 흡수로 우버 메피스토 등 대응.",
+  "rolls": [
+   "최대 번개 저항 +10%",
+   "번개 흡수 +20",
+   "힘·활력 +20"
+  ],
+  "use": "슴딘 · 자벨마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/thundergods-vigor/"
+ },
+ {
+  "id": "verdungos-hearty-cord",
+  "n": "베르둔고의 튼튼한 노끈",
+  "en": "Verdungo's Hearty Cord",
+  "alias": "미스릴 벨트",
+  "cat": "유니크",
+  "slot": "벨트",
+  "img": "item:verdungos-hearty-cord",
+  "why": "물리 피해와 생존을 보완하는 벨트.",
+  "rolls": [
+   "물리 피해 감소 10–15%",
+   "활력 30–40",
+   "패힛 10%"
+  ],
+  "use": "근접 · 횃불",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/verdungos-hearty-cord/"
+ },
+ {
+  "id": "razortail",
+  "n": "서슬꼬리",
+  "en": "Razortail",
+  "alias": "관통벨트",
+  "cat": "유니크",
+  "slot": "벨트",
+  "img": "item:razortail",
+  "why": "자벨마·활아마의 관통을 늘려 밀집 몬스터에 유리.",
+  "rolls": [
+   "관통 33%",
+   "민첩 +15",
+   "최대 피해 +10"
+  ],
+  "use": "아마존",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/razortail/"
+ },
+ {
+  "id": "highlords-wrath",
+  "n": "대군주의 진노",
+  "en": "Highlord's Wrath",
+  "alias": "하이로드",
+  "cat": "유니크",
+  "slot": "목걸이",
+  "img": "item:highlords-wrath",
+  "why": "공속 프레임과 치명적 공격을 챙기는 물리 장비.",
+  "rolls": [
+   "공속 20%",
+   "레벨 비례 치명적 공격",
+   "번개 저항 35%"
+  ],
+  "use": "근접 · 활아마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/highlords-wrath/"
+ },
+ {
+  "id": "atmas-scarab",
+  "n": "아트마의 스카라베",
+  "en": "Atma's Scarab",
+  "alias": "아트마",
+  "cat": "유니크",
+  "slot": "목걸이",
+  "img": "item:atmas-scarab",
+  "why": "피해 증폭 발동을 활용하는 물리 활 빌드. 다른 저주와 충돌 검토.",
+  "rolls": [
+   "타격 시 피해 증폭 5%",
+   "독 저항 75%",
+   "명중률 보너스 20%"
+  ],
+  "use": "활아마",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/atmas-scarab/"
+ },
+ {
+  "id": "the-reapers-toll",
+  "n": "사신의 종소리",
+  "en": "The Reaper's Toll",
+  "alias": "사종",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:the-reapers-toll",
+  "why": "노화와 생명력 흡수를 제공하는 물리 빌드 용병 무기.",
+  "rolls": [
+   "생명력 흡수 11–15%",
+   "피해 증가 190–240%",
+   "타격 시 노화 33%"
+  ],
+  "use": "액트2 용병",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/the-reapers-toll/"
+ },
+ {
+  "id": "andariels-visage",
+  "n": "안다리엘의 두개골",
+  "en": "Andariel's Visage",
+  "alias": "안뚜 안다뚜껑",
+  "cat": "유니크",
+  "slot": "투구",
+  "img": "item:andariels-visage",
+  "why": "용병 공속과 흡수, 힘 보완. 화염 저항 패널티를 소켓으로 보완.",
+  "rolls": [
+   "힘 25–30",
+   "생명력 흡수 8–10%",
+   "화염 저항 -30%, 공속 20%"
+  ],
+  "use": "용병",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/andariels-visage/"
+ },
+ {
+  "id": "vampire-gaze",
+  "n": "흡혈귀의 눈길",
+  "en": "Vampire Gaze",
+  "alias": "뱀파장 뱀파이어 게이즈",
+  "cat": "유니크",
+  "slot": "투구",
+  "img": "item:vampire-gaze",
+  "why": "생명력 흡수와 물리 피해 감소로 용병 안정성을 확보.",
+  "rolls": [
+   "물리 피해 감소 15–20%",
+   "생명력 흡수 6–8%",
+   "마법 피해 감소 10–15"
+  ],
+  "use": "용병",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/vampire-gaze/"
+ },
+ {
+  "id": "kiras-guardian",
+  "n": "키라의 수호자",
+  "en": "Kira's Guardian",
+  "alias": "키라",
+  "cat": "유니크",
+  "slot": "투구",
+  "img": "item:kiras-guardian",
+  "why": "저항과 빙결 방지를 우선하는 용병·본체 장비.",
+  "rolls": [
+   "모든 저항 50–70",
+   "빙결 방지",
+   "패힛 20%"
+  ],
+  "use": "용병 · 생존",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/kiras-guardian/"
+ },
+ {
+  "id": "herald-of-zakarum",
+  "n": "자카룸의 전령",
+  "en": "Herald of Zakarum",
+  "alias": "자카럼 쉴드",
+  "cat": "유니크",
+  "slot": "방패",
+  "img": "item:herald-of-zakarum",
+  "why": "성기사 기술과 방어를 함께 확보하는 유니크 방패.",
+  "rolls": [
+   "모든 저항 +50",
+   "성기사 +2, 전투 기술 +2",
+   "방어 증가 150–200%"
+  ],
+  "use": "성기사",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/herald-of-zakarum/"
+ },
+ {
+  "id": "stormshield",
+  "n": "폭풍막이",
+  "en": "Stormshield",
+  "alias": "유닉 모너크",
+  "cat": "유니크",
+  "slot": "방패",
+  "img": "item:stormshield",
+  "why": "물리 피해를 줄이는 단단한 방패. 패캐와 기술이 필요한 경우 영혼과 비교.",
+  "rolls": [
+   "물리 피해 감소 35%",
+   "막기 속도 35%",
+   "냉기 저항 60%, 번개 25%"
+  ],
+  "use": "생존 중심",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/stormshield/"
+ },
+ {
+  "id": "natures-peace",
+  "n": "자연의 평화",
+  "en": "Nature's Peace",
+  "alias": "네이처스 피스",
+  "cat": "유니크",
+  "slot": "반지",
+  "img": "item:natures-peace",
+  "why": "니흘라탁 시체 폭발 위험을 줄일 수 있는 반지. 착용자 막타 기준.",
+  "rolls": [
+   "처치한 괴물이 안식에 듦",
+   "독 저항 20–30%",
+   "피해 감소 7–11"
+  ],
+  "use": "니흘라탁 파밍",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/natures-peace/"
+ },
+ {
+  "id": "laying-of-hands",
+  "n": "안수",
+  "en": "Laying of Hands",
+  "alias": "고무장갑",
+  "cat": "세트",
+  "slot": "장갑",
+  "img": "item:laying-of-hands",
+  "why": "악마 몬스터를 물리 공격으로 잡는 빌드용.",
+  "rolls": [
+   "악마 대상 피해 +350%",
+   "공속 20%",
+   "화염 저항 50%"
+  ],
+  "use": "활아마 · 근접",
+  "url": "https://d2rdrops.com/ko/wiki/set-items/laying-of-hands/"
+ },
+ {
+  "id": "griswolds-honor",
+  "n": "그리스월드의 명예",
+  "en": "Griswold's Honor",
+  "alias": "그리스월드 명예 볼텍스",
+  "cat": "세트",
+  "slot": "방패",
+  "img": "item:griswolds-honor",
+  "why": "3소켓과 기본 저항. 최상급 다이아몬드 3개로 가성비 저항 세팅.",
+  "rolls": [
+   "고정 3소켓",
+   "모든 저항 45",
+   "막기 속도 65%"
+  ],
+  "use": "성기사 · 슴딘",
+  "url": "https://d2rdrops.com/ko/wiki/set-items/griswolds-honor/"
+ },
+ {
+  "id": "griswolds-redemption",
+  "n": "그리스월드의 구원",
+  "en": "Griswold's Redemption",
+  "alias": "그리스월드 구원 카두세우스",
+  "cat": "세트",
+  "slot": "무기",
+  "img": "item:griswolds-redemption",
+  "why": "풀세트의 소켓 자유도. 비싼 주얼 작업 전 3/4소켓 확인.",
+  "rolls": [
+   "3–4소켓 변동",
+   "피해 증가 200–240%",
+   "공속 40%"
+  ],
+  "use": "성기사",
+  "url": "https://d2rdrops.com/ko/wiki/set-items/griswolds-redemption/"
+ },
+ {
+  "id": "deaths-fathom",
+  "n": "죽음의 깊이",
+  "en": "Death's Fathom",
+  "alias": "데쓰패덤 콜뎀",
+  "cat": "유니크",
+  "slot": "무기",
+  "img": "item:deaths-fathom",
+  "why": "냉기 기술 피해가 핵심인 블리자드 원소술사 엔드게임 무기.",
+  "rolls": [
+   "냉기 기술 피해 15–30%",
+   "화염·번개 저항 25–40%",
+   "패캐 20%"
+  ],
+  "use": "원소술사",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/deaths-fathom/"
+ },
+ {
+  "id": "maras-kaleidoscope",
+  "n": "마라의 만화경",
+  "en": "Mara's Kaleidoscope",
+  "alias": "마라목",
+  "cat": "유니크",
+  "slot": "목걸이",
+  "img": "item:maras-kaleidoscope",
+  "why": "모든 기술과 저항을 확보하는 범용 목걸이.",
+  "rolls": [
+   "모든 저항 20–30",
+   "모든 기술 +2",
+   "모든 능력치 +5"
+  ],
+  "use": "전 직업",
+  "url": "https://d2rdrops.com/ko/wiki/uniques/maras-kaleidoscope/"
+ }
+]);
+runewords.push(...[
+ {
+  "n": "소집",
+  "en": "Call to Arms",
+  "cat": "무기",
+  "r": "Amn Ral Mal Ist Ohm",
+  "k": "앰 랄 말 이스트 오움",
+  "base": "5소켓 무기",
+  "note": "전투 지시 수치 우선. 본체 낮은 요구치의 크리스탈 소드/플레일 고려.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Call to Arms"
+ },
+ {
+  "n": "참나무의 심장",
+  "en": "Heart of the Oak",
+  "cat": "무기",
+  "r": "Ko Vex Pul Thul",
+  "k": "코 벡스 풀 주울",
+  "base": "4소켓 지팡이 또는 허용 메이스",
+  "note": "캐스터는 4소켓 플레일 권장. 모든 기술 +3, 패캐 40%와 가변 저항.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Heart of the Oak"
+ },
+ {
+  "n": "신뢰",
+  "en": "Faith",
+  "cat": "무기",
+  "r": "Ohm Jah Lem Eld",
+  "k": "오움 자 렘 엘드",
+  "base": "4소켓 원거리 무기",
+  "note": "광신 오라 12–15 변동. 액트1 용병 착용 가능 베이스/요구치 확인.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Faith"
+ },
+ {
+  "n": "협박",
+  "en": "Duress",
+  "cat": "갑옷",
+  "r": "Shael Um Thul",
+  "k": "샤엘 우움 주울",
+  "base": "3소켓 갑옷",
+  "note": "강타 15%, 상처 악화 33%. 횃불 저예산 갑옷 선택지.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Duress"
+ },
+ {
+  "n": "어둠",
+  "en": "Black",
+  "cat": "무기",
+  "r": "Thul Io Nef",
+  "k": "주울 이오 네프",
+  "base": "3소켓 곤봉·망치·메이스",
+  "note": "3소켓 플레일 추천, 강타 40%로 저예산 슴딘.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+  "img": "rw:Black"
+ },
+ {
+  "n": "힘",
+  "en": "Strength",
+  "cat": "무기",
+  "r": "Amn Tir",
+  "k": "앰 티르",
+  "base": "2소켓 근접 무기",
+  "note": "초반 강타 25%와 생명력 흡수를 확보.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+  "img": "rw:Strength"
+ },
+ {
+  "n": "각운",
+  "en": "Rhyme",
+  "cat": "방패",
+  "r": "Shael Eth",
+  "k": "샤엘 에드",
+  "base": "2소켓 방패",
+  "note": "빙결 방지와 저항, 맨땅 파밍; 성기사 기본 저항 방패 고려.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+  "img": "rw:Rhyme"
+ },
+ {
+  "n": "잎새",
+  "en": "Leaf",
+  "cat": "무기",
+  "r": "Tir Ral",
+  "k": "티르 랄",
+  "base": "2소켓 지팡이",
+  "note": "화염 기술 +3. 법사 화염구 등 기본 기술이 붙은 지팡이 검토.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+  "img": "rw:Leaf"
+ },
+ {
+  "n": "악의",
+  "en": "Malice",
+  "cat": "무기",
+  "r": "Ith El Eth",
+  "k": "아이드 엘 에드",
+  "base": "3소켓 근접 무기",
+  "note": "초반 상처 악화 100%, 생명력 감소에 유의.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-original.shtml",
+  "img": "rw:Malice"
+ },
+ {
+  "n": "집행자",
+  "en": "Lawbringer",
+  "cat": "무기",
+  "r": "Amn Lem Ko",
+  "k": "앰 렘 코",
+  "base": "3소켓 검·망치·셉터",
+  "note": "노화/성역 오라. 안식 옵션으로 시체 활용 빌드와의 충돌 확인.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Lawbringer"
+ },
+ {
+  "n": "순종",
+  "en": "Obedience",
+  "cat": "용병 장비",
+  "r": "Hel Ko Thul Eth Fal",
+  "k": "헬 코 주울 에드 팔",
+  "base": "5소켓 미늘창 (검증된 기존 허용 타입)",
+  "note": "물리 용병의 높은 피해와 강타. 생명력 흡수는 다른 부위에서.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Obedience"
+ },
+ {
+  "n": "긍지",
+  "en": "Pride",
+  "cat": "용병 장비",
+  "r": "Cham Sur Io Lo",
+  "k": "참 수르 이오 로",
+  "base": "4소켓 미늘창",
+  "note": "집중 오라를 고려하는 물리 빌드. 용병 본체 피해·저주 충돌 비교.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Pride"
+ },
+ {
+  "n": "명예의 굴레",
+  "en": "Chains of Honor",
+  "cat": "갑옷",
+  "r": "Dol Um Ber Ist",
+  "k": "돌 우움 베르 이스트",
+  "base": "4소켓 갑옷",
+  "note": "모든 기술 +2 및 모든 저항 +65. 고급 생존형, 수수께끼·인내와 비교.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Chains of Honor"
+ },
+ {
+  "n": "불사조",
+  "en": "Phoenix",
+  "cat": "방패",
+  "r": "Vex Vex Lo Jah",
+  "k": "벡스 벡스 로 자",
+  "base": "4소켓 무기 또는 방패",
+  "note": "속죄 오라 10–15 변동. 시체 활용, 패캐 손실 및 저항 비교.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Phoenix"
+ },
+ {
+  "n": "꿈",
+  "en": "Dream",
+  "cat": "투구",
+  "r": "Io Jah Pul",
+  "k": "이오 자 풀",
+  "base": "3소켓 투구 또는 방패",
+  "note": "신성한 충격 오라 15. 오라 장비 조합 및 모드 확인.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Dream"
+ },
+ {
+  "n": "야수",
+  "en": "Beast",
+  "cat": "무기",
+  "r": "Ber Tir Um Mal Lum",
+  "k": "베르 티르 우움 말 룸",
+  "base": "5소켓 도끼·셉터·망치",
+  "note": "광신 오라 9와 강타. 소환·물리 지원용, 베이스 요구치 확인.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Beast"
+ },
+ {
+  "n": "죽음의 숨결",
+  "en": "Breath of the Dying",
+  "cat": "무기",
+  "r": "Vex Hel El Eld Zod Eth",
+  "k": "벡스 헬 엘 엘드 조드 에드",
+  "base": "6소켓 무기",
+  "note": "파괴 불가와 흡수, 에테리얼 베이스 고려.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Breath of the Dying"
+ },
+ {
+  "n": "죽음",
+  "en": "Death",
+  "cat": "무기",
+  "r": "Hel El Vex Ort Gul",
+  "k": "헬 엘 벡스 오르트 굴",
+  "base": "5소켓 검·도끼",
+  "note": "파괴 불가와 강타. 무기 공속·프레임 별도 검토.",
+  "url": "https://classic.battle.net/diablo2exp/items/runewords-110.shtml",
+  "img": "rw:Death"
+ }
+]);
+const addedGear={"smite-p8": ["goblin-toe", "thundergods-vigor", "verdungos-hearty-cord", "maras-kaleidoscope", "raven-frost", "dwarf-star"], "smite-p1": ["goblin-toe", "thundergods-vigor", "maras-kaleidoscope", "raven-frost", "dwarf-star", "griswolds-honor"], "bow-amazon": ["windforce", "laying-of-hands", "razortail", "gore-rider", "atmas-scarab", "war-traveler"], "hammerdin": ["skin-of-the-vipermagi", "magefist", "maras-kaleidoscope", "herald-of-zakarum"], "blizzard-sorc": ["the-oculus", "skin-of-the-vipermagi", "magefist", "deaths-fathom", "war-traveler"], "lightning-sorc": ["skin-of-the-vipermagi", "magefist", "maras-kaleidoscope"], "javazon": ["titans-revenge", "thunderstroke", "razortail", "thundergods-vigor", "raven-frost"], "fohdin": ["herald-of-zakarum", "magefist", "maras-kaleidoscope"], "poison-nec": ["deaths-web", "skin-of-the-vipermagi", "maras-kaleidoscope"], "trapsin": ["magefist", "skin-of-the-vipermagi", "maras-kaleidoscope"], "whirlwind-barb": ["gore-rider", "highlords-wrath", "raven-frost", "dwarf-star", "verdungos-hearty-cord"], "fury-druid": ["gore-rider", "highlords-wrath", "raven-frost", "verdungos-hearty-cord"]};
+builds.forEach(b=>{if(addedGear[b.id]) b.gear=[...new Set([...b.gear,...addedGear[b.id]])]});
+
+builds.push(...[
+ {
+  "id": "fire-sorc",
+  "n": "화염 원소술사",
+  "en": "Fire Sorceress",
+  "alias": "화염소서 파볼 소서",
+  "cls": "원소술사",
+  "type": "사냥",
+  "img": "build:fire-sorc",
+  "patch": "시즌 16 · 3.4",
+  "state": "성장 방향 · 실전 프레임 미검증",
+  "desc": "화염구·운석 낙하 중심의 원거리 사냥. 화염 면역 대응이 중요합니다.",
+  "gear": [
+   "the-oculus",
+   "skin-of-the-vipermagi",
+   "magefist",
+   "arachnid",
+   "maras-kaleidoscope",
+   "flame-rift"
+  ],
+  "stats": [
+   [
+    "목적",
+    "사냥"
+   ],
+   [
+    "특화",
+    "원거리 광역"
+   ],
+   [
+    "점검",
+    "화염 면역"
+   ],
+   [
+    "운용",
+    "보스 파밍"
+   ]
+  ],
+  "skills": [
+   "화염구 20",
+   "운석 낙하 20",
+   "화염 숙련 20",
+   "화염탄 시너지 · 순간이동 1"
+  ],
+  "notes": "잎새/영혼으로 시작하고 초승달은 번개용이므로 화염 장비와 혼동하지 마세요. 화염 파괴참 사용 시 본인 저항 감소를 보완.",
+  "source": [
+   "https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758",
+   "https://d2rdrops.com/ko/wiki/classes/"
+  ]
+ },
+ {
+  "id": "summon-nec",
+  "n": "소환 강령술사",
+  "en": "Summon Necromancer",
+  "alias": "조폭네크 소환네크",
+  "cls": "강령술사",
+  "type": "사냥",
+  "img": "build:summon-nec",
+  "patch": "시즌 16 · 3.4",
+  "state": "성장 방향 · 실전 프레임 미검증",
+  "desc": "해골 군대로 첫 시체를 만든 후 시체 폭발로 광역 처치.",
+  "gear": [
+   "shako",
+   "spirit-monarch",
+   "maras-kaleidoscope",
+   "arachnid",
+   "the-reapers-toll"
+  ],
+  "stats": [
+   [
+    "목적",
+    "사냥"
+   ],
+   [
+    "특화",
+    "소환 안정"
+   ],
+   [
+    "점검",
+    "시체 폭발"
+   ],
+   [
+    "운용",
+    "저주"
+   ]
+  ],
+  "skills": [
+   "해골 되살리기 20",
+   "해골 숙련 20",
+   "시체 폭발 확장",
+   "피해 증폭 1 · 소환 보조"
+  ],
+  "notes": "저예산은 영혼과 전승, 용병 통찰부터. 고급은 수수께끼의 이동/소환 집중과 야수 같은 지원을 비교. 안식 옵션을 피하세요.",
+  "source": [
+   "https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758",
+   "https://d2rdrops.com/ko/wiki/classes/"
+  ]
+ },
+ {
+  "id": "frenzy-barb",
+  "n": "광분 야만용사",
+  "en": "Frenzy Barbarian",
+  "alias": "프렌지바바 쌍수",
+  "cls": "야만용사",
+  "type": "사냥",
+  "img": "build:frenzy-barb",
+  "patch": "시즌 16 · 3.4",
+  "state": "성장 방향 · 실전 프레임 미검증",
+  "desc": "쌍수 광분으로 이동과 공격을 연속 강화하는 근접 빌드.",
+  "gear": [
+   "grief",
+   "gore-rider",
+   "highlords-wrath",
+   "raven-frost",
+   "verdungos-hearty-cord",
+   "dracul"
+  ],
+  "stats": [
+   [
+    "목적",
+    "사냥"
+   ],
+   [
+    "특화",
+    "근접 쌍수"
+   ],
+   [
+    "점검",
+    "전투 지시"
+   ],
+   [
+    "운용",
+    "보스"
+   ]
+  ],
+  "skills": [
+   "광분 20",
+   "선택한 무기 숙련",
+   "전투 지시 20",
+   "이중 타격 등 시너지 · 광폭화 보조"
+  ],
+  "notes": "무기별 피해, 공속과 명중률을 확인. 원소 저항과 흡수, 물리 면역 해결을 보완한 뒤 무기를 업그레이드.",
+  "source": [
+   "https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758",
+   "https://d2rdrops.com/ko/wiki/classes/"
+  ]
+ },
+ {
+  "id": "fire-druid",
+  "n": "화염 드루이드",
+  "en": "Fire Druid",
+  "alias": "파이어드루 화산 드루",
+  "cls": "드루이드",
+  "type": "사냥",
+  "img": "build:fire-druid",
+  "patch": "시즌 16 · 3.4",
+  "state": "성장 방향 · 실전 프레임 미검증",
+  "desc": "균열과 화산의 광역 피해로 사냥하는 원소 드루이드.",
+  "gear": [
+   "skin-of-the-vipermagi",
+   "magefist",
+   "shako",
+   "maras-kaleidoscope",
+   "flame-rift"
+  ],
+  "stats": [
+   [
+    "목적",
+    "사냥"
+   ],
+   [
+    "특화",
+    "광역 화염"
+   ],
+   [
+    "점검",
+    "지역 특화"
+   ],
+   [
+    "운용",
+    "원소 면역"
+   ]
+  ],
+  "skills": [
+   "균열 · 화산 중심",
+   "화염폭풍 · 타오르는 바위 등 관련 시너지",
+   "참나무 현자 · 소환 보조",
+   "기술 시전 지연 고려"
+  ],
+  "notes": "화염 면역은 파괴참/용병 지원 검토. 기술별 시전 지연과 피해 종류가 다르므로 단순 장비 수치보다 처치 시간을 비교.",
+  "source": [
+   "https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758",
+   "https://d2rdrops.com/ko/wiki/classes/"
+  ]
+ }
+]);
 
 // Each guide now uses its own real in-game image, rather than a shared generic symbol.
 items.forEach(x=>x.img="item:"+x.id);
