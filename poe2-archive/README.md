@@ -10,3 +10,6 @@ Official GGG public export: [POE2 skill tree 1.0.1](https://github.com/grindingg
 Canvas pan/pinch/wheel, zoom, fit/start, Korean+English query, shortest path preview and atomic allocation, separate normal and ascendancy points with user-configurable budgets, class and ascendancy overrides, generic attribute choices, supported multiple-choice variants, unlock constraints, undo/redo, link share and named local saves. Other-class start nodes cannot be traversed. Refund requires connected allocated paths. Quest rewards, weapon-set-specific paths/point conversion, anoints, gear/jewels and full DPS/skill gems calculators not modeled. Default 120+8 are planning settings, not a claim about actual rewards.
 
 All game artwork and data © Grinding Gear Games. Non-affiliated reference tool, official data attribution in site footer. Actual player game client is not modified.
+
+## Public addresses
+The same release artifact is deployed to both the existing `poe2-passive-archive.pages.dev` and the shorter project `poe2kr.pages.dev` (if Cloudflare assigns that exact subdomain). The sites remain separate browser origins; existing local saved plans remain on the original URL. A shared plan hash can be opened on either host. Neither project is deleted or redirected.

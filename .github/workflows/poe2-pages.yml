@@ -35,7 +35,17 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/release/poe2-archive'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: poe2-passive-archive
+            branch: production
+          - project: poe2kr
+            branch: poe2-archive-production
     env:
+      POE2_PROJECT: ${{ matrix.project }}
+      POE2_BRANCH: ${{ matrix.branch }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_SEND_METRICS: 'false'
@@ -56,7 +66,9 @@ jobs:
           account=os.environ["CLOUDFLARE_ACCOUNT_ID"]
           token=os.environ["CLOUDFLARE_API_TOKEN"]
           assert re.fullmatch(r"[0-9a-f]{32}",account) and token
-          name="poe2-passive-archive"
+          name=os.environ["POE2_PROJECT"]
+          branch=os.environ["POE2_BRANCH"]
+          assert (name,branch) in {("poe2-passive-archive","production"),("poe2kr","poe2-archive-production")}
           root="https://api.cloudflare.com/client/v4/accounts/"+account+"/pages/projects"
           headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"}
           def call(method, path, body=None):
@@ -66,13 +78,14 @@ jobs:
               except urllib.error.HTTPError as e:return e.code,json.load(e)
           code,j=call("GET","/"+name)
           if code==404:
-              code,j=call("POST","",{"name":name,"production_branch":"production"})
+              assert name=="poe2kr", "Existing long-address project unexpectedly missing; stopping"
+              code,j=call("POST","",{"name":name,"production_branch":branch})
               assert code in (200,201) and j.get("success"), "Creation failed: "+str([x.get("code") for x in j.get("errors",[])])
               code,j=call("GET","/"+name)
           assert code==200 and j.get("success"), "Unable to verify POE2 project"
           p=j["result"]
           sub=p["subdomain"]
-          assert p["name"]==name and p["production_branch"]=="production" and re.fullmatch(r"poe2-passive-archive(?:-[a-z0-9]+)?\.pages\.dev",sub)
+          assert p["name"]==name and p["production_branch"]==branch and re.fullmatch(re.escape(name)+r"(?:-[a-z0-9]+)?\.pages\.dev",sub)
           assert not p.get("source"),"Unexpected existing Git integration; refusing overwrite"
           assert set(p.get("domains") or []) <= {sub}, "Unexpected custom domains; refusing overwrite"
           print("Verified independent POE2 project:",sub)
@@ -81,6 +94,6 @@ jobs:
           with open(os.environ["GITHUB_ENV"],"a") as f:f.write("POE2_HOST="+sub+"\n")
           PY
       - name: Deploy only POE2
-        run: npx --yes wrangler@4.177.0 pages deploy dist --project-name=poe2-passive-archive --branch=production --commit-dirty=true
+        run: npx --yes wrangler@4.177.0 pages deploy dist --project-name="$POE2_PROJECT" --branch="$POE2_BRANCH" --commit-dirty=true
       - name: Report site URL
         run: echo "POE2 production URL https://$POE2_HOST/"
