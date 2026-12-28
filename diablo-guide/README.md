@@ -36,3 +36,6 @@ npx wrangler pages deploy dist --project-name=diablo-guide --branch=preview-rede
 `#skills` 메뉴에서 8개 직업의 240개 기술을 조작할 수 있습니다. 게임 원본 데이터의 3탭·6행·3열, 요구 레벨·선행 연결을 적용합니다. 최대 하드포인트 20, 99레벨+퀘스트 12점=110, 레벨별 투자 한도를 검증합니다. 직업별 저장, 좌/우 클릭, 터치 +/- 버튼, 예시 빌드와 공유 링크를 지원합니다.
 
 데이터: [blizzhackers/d2data](https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758) skills/skilldesc의 사실값과 [한국어 직업별 기술 목록](https://d2rdrops.com/ko/wiki/classes/warlock/)을 대조했습니다. 기술 240종은 원본 게임 이미지이며 비활성화 표시는 기존 UI 스타일로 처리합니다.
+
+### 모바일 및 클릭 편의성
+기술 아이콘을 터치/클릭하면 기본적으로 필요한 선행 기술을 각각 1포인트씩 자동 투자하고 선택한 기술을 1 올립니다. 상단 체크를 끄면 게임과 동일한 수동 선행 투자 방식입니다. 요구 레벨, 남은 포인트, 최대 레벨 제한은 양쪽 모드 모두 유지하며, 조건이 부족하면 어떤 기술도 변경하지 않습니다.
