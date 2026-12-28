@@ -16,3 +16,5 @@ export function cleanWorkshop(raw){
  for(const r of runeN){const n=countValue(raw?.stock?.[r]);if(n)stock[r]=n}
  return {picks,stock};
 }
+export function stepCount(value,delta){return countValue(countValue(value)+Math.trunc(Number(delta)||0))}
+export function enoughStock(owned,need){return countValue(Math.max(countValue(owned),Number(need)||0))}
