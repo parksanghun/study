@@ -1,4 +1,4 @@
-import {mountSkillPlanner} from "./skill-planner.js?v=skill-touch-20261228";
+import {mountSkillPlanner} from "./skill-planner.js?v=skill-studio-20261228";
 import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js";
 import {imgs} from "./icons.js";
 const routes={home:'홈',builds:'직업별 세팅',skills:'스킬 시뮬레이터',items:'아이템 도감',runewords:'룬워드·베이스',market:'룬 시세·거래',bosses:'보스·사냥터',loot:'줍기·육성 기준',faq:'게임 Q&A',saved:'즐겨찾기',search:'통합 검색',detail:'상세 정보',compare:'아이템 비교'};
