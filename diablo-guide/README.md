@@ -12,12 +12,12 @@ npm run build
 npm run preview
 ```
 
-브라우저에서 http://localhost:4173 를 엽니다. GitHub 공개 브랜치에는 자체 제작 SVG 아이콘만 포함하며, 실제 게임 이미지 사용 권한을 확인한 후 교체합니다.
+브라우저에서 http://localhost:4173 를 엽니다. 게임 기술·장비·룬·직업·보스의 실제 인게임 대표 이미지를 사용합니다. 출처 및 권리 고지는 src/art/SOURCES.json과 사이트 하단에 있습니다.
 
 - src/data.js — 아이템, 빌드, 룬워드, Q&A, 시세 스냅샷
 - src/styles.css — 승인된 반응형 레이아웃
 - src/app.js — 검색, 비교, 즐겨찾기, 룬 환산 및 hash 기반 메뉴 이동
-- src/icons.js — 자체 제작 장식 아이콘
+- src/icons.js — 실제 게임 이미지와 스킬 아틀라스 매핑
 
 시세는 2026-12-27의 참고 스냅샷이며 실시간 가격이 아닙니다. P8 등 실측되지 않은 구성은 미검증으로 표시합니다.
 
@@ -35,4 +35,4 @@ npx wrangler pages deploy dist --project-name=diablo-guide --branch=preview-rede
 
 `#skills` 메뉴에서 8개 직업의 240개 기술을 조작할 수 있습니다. 게임 원본 데이터의 3탭·6행·3열, 요구 레벨·선행 연결을 적용합니다. 최대 하드포인트 20, 99레벨+퀘스트 12점=110, 레벨별 투자 한도를 검증합니다. 직업별 저장, 좌/우 클릭, 터치 +/- 버튼, 예시 빌드와 공유 링크를 지원합니다.
 
-데이터: [blizzhackers/d2data](https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758) skills/skilldesc의 사실값과 [한국어 직업별 기술 목록](https://d2rdrops.com/ko/wiki/classes/warlock/)을 대조했습니다. 원본 게임 아트 대신 자체 제작 아이콘을 사용합니다.
+데이터: [blizzhackers/d2data](https://github.com/blizzhackers/d2data/tree/51e7826e67515f4a84583ebaa882339aeeb99758) skills/skilldesc의 사실값과 [한국어 직업별 기술 목록](https://d2rdrops.com/ko/wiki/classes/warlock/)을 대조했습니다. 기술 240종은 원본 게임 이미지이며 비활성화 표시는 기존 UI 스타일로 처리합니다.
