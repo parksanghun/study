@@ -810,6 +810,21 @@
       "image": "https://d2rdrops.com/icons/hireables/druidicon.webp",
       "reference": "https://d2rdrops.com/ko/wiki/classes/",
       "file": "./src/art/img-a428f586309d.webp"
+    },
+    "rw:Obsession": {
+      "image": "https://d2rdrops.com/icons/weapon/staff/war_staff.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/bases/war-staff/",
+      "file": "./src/art/obsession-war-staff.webp"
+    },
+    "item:ars-dulmephistos": {
+      "image": "https://d2rhub.com/items/game/armor/grimoires/ars_aldiablolos.webp",
+      "reference": "https://d2rhub.com/wiki/unique/ars-dulmephistos",
+      "file": "./src/art/ars-dulmephistos.webp"
+    },
+    "item:wraithstep": {
+      "image": "https://d2rhub.com/items/game/tinted/utb_lgry.webp",
+      "reference": "https://d2rhub.com/wiki/unique/wraithstep",
+      "file": "./src/art/wraithstep.webp"
     }
   },
   "skills": {

@@ -1,4 +1,4 @@
-import {hybridBuild} from './hybrid-guide.js?v=herald-20261229';
+import {hybridBuild} from './hybrid-guide.js?v=obsession-20261229';
 const source='https://d2r.org/';
 export const items=[
 {id:'grief',n:'고뇌',en:'Grief',alias:'슬픔 페이즈 고뇌 슴딘',cat:'룬워드',slot:'무기',img:'grief',why:'슴딘의 직접 피해와 라탭 회복을 높이는 핵심 무기.',rolls:['피해 +340~400 (390~400 우선)','공격 속도 +30~40% (40 선호)'],use:'슴딘 · 질딘 · 야만용사',url:source+'runewords/grief'},
@@ -2061,6 +2061,9 @@ builds.push(...[
   ]
  }
 ]);
+
+items.push(...[{"id": "ars-dulmephistos", "n": "메피스토 고서", "en": "Ars Dul'Mephistos", "alias": "메피 고서 둘메피 마깎", "cat": "유니크", "slot": "고서", "img": "item:ars-dulmephistos", "why": "심연·독기 사슬의 적 마법 저항 감소 및 20~30패캐. 집착과 사용 시 최저 20패캐도 125 달성.", "rolls": ["악마술사 기술 +2", "시전 속도 20~30%", "타격 회복 속도 30%", "적 마법 저항 -10~-20%"], "use": "혼돈·하이브리드 악마술사", "url": "https://d2rhub.com/wiki/unique/ars-dulmephistos"}, {"id": "wraithstep", "n": "망령걸음", "en": "Wraithstep", "alias": "혼돈 악마 기괴 신발", "cat": "유니크", "slot": "신발", "img": "item:wraithstep", "why": "악마 / 혼돈 / 기괴 기술 중 한 계열 +1. 힘 요구 163.", "rolls": ["한 계열 기술 +1", "달리기 30%", "타격 회복 속도 20%", "민첩/마력 각 10~15"], "use": "악마술사", "url": "https://d2r.org/data/uniques/wraithstep"}]);
+runewords.push({"n": "집착", "en": "Obsession", "cat": "무기", "r": "Zod Ist Lem Lum Io Nef", "k": "조드 이스트 렘 룸 이오 네프", "base": "6소켓 워 스태프(War Staff) / 룬 스태프 / 아콘 스태프. 악마술사 전용이면 원소술사 스태프모드 불필요.", "note": "모든 기술 +4 · 65패캐 · 60패힛 · 모든 저항 60~70 · 최대 생명력 15~25%. 하이브리드의 샤코 125패캐 구성에 사용.", "url": "https://news.blizzard.com/en-gb/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live", "img": "rw:Obsession"});
 
 // Each guide now uses its own real in-game image, rather than a shared generic symbol.
 items.forEach(x=>x.img="item:"+x.id);

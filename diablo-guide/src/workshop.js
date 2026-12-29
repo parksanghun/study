@@ -1,4 +1,4 @@
-import {runewords,runeN,runeK,hrv} from './data.js?v=herald-20261229';
+import {runewords,runeN,runeK,hrv} from './data.js?v=obsession-20261229';
 export const countValue=n=>Math.max(0,Math.min(999,Math.trunc(Number(n)||0)));
 export function runeRequirements(recipes, stock={}){
  const need={};

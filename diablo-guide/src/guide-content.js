@@ -1,4 +1,4 @@
-import {hybridPath} from './hybrid-guide.js?v=herald-20261229';
+import {hybridPath} from './hybrid-guide.js?v=obsession-20261229';
 export const seasonURL='https://news.blizzard.com/ko-kr/article/24316567/ii-16';
 const arreat='https://classic.battle.net/diablo2exp/items/';
 const tz='https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded';

@@ -1,8 +1,8 @@
-import {mountSkillPlanner} from "./skill-planner.js?v=herald-20261229";
-import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js?v=herald-20261229";
-import {imgs} from "./icons.js?v=archive-20261228";
-import {articles,farmRoutes} from "./guide-content.js?v=herald-20261229";
-import {hubHome,guideCard,guidePage,articlePage,farmExplorer,buildPath,checklist,toggleCheck,workshopPage,workshopResults,setRecipe,setStock,addRecipe,workshopReset,changeRecipe,changeStock,fillRune,recipeCount,workshopCount,updateRecipeQuery,selectRecipe,toggleMissingOnly,missingRuneText,hybridDetails} from "./portal-ui.js?v=herald-20261229";
+import {mountSkillPlanner} from "./skill-planner.js?v=obsession-20261229";
+import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js?v=obsession-20261229";
+import {imgs} from "./icons.js?v=obsession-20261229";
+import {articles,farmRoutes} from "./guide-content.js?v=obsession-20261229";
+import {hubHome,guideCard,guidePage,articlePage,farmExplorer,buildPath,checklist,toggleCheck,workshopPage,workshopResults,setRecipe,setStock,addRecipe,workshopReset,changeRecipe,changeStock,fillRune,recipeCount,workshopCount,updateRecipeQuery,selectRecipe,toggleMissingOnly,missingRuneText,hybridDetails} from "./portal-ui.js?v=obsession-20261229";
 const routes={home:'홈',guides:'실전 가이드',article:'실전 가이드',workshop:'제작 계산기',builds:'직업별 세팅',skills:'스킬 시뮬레이터',items:'아이템 도감',runewords:'룬워드·베이스',market:'룬 시세·거래',bosses:'보스·사냥터',loot:'줍기·육성 기준',faq:'게임 Q&A',saved:'즐겨찾기',search:'통합 검색',detail:'상세 정보',compare:'아이템 비교'};
 const app=document.querySelector('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s’'·:]/g,'');

@@ -1,7 +1,7 @@
-import {synergyRows} from './skill-synergy.js?v=herald-20261229';
+import {synergyRows} from './skill-synergy.js?v=obsession-20261229';
 import {imgs,skillArt} from "./icons.js";
 import {skillClasses} from './skill-data.js';
-import {blank,valid,spent,budget,cap,questPoints,questValue,reason,change,planInvestment,encodePlan,decodePlan,turretPreset,hybridPreset} from './skill-model.js?v=herald-20261229';
+import {blank,valid,spent,budget,cap,questPoints,questValue,reason,change,planInvestment,encodePlan,decodePlan,turretPreset,hybridPreset} from './skill-model.js?v=obsession-20261229';
 import {MAX_BUILDS,normalizeBonus,clonePlan,cleanLibrary,makeRecord,minimumLevel,breakdown,comparePlans,formatPlan} from './skill-library.js?v=skill-studio-20261228';
 const storageKey='hell-archive-skill-plans-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));

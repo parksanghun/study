@@ -1,4 +1,4 @@
-import {hybridPoints} from './hybrid-guide.js?v=herald-20261229';
+import {hybridPoints} from './hybrid-guide.js?v=obsession-20261229';
 import {skillClasses} from './skill-data.js';
 export const maxLevel=99;
 export const allQuests=511;
