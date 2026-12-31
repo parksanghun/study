@@ -1,4 +1,5 @@
-import {hybridPath} from './hybrid-guide.js?v=obsession-20261229';
+import {bowArticle} from './bow-guide.js?v=bowlock-20270101';
+import {hybridPath} from './hybrid-guide.js?v=bowlock-20270101';
 export const seasonURL='https://news.blizzard.com/ko-kr/article/24316567/ii-16';
 const arreat='https://classic.battle.net/diablo2exp/items/';
 const tz='https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded';
@@ -88,3 +89,6 @@ Object.assign(upgradePaths,{
 });
 
 upgradePaths['warlock-tainted-abyss']=hybridPath;
+
+articles.unshift(bowArticle);
+upgradePaths['warlock-bane']=[['입문','눈보라 포 · 구교복 · 마수','100% 관통과 저항, 명중 우선'],['중급','업발리 · 수수께끼 · 75패캐','물리 피해와 이동성 보강'],['고급','안개 · 신뢰 용병 · 감시자의 빛','공속·마법 피해·전령 실측 비교']];

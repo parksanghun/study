@@ -1,10 +1,11 @@
-import {hybridGear,hybridSections,hybridPoints,obsessionFcr,obsessionGear,obsessionNotes} from './hybrid-guide.js?v=obsession-20261229';
+import {bowPoints,bowBindPoints,bowGear,bowSections} from './bow-guide.js?v=bowlock-20270101';
+import {hybridGear,hybridSections,hybridPoints,obsessionFcr,obsessionGear,obsessionNotes} from './hybrid-guide.js?v=bowlock-20270101';
 import {skillClasses} from './skill-data.js';
-import {skillArt} from './icons.js?v=obsession-20261229';
-import {items,builds,runewords,runeN,runeK} from './data.js?v=obsession-20261229';
-import {imgs} from './icons.js?v=obsession-20261229';
-import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=obsession-20261229';
-import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=obsession-20261229';
+import {skillArt} from './icons.js?v=bowlock-20270101';
+import {items,builds,runewords,runeN,runeK} from './data.js?v=bowlock-20270101';
+import {imgs} from './icons.js?v=bowlock-20270101';
+import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=bowlock-20270101';
+import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=bowlock-20270101';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pic=(k,cl='')=>imgs[k]?'<img src="'+imgs[k]+'" class="'+cl+'" alt="" loading="lazy">':'';
 const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
@@ -23,7 +24,7 @@ export function guidePage(query='',category='전체'){
 export function articlePage(id){
  const a=articles.find(a=>a.id===id);
  if(!a)return section('가이드 없음','요청한 가이드를 찾지 못했습니다.')+'<button class="action" data-route="guides">가이드 목록</button>';
- return '<div class="actions"><button class="action" data-return="guides">‹ 이전 가이드</button></div><div class="detailhero">'+pic(a.art)+'<div><span class="badge">'+esc(a.category)+'</span><h1>'+esc(a.title)+'</h1><p>'+esc(a.en)+'</p></div></div><p class="callout">'+esc(a.summary)+'</p><div class="article-content">'+a.sections.map(([t,b],i)=>'<section class="card article-block"><span class="article-number">0'+(i+1)+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>'+(a.related.length?'<h2 class="portal-subhead">관련 세팅·아이템</h2><div class="related-grid">'+a.related.map(([type,id])=>{const it=(type==='item'?items:builds).find(x=>x.id===id);return it?mini(it,type):''}).join('')+'</div>':'')+'<section class="card article-sources"><h3>검증 자료</h3>'+a.links.map(([u,n])=>'<p>'+link(u,n)+'</p>').join('')+'<small>내용 점검: 2026-12-28 · 사이트의 정리/권장 방향이며 실제 플레이 결과를 보장하지 않습니다.</small></section>';
+ return '<div class="actions"><button class="action" data-return="guides">‹ 이전 가이드</button></div><div class="detailhero">'+pic(a.art)+'<div><span class="badge">'+esc(a.category)+'</span><h1>'+esc(a.title)+'</h1><p>'+esc(a.en)+'</p></div></div><p class="callout">'+esc(a.summary)+'</p><div class="article-content">'+a.sections.map(([t,b],i)=>'<section class="card article-block"><span class="article-number">0'+(i+1)+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>'+(a.related.length?'<h2 class="portal-subhead">관련 세팅·아이템</h2><div class="related-grid">'+a.related.map(([type,id])=>{const it=(type==='item'?items:builds).find(x=>x.id===id);return it?mini(it,type):''}).join('')+'</div>':'')+'<section class="card article-sources"><h3>검증 자료</h3>'+a.links.map(([u,n])=>'<p>'+link(u,n)+'</p>').join('')+'<small>내용 점검: '+esc(a.id==='bowlock-p8'?'2027-01-01':'2026-12-28')+' · 사이트의 정리/권장 방향이며 실제 플레이 결과를 보장하지 않습니다.</small></section>';
 }
 export function farmExplorer(goal='전체'){
  const goals=['전체',...new Set(farmRoutes.flatMap(f=>f.goals))],list=farmRoutes.filter(f=>goal==='전체'||f.goals.includes(goal));
@@ -85,4 +86,10 @@ export function hybridDetails(){
  const skills=skillClasses.war.skills.filter(s=>hybridPoints[s.id]);
  const skillIcon=s=>{const [cls,c,r]=skillArt[s.id];return '<span class="hybrid-skill-icon" aria-hidden="true" style="background-image:url(./src/art/skills-'+cls+'.webp);background-position:'+(c*20)+'% '+(r*25)+'%"></span>'};
  return '<div class="portal-section-head"><h2>세팅 A · 본체 무한 / 기존 투자 재사용</h2><small>3.4 · P8 설계 예시</small></div><div class="hybrid-gear">'+hybridGear.map(([slot,n,desc,art])=>'<article class="card hybrid-gear-row">'+pic(art)+'<div><small>'+esc(slot)+'</small><h3>'+esc(n)+'</h3><p>'+esc(desc)+'</p></div></article>').join('')+'</div>'+obsessionDetails()+'<div class="portal-section-head"><h2>97레벨 스킬 배분</h2><small>직접 투자 108P · 퀘스트 +12</small></div><div class="card"><div class="hybrid-skill-grid">'+skills.map(s=>'<div class="hybrid-skill">'+skillIcon(s)+'<div><b>'+esc(s.name)+'</b><small>'+esc(s.en)+'</small></div><strong>'+hybridPoints[s.id]+'</strong></div>').join('')+'</div><div class="actions"><button class="action primary" data-hybrid-plan>108P 스킬트리 불러오기</button></div><p class="footnote">기존 투자 계획은 확인 후 교체됩니다. 기술별 시너지 수치는 시뮬레이터에서 확인할 수 있습니다.</p></div><div class="portal-section-head"><h2>5단계 전령 실전 운용</h2></div><div class="article-content">'+hybridSections.map(([t,b],i)=>'<section class="card article-block"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>';
+}
+
+export function bowDetails(){
+ const icons=s=>{const a=skillArt[s.id];return a?'<span class="hybrid-skill-icon" aria-hidden="true" style="background-image:url(./src/art/skills-'+a[0]+'.webp);background-position:'+(a[1]*20)+'% '+(a[2]*25)+'%"></span>':''};
+ const plan=(pts,heading,btn,label)=>'<div class="portal-section-head"><h2>'+esc(heading)+'</h2><small>90레벨 · 101P · 퀘스트 +12</small></div><div class="card"><div class="hybrid-skill-grid">'+skillClasses.war.skills.filter(s=>pts[s.id]).map(s=>'<div class="hybrid-skill">'+icons(s)+'<div><b>'+esc(s.name)+'</b><small>'+esc(s.en)+'</small></div><strong>'+pts[s.id]+'</strong></div>').join('')+'</div><div class="actions"><button class="action primary" data-bow-plan="'+btn+'">'+esc(label)+'</button></div><p class="footnote">기존 계획을 교체하기 전 확인합니다.</p></div>';
+ return '<div class="actions"><button class="action primary" data-article="bowlock-p8">공략 및 활아마 비교 읽기</button><button class="action" data-workshop-add="Mist">안개 제작 목록에 추가</button></div><div class="portal-section-head"><h2>장비 · 추천 / 대안</h2><small>실제 게임 대표 이미지 · 동일 슬롯은 대안</small></div><div class="hybrid-gear">'+bowGear.map(([slot,n,desc,art])=>'<article class="card hybrid-gear-row">'+pic(art)+'<div><small>'+esc(slot)+'</small><h3>'+esc(n)+'</h3><p>'+esc(desc)+'</p></div></article>').join('')+'</div>'+plan(bowPoints,'세팅 A · 재앙 마법 화력형','bow','101P 화력형 불러오기')+plan(bowBindPoints,'세팅 B · 악마 속박 전환형','bow-bind','101P 속박형 불러오기')+'<div class="portal-section-head"><h2>운용 · 전령과 비교</h2></div><div class="article-content">'+bowSections.filter((a,i)=>[0,3,4,5,6,7,8].includes(i)).map(([t,b],i)=>'<section class="card article-block"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>';
 }

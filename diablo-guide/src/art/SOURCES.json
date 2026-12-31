@@ -825,6 +825,21 @@
       "image": "https://d2rhub.com/items/game/tinted/utb_lgry.webp",
       "reference": "https://d2rhub.com/wiki/unique/wraithstep",
       "file": "./src/art/wraithstep.webp"
+    },
+    "item:buriza": {
+      "image": "https://d2r.org/images/items/hd/weapon/bow/hellcast.png",
+      "reference": "https://d2r.org/data/uniques/buriza-do-kyanon",
+      "file": "./src/art/bowlock-buriza.webp"
+    },
+    "item:guardians-light": {
+      "image": "https://d2r.org/images/items/hd/misc/body_part/fragment_magic.png",
+      "reference": "https://d2r.org/data/uniques/guardians-light",
+      "file": "./src/art/bowlock-guardians-light.webp"
+    },
+    "item:renewed-black-cleft": {
+      "image": "https://d2r.org/images/items/hd/tint/lgry/misc/charm/charm_large.png",
+      "reference": "https://d2r.org/data/uniques/renewed-black-cleft",
+      "file": "./src/art/bowlock-renewed-black-cleft.webp"
     }
   },
   "skills": {

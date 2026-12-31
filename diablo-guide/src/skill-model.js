@@ -1,4 +1,5 @@
-import {hybridPoints} from './hybrid-guide.js?v=obsession-20261229';
+import {bowPoints,bowBindPoints} from './bow-guide.js?v=bowlock-20270101';
+import {hybridPoints} from './hybrid-guide.js?v=bowlock-20270101';
 import {skillClasses} from './skill-data.js';
 export const maxLevel=99;
 export const allQuests=511;
@@ -67,3 +68,5 @@ export function decodePlan(hash){
 export function turretPreset(){const points={373:1,374:20,375:1,376:20,377:3,378:20,379:1,380:20,393:11,396:1,400:10};const p={...blank('war'),level:97,points};return valid(p)?p:blank('war')}
 
 export function hybridPreset(){const p={...blank('war'),level:97,points:{...hybridPoints}};return valid(p)?p:blank('war')}
+
+export function bowPreset(bind=false){const p={...blank('war'),tab:2,level:90,points:{...(bind?bowBindPoints:bowPoints)}};return valid(p)?p:blank('war')}
