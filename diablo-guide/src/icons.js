@@ -9,3 +9,12 @@ Object.assign(imgs,{
  "item:guardians-light": "./src/art/bowlock-guardians-light.webp",
  "item:renewed-black-cleft": "./src/art/bowlock-renewed-black-cleft.webp"
 });
+
+Object.assign(imgs,{
+  "item:demon-machine": "./src/art/triple-demon-machine.webp",
+  "item:hellwardens-will": "./src/art/triple-hellwardens-will.webp",
+  "item:sling": "./src/art/triple-sling.webp",
+  "item:ormus-robes": "./src/art/triple-ormus-robes.webp",
+  "item:renewed-flame-rift": "./src/art/triple-renewed-flame-rift.webp",
+  "item:defenders-fire": "./src/art/triple-defenders-fire.webp"
+});

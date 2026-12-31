@@ -1,5 +1,5 @@
-import {bowItems,bowBuild} from './bow-guide.js?v=bowlock-20270101';
-import {hybridBuild} from './hybrid-guide.js?v=bowlock-20270101';
+import {bowItems,bowBuild} from './bow-guide.js?v=party-tabs-20270101';
+import {hybridBuild} from './hybrid-guide.js?v=party-tabs-20270101';
 const source='https://d2r.org/';
 export const items=[
 {id:'grief',n:'고뇌',en:'Grief',alias:'슬픔 페이즈 고뇌 슴딘',cat:'룬워드',slot:'무기',img:'grief',why:'슴딘의 직접 피해와 라탭 회복을 높이는 핵심 무기.',rolls:['피해 +340~400 (390~400 우선)','공격 속도 +30~40% (40 선호)'],use:'슴딘 · 질딘 · 야만용사',url:source+'runewords/grief'},

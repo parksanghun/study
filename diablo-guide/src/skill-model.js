@@ -1,5 +1,6 @@
-import {bowPoints,bowBindPoints} from './bow-guide.js?v=bowlock-20270101';
-import {hybridPoints} from './hybrid-guide.js?v=bowlock-20270101';
+import {triplePlans} from './triple-guide.js?v=party-tabs-20270101';
+import {bowPoints,bowBindPoints} from './bow-guide.js?v=party-tabs-20270101';
+import {hybridPoints} from './hybrid-guide.js?v=party-tabs-20270101';
 import {skillClasses} from './skill-data.js';
 export const maxLevel=99;
 export const allQuests=511;
@@ -70,3 +71,5 @@ export function turretPreset(){const points={373:1,374:20,375:1,376:20,377:3,378
 export function hybridPreset(){const p={...blank('war'),level:97,points:{...hybridPoints}};return valid(p)?p:blank('war')}
 
 export function bowPreset(bind=false){const p={...blank('war'),tab:2,level:90,points:{...(bind?bowBindPoints:bowPoints)}};return valid(p)?p:blank('war')}
+
+export function partyPreset(id){const t=triplePlans[id];if(!t)return null;const p={...blank(t.cls),tab:t.tab,level:t.level,points:{...t.points}};return valid(p)?p:null}

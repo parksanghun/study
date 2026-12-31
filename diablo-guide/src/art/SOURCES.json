@@ -840,6 +840,36 @@
       "image": "https://d2r.org/images/items/hd/tint/lgry/misc/charm/charm_large.png",
       "reference": "https://d2r.org/data/uniques/renewed-black-cleft",
       "file": "./src/art/bowlock-renewed-black-cleft.webp"
+    },
+    "item:demon-machine": {
+      "image": "https://d2r.org/images/items/hd/weapon/bow/doomspittle.png",
+      "reference": "https://d2r.org/data/uniques/demon-machine",
+      "file": "./src/art/triple-demon-machine.webp"
+    },
+    "item:hellwardens-will": {
+      "image": "https://d2r.org/images/items/hd/armor/helmet/unique_warlock_helm.png",
+      "reference": "https://d2r.org/data/uniques/hellwardens-will",
+      "file": "./src/art/triple-hellwardens-will.webp"
+    },
+    "item:sling": {
+      "image": "https://d2r.org/images/items/hd/misc/ring/ring.png",
+      "reference": "https://d2r.org/data/uniques/sling",
+      "file": "./src/art/triple-sling.webp"
+    },
+    "item:ormus-robes": {
+      "image": "https://d2r.org/images/items/hd/tint/blac/armor/armor/quilted_armor.png",
+      "reference": "https://d2r.org/data/uniques/ormus-robes",
+      "file": "./src/art/triple-ormus-robes.webp"
+    },
+    "item:renewed-flame-rift": {
+      "image": "https://d2r.org/images/items/hd/tint/lred/misc/charm/charm_large.png",
+      "reference": "https://d2r.org/data/uniques/renewed-flame-rift",
+      "file": "./src/art/triple-renewed-flame-rift.webp"
+    },
+    "item:defenders-fire": {
+      "image": "https://d2r.org/images/items/hd/misc/body_part/fragment_fire.png",
+      "reference": "https://d2r.org/data/uniques/defenders-fire",
+      "file": "./src/art/triple-defenders-fire.webp"
     }
   },
   "skills": {

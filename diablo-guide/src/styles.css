@@ -42,3 +42,19 @@
 .obsession-fcr-row span{flex:1;min-width:0;overflow-wrap:anywhere}.obsession-fcr-row strong{color:#e5cb87;white-space:nowrap}
 .obsession-recipe{margin:12px 0}.obsession-recipe .rune-row{flex-wrap:wrap}
 @media(max-width:650px){.obsession-fcr{grid-template-columns:1fr}}
+
+/* Guide skill cards: align each section with the actual in-game skill tab. */
+.skill-tab-groups{display:grid;gap:14px;min-width:0}
+.skill-tab-group{border:1px solid #394453;border-radius:10px;padding:12px;min-width:0;background:rgba(12,16,24,.23)}
+.guide-tab-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #665135;padding:0 2px 9px;margin-bottom:8px}
+.guide-tab-head h3{font-size:1rem;color:#efcf8b;margin:0}
+.guide-tab-head span{font-size:.85rem;color:#f4d89e;font-weight:700;white-space:nowrap}
+.skill-tab-empty{margin:10px 2px;font-size:.9rem}
+.skill-tab-group .hybrid-skill-grid{gap:8px 14px}
+.skill-tab-group .hybrid-skill:last-child{border-bottom:0}
+.triple-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.triple-jump .action{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:normal;cursor:pointer}
+.triple-jump img{width:28px;height:28px;object-fit:contain}
+.party-role{margin:24px 0 36px;scroll-margin-top:16px}
+.party-role .detailhero h2{margin:4px 0;font-size:clamp(1.25rem,3vw,1.7rem)}
+@media(max-width:650px){.skill-tab-group{padding:10px}.triple-jump .action{width:100%;justify-content:flex-start}.party-role{scroll-margin-top:12px}}
