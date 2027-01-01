@@ -2,7 +2,7 @@ import {levelingGear,levelingStages,stageForLevel,levelingArticle} from './level
 import {runewords} from './data.js?v=full-runes-20270101';
 import {imgs} from './icons.js?v=leveling-20270101';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const kinds=['세트','유니크','룬워드'];
+const kinds=['룬워드','세트','유니크'];
 const resolve=g=>g.type==='룬워드'?{...g,...((w)=>({n:w.n,lv:w.runeLevel,runes:w.r,base:w.allowedBase,mode:w.mode,url:w.url,art:g.art||w.img}))(runewords.find(w=>w.en===g.en))}:g;
 const gearById=new Map(levelingGear.map(g=>[g.id,resolve(g)]));
 export const resolvedLevelingGear=[...gearById.values()];

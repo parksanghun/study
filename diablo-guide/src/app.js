@@ -1,4 +1,4 @@
-import {levelingPage,mountLevelingPage} from "./leveling-ui.js?v=leveling-20270101";
+import {levelingPage,mountLevelingPage} from "./leveling-ui.js?v=leveling-order-20270101";
 import {mountSkillPlanner} from "./skill-planner.js?v=full-runes-20270101";
 import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js?v=full-runes-20270101";
 import {imgs} from "./icons.js?v=leveling-20270101";

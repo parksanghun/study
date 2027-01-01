@@ -31,6 +31,7 @@ test('level 17 view includes all three categories and marks later gear, with wor
  assert.match(html,/큰까마귀 발톱/);
  assert.match(html,/Lv\. 19 · 예정/);
  assert.match(html,/세트 추천/);assert.match(html,/유니크 추천/);assert.match(html,/룬워드 추천/);
+ assert.ok(html.indexOf('룬워드 추천')<html.indexOf('세트 추천')&&html.indexOf('세트 추천')<html.indexOf('유니크 추천'));
  assert.match(html,/data-workshop-add="Stealth"/);
  assert.equal((html.match(/class="level-stage card"/g)||[]).length,1);
  assert.equal((levelingResults(0).match(/class="level-stage card"/g)||[]).length,levelingStages.length);
