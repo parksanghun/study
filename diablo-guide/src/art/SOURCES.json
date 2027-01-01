@@ -880,6 +880,116 @@
       "image": "https://d2runewizard.com/images/items/kris.png.webp",
       "reference": "https://d2runewizard.com/runewords/Ritual",
       "file": "./src/art/runeword-knife.webp"
+    },
+    "level:hsarus-iron-heel": {
+      "image": "https://d2rdrops.com/icons/armor/boot/chain_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/hsarus-iron-heel/",
+      "file": "./src/art/level-hsarus-iron-heel.webp"
+    },
+    "level:hsarus-iron-stay": {
+      "image": "https://d2rdrops.com/icons/armor/belt/belt_m.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/hsarus-iron-stay/",
+      "file": "./src/art/level-hsarus-iron-stay.webp"
+    },
+    "level:deaths-hand": {
+      "image": "https://d2rdrops.com/icons/armor/glove/gloves_l.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/deaths-hand/",
+      "file": "./src/art/level-deaths-hand.webp"
+    },
+    "level:deaths-guard": {
+      "image": "https://d2rdrops.com/icons/armor/belt/sash_l.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/deaths-guard/",
+      "file": "./src/art/level-deaths-guard.webp"
+    },
+    "level:sigons-gage": {
+      "image": "https://d2rdrops.com/icons/armor/glove/gaunlets_h.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/sigons-gage/",
+      "file": "./src/art/level-sigons-gage.webp"
+    },
+    "level:sigons-sabot": {
+      "image": "https://d2rdrops.com/icons/armor/boot/plate_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/sigons-sabot/",
+      "file": "./src/art/level-sigons-sabot.webp"
+    },
+    "level:angelic-wings": {
+      "image": "https://d2rdrops.com/icons/misc/amulet/amulet.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/angelic-wings/",
+      "file": "./src/art/level-angelic-wings.webp"
+    },
+    "level:angelic-halo": {
+      "image": "https://d2rdrops.com/icons/misc/ring/ring.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/angelic-halo/",
+      "file": "./src/art/level-angelic-halo.webp"
+    },
+    "level:irathas-coil": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/crown.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/irathas-coil/",
+      "file": "./src/art/level-irathas-coil.webp"
+    },
+    "level:sanders-riprap": {
+      "image": "https://d2rdrops.com/icons/armor/boot/heavy_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/sanders-riprap/",
+      "file": "./src/art/level-sanders-riprap.webp"
+    },
+    "level:immortal-kings-will": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/avenger_guard.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/immortal-kings-will/",
+      "file": "./src/art/level-immortal-kings-will.webp"
+    },
+    "level:tal-rashas-horadric-crest": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/mask.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/tal-rashas-horadric-crest/",
+      "file": "./src/art/level-tal-rashas-horadric-crest.webp"
+    },
+    "level:tal-rashas-guardianship": {
+      "image": "https://d2rdrops.com/icons/armor/armor/gothic_plate.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/tal-rashas-guardianship/",
+      "file": "./src/art/level-tal-rashas-guardianship.webp"
+    },
+    "level:immortal-kings-soul-cage": {
+      "image": "https://d2rdrops.com/icons/armor/armor/victors_silk.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/set-items/immortal-kings-soul-cage/",
+      "file": "./src/art/level-immortal-kings-soul-cage.webp"
+    },
+    "level:pelta-lunata": {
+      "image": "https://d2rdrops.com/icons/armor/shield/pelta_lunata.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/pelta-lunata/",
+      "file": "./src/art/level-pelta-lunata.webp"
+    },
+    "level:hotspur": {
+      "image": "https://d2rdrops.com/icons/armor/boot/leather_boots.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/hotspur/",
+      "file": "./src/art/level-hotspur.webp"
+    },
+    "level:raven-claw": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/long_bow.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/raven-claw/",
+      "file": "./src/art/level-raven-claw.webp"
+    },
+    "level:kuko-shakaku": {
+      "image": "https://d2rdrops.com/icons/weapon/bow/kuko_shakaku.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/kuko-shakaku/",
+      "file": "./src/art/level-kuko-shakaku.webp"
+    },
+    "level:tarnhelm": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/skull_cap.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/tarnhelm/",
+      "file": "./src/art/level-tarnhelm.webp"
+    },
+    "level:goldwrap": {
+      "image": "https://d2rdrops.com/icons/armor/belt/heavy_belt.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/goldwrap/",
+      "file": "./src/art/level-goldwrap.webp"
+    },
+    "level:string-of-ears": {
+      "image": "https://d2rdrops.com/icons/armor/belt/sash_l.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/string-of-ears/",
+      "file": "./src/art/level-string-of-ears.webp"
+    },
+    "level:rockstopper": {
+      "image": "https://d2rdrops.com/icons/armor/helmet/rockstopper.webp",
+      "reference": "https://d2rdrops.com/ko/wiki/uniques/rockstopper/",
+      "file": "./src/art/level-rockstopper.webp"
     }
   },
   "skills": {

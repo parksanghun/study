@@ -1,3 +1,4 @@
+import {levelingArticle} from './leveling-guide.js?v=leveling-20270101';
 import {tripleArticle} from './triple-guide.js?v=full-runes-20270101';
 import {bowArticle} from './bow-guide.js?v=full-runes-20270101';
 import {hybridPath} from './hybrid-guide.js?v=full-runes-20270101';
@@ -5,6 +6,7 @@ export const seasonURL='https://news.blizzard.com/ko-kr/article/24316567/ii-16';
 const arreat='https://classic.battle.net/diablo2exp/items/';
 const tz='https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded';
 export const articles=[
+ levelingArticle,
  {id:'season34',category:'패치',title:'래더 16시즌 · 3.4 변경 핵심',en:'Ladder Season 16 / Patch 3.4',tag:'공식 패치',art:'rw:Eternity',summary:'영원 활 제작, 래더 전용 변경, 캐릭터 이전과 보관함 주의사항.',sections:[
  ['제작 전 먼저 확인','악마술사의 군림(RotW), 파괴의 군주(LoD), 클래식은 동일 규칙이 아닙니다. RotW 3.4의 영원 원거리 무기 허용은 래더·오프라인 변경 목록에 있습니다. 온라인 스탠의 새 제작을 당연하게 가정하지 마세요.'],
  ['영원 변경','5소켓 원거리 무기가 추가되었고 공속 30%, 피해 증가 300–390%, 레벨 비례 최대 피해가 들어갑니다. 활아마라면 그랜드 메이트런 보우의 기술 옵션과 광신을 고려하세요.'],

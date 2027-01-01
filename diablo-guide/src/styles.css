@@ -58,3 +58,33 @@
 .party-role{margin:24px 0 36px;scroll-margin-top:16px}
 .party-role .detailhero h2{margin:4px 0;font-size:clamp(1.25rem,3vw,1.7rem)}
 @media(max-width:650px){.skill-tab-group{padding:10px}.triple-jump .action{width:100%;justify-content:flex-start}.party-role{scroll-margin-top:12px}}
+
+/* Leveling guide – compact responsive route and gear library. */
+.level-filter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.level-filter>div:first-child{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.level-filter select{background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-width:150px}
+.level-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.level-tips{margin-bottom:22px}.level-tips h3{margin:0 0 10px;color:var(--gold)}
+.level-stage{margin-bottom:24px;padding:20px;scroll-margin-top:15px}
+.level-stagehead{display:flex;align-items:center;gap:16px;margin:0 0 15px}
+.level-stagehead h2{margin:4px 0 0;line-height:1.35;font-size:clamp(19px,2vw,25px)}
+.level-stagehead small,.level-gear small{color:var(--muted);display:block}
+.level-num{padding:9px 14px;border:1px solid #715b37;border-radius:8px;min-width:98px;text-align:center;background:#2f291e}
+.level-num small{font-size:11px;letter-spacing:.12em;color:var(--gold)}
+.level-num strong{font-size:26px;color:var(--gold);line-height:1.25}
+.level-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.level-route>div{background:#131a23;border-radius:8px;padding:12px;border:1px solid var(--line)}
+.level-route b{font-size:13px;color:var(--gold)}.level-route p{margin:5px 0;font-size:14px}
+.level-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.level-kind{min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:#161d26}
+.level-kind h3{margin:0 0 10px;color:var(--gold);font-size:16px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.level-kind h3 small{margin-left:6px;color:var(--muted);font-weight:400}
+.level-gear{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.level-gear:last-child{border-bottom:0}.level-art{display:flex;flex-direction:column;align-items:center;width:44px;flex:0 0 44px;gap:4px}
+.level-art img{width:44px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.level-gearbody{flex:1;min-width:0}.level-itemhead{display:flex;gap:5px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.level-itemhead strong{font-size:14px;overflow-wrap:anywhere}.level-itemhead .badge{font-size:11px;white-space:nowrap;padding:1px 5px}
+.level-gear small{font-size:11px;overflow-wrap:anywhere}.level-gear p{font-size:12px;margin:4px 0;color:var(--muted);line-height:1.55}.level-locked .level-itemhead strong{color:var(--muted)}
+.level-recipe{font-size:12px;color:var(--gold);overflow-wrap:anywhere}.level-buttons{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.level-buttons button{font-size:11px;white-space:normal}
+.level-summary{margin-bottom:16px}.level-summary div{font-size:13px;color:var(--muted)}
+@media(max-width:1100px){.level-columns{grid-template-columns:1fr 1fr}.level-columns>.level-kind:last-child{grid-column:1/-1}.level-route{grid-template-columns:1fr}}
+@media(max-width:700px){.level-columns{grid-template-columns:1fr}.level-columns>.level-kind:last-child{grid-column:auto}.level-stage{padding:12px}.level-num{min-width:75px;padding:8px}.level-num strong{font-size:21px}.level-stagehead{gap:10px}.level-art{width:44px}.level-filter{gap:8px;padding:12px}.level-shortcuts{gap:5px}}
