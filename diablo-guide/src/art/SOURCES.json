@@ -870,6 +870,16 @@
       "image": "https://d2r.org/images/items/hd/misc/body_part/fragment_fire.png",
       "reference": "https://d2r.org/data/uniques/defenders-fire",
       "file": "./src/art/triple-defenders-fire.webp"
+    },
+    "base:claws": {
+      "image": "https://d2runewizard.com/images/items/claws.png.webp",
+      "reference": "https://d2runewizard.com/runewords/Pattern",
+      "file": "./src/art/runeword-claws.webp"
+    },
+    "base:knife": {
+      "image": "https://d2runewizard.com/images/items/kris.png.webp",
+      "reference": "https://d2runewizard.com/runewords/Ritual",
+      "file": "./src/art/runeword-knife.webp"
     }
   },
   "skills": {
