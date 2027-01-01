@@ -5,7 +5,7 @@ import {runeRequirements,cleanWorkshop} from '../src/workshop.js';
 import {articles,farmRoutes,upgradePaths} from '../src/guide-content.js';
 import {imgs} from '../src/icons.js';
 test('expanded catalog has unique recipes, valid runes, all paths and artwork',()=>{
- assert.equal(items.length,69);assert.equal(builds.length,19);assert.equal(runewords.length,99);
+ assert.equal(items.length,72);assert.equal(builds.length,19);assert.equal(runewords.length,99);
  assert.equal(new Set(runewords.map(w=>w.en)).size,99);
  assert.ok(runewords.every(w=>w.r.split(' ').every(r=>runeN.includes(r))));
  assert.ok(builds.every(b=>upgradePaths[b.id]?.length===3));

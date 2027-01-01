@@ -1,7 +1,7 @@
 import {barbLevelingArticle} from './barb-leveling.js?v=barb-leveling-20270101';
 import {levelingArticle} from './leveling-guide.js?v=leveling-20270101';
-import {tripleArticle} from './triple-guide.js?v=full-runes-20270101';
-import {bowArticle} from './bow-guide.js?v=full-runes-20270101';
+import {tripleArticle} from './triple-guide.js?v=waterbear-20270102';
+import {bowArticle} from './bow-guide.js?v=waterbear-20270102';
 import {hybridPath} from './hybrid-guide.js?v=full-runes-20270101';
 export const seasonURL='https://news.blizzard.com/ko-kr/article/24316567/ii-16';
 const arreat='https://classic.battle.net/diablo2exp/items/';
@@ -96,4 +96,4 @@ Object.assign(upgradePaths,{
 upgradePaths['warlock-tainted-abyss']=hybridPath;
 
 articles.unshift(tripleArticle,bowArticle);
-upgradePaths['warlock-bane']=[['입문','눈보라 포 · 구교복 · 마수','100% 관통과 저항, 명중 우선'],['중급','업발리 · 수수께끼 · 75패캐','물리 피해와 이동성 보강'],['고급','안개 · 신뢰 용병 · 감시자의 빛','공속·마법 피해·전령 실측 비교']];
+upgradePaths['warlock-bane']=[['입문','눈보라 포 · 구교복 · 1막 통찰','100% 관통과 저항, 냉기 제어'],['인챈 사냥','폭활 · 서슬꼬리 · 속박 20','99% 관통 화염 폭발과 안정성'],['우버','눈보라 포 · 지옥파수꾼 · 리스터','물리·마법 피해 및 보스 저항 보강']];

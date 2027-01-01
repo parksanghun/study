@@ -1,5 +1,5 @@
-import {valid,spent,questPoints,cap} from './skill-model.js?v=skill-studio-20261228';
-import {skillClasses} from './skill-data.js';
+import {valid,spent,questPoints,cap} from './skill-model.js?v=waterbear-20270102';
+import {skillClasses} from './skill-data.js?v=waterbear-20270102';
 export const MAX_BUILDS=50;
 export const normalizeBonus=n=>Math.min(40,Math.max(0,Math.trunc(Number(n)||0)));
 export function clonePlan(p){return {...p,points:{...p.points}}}

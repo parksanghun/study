@@ -10,7 +10,7 @@ import {imgs} from '../src/icons.js';
 const count=(html,token)=>html.split(token).length-1;
 test('all three party builds are exact valid 90-level 101P plans, and round trip',()=>{
  for(const id of Object.keys(triplePlans)){const p=partyPreset(id);assert.ok(valid(p));assert.equal(spent(p),101);assert.equal(budget(p),101);assert.deepEqual(decodePlan('#skills/'+encodePlan(p)),p)}
- assert.equal(partyPreset('missing'),null);
+ assert.equal(partyPreset('missing'),null); assert.equal(partyPreset('triple-war').points[382],20); assert.equal(partyPreset('triple-war').points[381],16);
 });
 test('all existing builds have their three actual game tab headers, not a flat list',()=>{
  for(const b of builds){
@@ -31,5 +31,5 @@ test('exact plans show correct tab totals and each invested skill once',()=>{
 test('party guide is linked and each role has original image slots, grouped skills and a load control',()=>{
  const html=articlePage('bowlock-triple');assert.equal(count(html,'data-guide-skill-tab='),9);assert.equal(count(html,'data-party-jump='),3);assert.equal(count(html,'data-party-plan='),3);
  for(const r of tripleRoles){assert.ok(imgs[r.art]);assert.ok(r.gear.every(x=>imgs[x[3]]));assert.ok(html.includes('data-party-plan="'+r.id+'"'))}
- assert.ok(bowDetails().includes('data-article="bowlock-triple"'));
+ assert.ok(bowDetails().includes('data-article="bowlock-triple"')); assert.ok(html.includes('Ec3VG_zYVNY')); assert.ok(html.includes('1막 냉기')); assert.ok(html.includes('눈보라 포'));
 });

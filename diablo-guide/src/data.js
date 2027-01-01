@@ -1,5 +1,5 @@
 import {completeRunewords} from './runeword-catalog.js?v=full-runes-20270101';
-import {bowItems,bowBuild} from './bow-guide.js?v=full-runes-20270101';
+import {bowItems,bowBuild} from './bow-guide.js?v=waterbear-20270102';
 import {hybridBuild} from './hybrid-guide.js?v=full-runes-20270101';
 const source='https://d2r.org/';
 export const items=[

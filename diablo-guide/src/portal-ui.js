@@ -1,14 +1,14 @@
 import {barbLevelingStages,barbLevelingGear} from './barb-leveling.js?v=barb-leveling-20270101';
-import {tripleRoles,triplePlans} from './triple-guide.js?v=full-runes-20270101';
-import {buildSkillGroups} from './build-skill-groups.js?v=full-runes-20270101';
-import {turretPreset,hybridPreset,bowPreset} from './skill-model.js?v=full-runes-20270101';
-import {bowPoints,bowBindPoints,bowGear,bowSections} from './bow-guide.js?v=full-runes-20270101';
+import {tripleRoles,triplePlans} from './triple-guide.js?v=waterbear-20270102';
+import {buildSkillGroups} from './build-skill-groups.js?v=waterbear-20270102';
+import {turretPreset,hybridPreset,bowPreset} from './skill-model.js?v=waterbear-20270102';
+import {bowPoints,bowBindPoints,bowGear,bowSections} from './bow-guide.js?v=waterbear-20270102';
 import {hybridGear,hybridSections,hybridPoints,obsessionFcr,obsessionGear,obsessionNotes} from './hybrid-guide.js?v=full-runes-20270101';
-import {skillClasses} from './skill-data.js';
+import {skillClasses} from './skill-data.js?v=waterbear-20270102';
 import {skillArt} from './icons.js?v=leveling-20270101';
-import {items,builds,runewords,runeN,runeK} from './data.js?v=full-runes-20270101';
+import {items,builds,runewords,runeN,runeK} from './data.js?v=waterbear-20270102';
 import {imgs} from './icons.js?v=leveling-20270101';
-import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=barb-leveling-20270101';
+import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=waterbear-20270102';
 import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=full-runes-20270101';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pic=(k,cl='')=>imgs[k]?'<img src="'+imgs[k]+'" class="'+cl+'" alt="" loading="lazy">':'';
@@ -37,7 +37,7 @@ export function pointGroups(cls,pts){
 export function buildSkillSummary(b){
  const cls=Object.keys(skillClasses).find(k=>skillClasses[k].name===b.cls);
  const exact={ 'warlock-tainted':()=>turretPreset(), 'warlock-tainted-abyss':()=>hybridPreset(), 'warlock-bane':()=>bowPreset() }[b.id];
- if(exact)return '<div class="card">'+pointGroups(cls,exact().points)+'<p class="footnote">'+(b.id==='warlock-bane'?'세팅 A 기준 · 속박형은 위 상세 카드 참조.':b.id==='warlock-tainted-abyss'?'97레벨 108P · 98~99레벨 2P는 피의 맹세 또는 독기 볼트 선택.':'97레벨 108P 예시.')+'</p></div>';
+ if(exact)return '<div class="card">'+pointGroups(cls,exact().points)+'<p class="footnote">'+(b.id==='warlock-bane'?'악마 속박 20 기본형 · 15 비교형은 위 상세 카드 참조.':b.id==='warlock-tainted-abyss'?'97레벨 108P · 98~99레벨 2P는 피의 맹세 또는 독기 볼트 선택.':'97레벨 108P 예시.')+'</p></div>';
  const groups=buildSkillGroups[b.id];
  if(!cls||!groups)return '<div class="card">'+b.skills.map(s=>'<div class="listline">'+esc(s)+'</div>').join('')+'</div>';
  return '<div class="card skill-tab-groups">'+skillClasses[cls].tabs.map((tab,j)=>'<section class="skill-tab-group" data-guide-skill-tab="'+(j+1)+'"><div class="guide-tab-head"><h3>'+esc(tab)+'</h3><span>투자 방향</span></div>'+((groups[j+1]||[]).length?groups[j+1].map(t=>'<div class="listline">'+esc(t)+'</div>').join(''):'<p class="muted skill-tab-empty">별도 추천 없음 · 필요 선행은 시뮬레이터 확인</p>')+'</section>').join('')+'<p class="footnote">표기된 수치는 기존 가이드의 추천 투자량입니다. 미지정 포인트 및 선행은 시뮬레이터에서 확인하세요.</p></div>';
@@ -120,5 +120,5 @@ export function hybridDetails(){
 
 export function bowDetails(){
  const plan=(pts,heading,btn,label)=>'<div class="portal-section-head"><h2>'+esc(heading)+'</h2><small>90레벨 · 101P · 퀘스트 +12</small></div><div class="card">'+pointGroups('war',pts)+'<div class="actions"><button class="action primary" data-bow-plan="'+btn+'">'+esc(label)+'</button></div><p class="footnote">기존 계획을 교체하기 전 확인합니다.</p></div>';
- return '<div class="actions"><button class="action primary" data-article="bowlock-triple">3클라 인챈 폭활 · 함성바바 · 인챈소서 가이드</button><button class="action" data-article="bowlock-p8">공략 및 활아마 비교 읽기</button><button class="action" data-workshop-add="Mist">안개 제작 목록에 추가</button></div><div class="portal-section-head"><h2>장비 · 추천 / 대안</h2><small>실제 게임 대표 이미지 · 동일 슬롯은 대안</small></div><div class="hybrid-gear">'+bowGear.map(([slot,n,desc,art])=>'<article class="card hybrid-gear-row">'+pic(art)+'<div><small>'+esc(slot)+'</small><h3>'+esc(n)+'</h3><p>'+esc(desc)+'</p></div></article>').join('')+'</div>'+plan(bowPoints,'세팅 A · 재앙 마법 화력형','bow','101P 화력형 불러오기')+plan(bowBindPoints,'세팅 B · 악마 속박 전환형','bow-bind','101P 속박형 불러오기')+'<div class="portal-section-head"><h2>운용 · 전령과 비교</h2></div><div class="article-content">'+bowSections.filter((a,i)=>[0,3,4,5,6,7,8].includes(i)).map(([t,b],i)=>'<section class="card article-block"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>';
+ return '<div class="actions"><button class="action primary" data-article="bowlock-triple">3클라 인챈 폭활 · 함성바바 · 인챈소서 가이드</button><button class="action" data-article="bowlock-p8">공략 및 활아마 비교 읽기</button><button class="action" data-workshop-add="Mist">안개 제작 목록에 추가</button></div><div class="portal-section-head"><h2>장비 · 추천 / 대안</h2><small>실제 게임 대표 이미지 · 동일 슬롯은 대안</small></div><div class="hybrid-gear">'+bowGear.map(([slot,n,desc,art])=>'<article class="card hybrid-gear-row">'+pic(art)+'<div><small>'+esc(slot)+'</small><h3>'+esc(n)+'</h3><p>'+esc(desc)+'</p></div></article>').join('')+'</div>'+plan(bowPoints,'세팅 A · 악마 속박 20 올라운더 (영상 기준)','bow','101P 속박 20 불러오기')+plan(bowBindPoints,'세팅 B · 속박 15 비교형','bow-bind','101P 속박 15 불러오기')+'<div class="portal-section-head"><h2>운용 · 전령과 비교</h2></div><div class="article-content">'+bowSections.filter((a,i)=>![1,2].includes(i)).map(([t,b],i)=>'<section class="card article-block"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(t)+'</h2><p>'+esc(b)+'</p></div></section>').join('')+'</div>';
 }

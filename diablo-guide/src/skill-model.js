@@ -1,7 +1,7 @@
-import {triplePlans} from './triple-guide.js?v=full-runes-20270101';
-import {bowPoints,bowBindPoints} from './bow-guide.js?v=full-runes-20270101';
+import {triplePlans} from './triple-guide.js?v=waterbear-20270102';
+import {bowPoints,bowBindPoints} from './bow-guide.js?v=waterbear-20270102';
 import {hybridPoints} from './hybrid-guide.js?v=full-runes-20270101';
-import {skillClasses} from './skill-data.js';
+import {skillClasses} from './skill-data.js?v=waterbear-20270102';
 export const maxLevel=99;
 export const allQuests=511;
 export const questValue=[1,1,2,1,1,2,1,1,2];

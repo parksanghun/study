@@ -1,9 +1,9 @@
 import {levelingPage,mountLevelingPage} from "./leveling-ui.js?v=barb-leveling-20270101";
-import {mountSkillPlanner} from "./skill-planner.js?v=full-runes-20270101";
-import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js?v=full-runes-20270101";
+import {mountSkillPlanner} from "./skill-planner.js?v=waterbear-20270102";
+import {items,builds,runewords,faq,bosses,runeN,runeK,hrv,ladder,standard,areas,lootGuide,levelingGuide,buildChecks,lootRules} from "./data.js?v=waterbear-20270102";
 import {imgs} from "./icons.js?v=leveling-20270101";
-import {articles,farmRoutes} from "./guide-content.js?v=barb-leveling-20270101";
-import {hubHome,guideCard,guidePage,articlePage,farmExplorer,buildPath,checklist,toggleCheck,workshopPage,workshopResults,setRecipe,setStock,addRecipe,workshopReset,changeRecipe,changeStock,fillRune,recipeCount,workshopCount,updateRecipeQuery,selectRecipe,toggleMissingOnly,missingRuneText,hybridDetails,bowDetails,buildSkillSummary} from "./portal-ui.js?v=barb-leveling-20270101";
+import {articles,farmRoutes} from "./guide-content.js?v=waterbear-20270102";
+import {hubHome,guideCard,guidePage,articlePage,farmExplorer,buildPath,checklist,toggleCheck,workshopPage,workshopResults,setRecipe,setStock,addRecipe,workshopReset,changeRecipe,changeStock,fillRune,recipeCount,workshopCount,updateRecipeQuery,selectRecipe,toggleMissingOnly,missingRuneText,hybridDetails,bowDetails,buildSkillSummary} from "./portal-ui.js?v=waterbear-20270102";
 const routes={home:'홈',guides:'실전 가이드',article:'실전 가이드',workshop:'제작 계산기',builds:'직업별 세팅',skills:'스킬 시뮬레이터',items:'아이템 도감',runewords:'룬워드·베이스',market:'룬 시세·거래',bosses:'보스·사냥터',leveling:'레벨별 사냥터',loot:'줍기·육성 기준',faq:'게임 Q&A',saved:'즐겨찾기',search:'통합 검색',detail:'상세 정보',compare:'아이템 비교'};
 const app=document.querySelector('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s’'·:]/g,'');

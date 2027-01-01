@@ -1,5 +1,5 @@
 import {levelingGear,levelingStages,stageForLevel,levelingArticle} from './leveling-guide.js?v=leveling-20270101';
-import {runewords} from './data.js?v=full-runes-20270101';
+import {runewords} from './data.js?v=waterbear-20270102';
 import {imgs} from './icons.js?v=leveling-20270101';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const kinds=['룬워드','세트','유니크'];
