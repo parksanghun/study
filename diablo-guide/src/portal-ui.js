@@ -1,14 +1,14 @@
-import {tripleRoles,triplePlans} from './triple-guide.js?v=party-tabs-20270101';
-import {buildSkillGroups} from './build-skill-groups.js?v=party-tabs-20270101';
-import {turretPreset,hybridPreset,bowPreset} from './skill-model.js?v=party-tabs-20270101';
-import {bowPoints,bowBindPoints,bowGear,bowSections} from './bow-guide.js?v=party-tabs-20270101';
-import {hybridGear,hybridSections,hybridPoints,obsessionFcr,obsessionGear,obsessionNotes} from './hybrid-guide.js?v=party-tabs-20270101';
+import {tripleRoles,triplePlans} from './triple-guide.js?v=full-runes-20270101';
+import {buildSkillGroups} from './build-skill-groups.js?v=full-runes-20270101';
+import {turretPreset,hybridPreset,bowPreset} from './skill-model.js?v=full-runes-20270101';
+import {bowPoints,bowBindPoints,bowGear,bowSections} from './bow-guide.js?v=full-runes-20270101';
+import {hybridGear,hybridSections,hybridPoints,obsessionFcr,obsessionGear,obsessionNotes} from './hybrid-guide.js?v=full-runes-20270101';
 import {skillClasses} from './skill-data.js';
-import {skillArt} from './icons.js?v=party-tabs-20270101';
-import {items,builds,runewords,runeN,runeK} from './data.js?v=party-tabs-20270101';
-import {imgs} from './icons.js?v=party-tabs-20270101';
-import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=party-tabs-20270101';
-import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=party-tabs-20270101';
+import {skillArt} from './icons.js?v=full-runes-20270101';
+import {items,builds,runewords,runeN,runeK} from './data.js?v=full-runes-20270101';
+import {imgs} from './icons.js?v=full-runes-20270101';
+import {articles,farmRoutes,upgradePaths,seasonURL} from './guide-content.js?v=full-runes-20270101';
+import {runeRequirements,cleanWorkshop,countValue,stepCount,enoughStock} from './workshop.js?v=full-runes-20270101';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pic=(k,cl='')=>imgs[k]?'<img src="'+imgs[k]+'" class="'+cl+'" alt="" loading="lazy">':'';
 const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
@@ -90,7 +90,7 @@ export function workshopResults(){
 const rwNorm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s/g,'');
 export function recipeChoices(q=''){
  const term=rwNorm(q);
- return runewords.filter(w=>!term||rwNorm(w.n+' '+w.en+' '+w.r+' '+w.k).includes(term)).map(w=>'<option value="'+esc(w.en)+'">'+esc(w.n+' · '+w.en)+'</option>').join('');
+ return runewords.filter(w=>!term||rwNorm(w.n+' '+w.en+' '+w.alias+' '+w.r+' '+w.k+' '+w.allowedBase).includes(term)).map(w=>'<option value="'+esc(w.en)+'">'+esc(w.n+' · '+w.en)+'</option>').join('');
 }
 let recipeQuery='', selectedRecipe='';
 export function updateRecipeQuery(q){recipeQuery=String(q);const select=document.querySelector('#recipe-picker');if(select){select.innerHTML=recipeChoices(recipeQuery);if([...select.options].some(o=>o.value===selectedRecipe))select.value=selectedRecipe;else selectedRecipe=select.value;document.querySelector('[data-add-recipe]').disabled=!select.value}}

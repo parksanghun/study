@@ -18,3 +18,18 @@ Object.assign(imgs,{
   "item:renewed-flame-rift": "./src/art/triple-renewed-flame-rift.webp",
   "item:defenders-fire": "./src/art/triple-defenders-fire.webp"
 });
+
+// Real in-game representative base artwork (runewords have no unique base sprite).
+import {completeRunewords} from './runeword-catalog.js?v=full-runes-20270101';
+imgs['base:claws']='./src/art/runeword-claws.webp';
+imgs['base:knife']='./src/art/runeword-knife.webp';
+for (const w of completeRunewords) {
+ const key='rw:'+w.en;
+ if(imgs[key])continue;
+ const base=w.allowedBase;
+ const exemplar=base.includes('투구')?'rw:Lore':base.includes('갑옷')?'rw:Fortitude':base.includes('방패')?'rw:Spirit':
+ base.includes('활·쇠뇌')?'rw:Faith':base.includes('지팡이')?'rw:Leaf':
+ base.includes('암살자 클러')?'base:claws':base.includes('마법봉')?'item:deaths-web':base.includes('셉터')?'item:griswolds-redemption':base.includes('미늘창')?'rw:Insight':base.includes('단검')?'base:knife':base.includes('검')?'rw:Grief':
+ base.includes('도끼')?'rw:Beast':base.includes('망치')||base.includes('철퇴')?'rw:Black':base.includes('무기')?'rw:Grief':null;
+ if(exemplar&&imgs[exemplar])imgs[key]=imgs[exemplar];
+}

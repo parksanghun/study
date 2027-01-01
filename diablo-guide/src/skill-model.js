@@ -1,6 +1,6 @@
-import {triplePlans} from './triple-guide.js?v=party-tabs-20270101';
-import {bowPoints,bowBindPoints} from './bow-guide.js?v=party-tabs-20270101';
-import {hybridPoints} from './hybrid-guide.js?v=party-tabs-20270101';
+import {triplePlans} from './triple-guide.js?v=full-runes-20270101';
+import {bowPoints,bowBindPoints} from './bow-guide.js?v=full-runes-20270101';
+import {hybridPoints} from './hybrid-guide.js?v=full-runes-20270101';
 import {skillClasses} from './skill-data.js';
 export const maxLevel=99;
 export const allQuests=511;

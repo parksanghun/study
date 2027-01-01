@@ -1,8 +1,8 @@
-import {triplePlans} from './triple-guide.js?v=party-tabs-20270101';
-import {synergyRows} from './skill-synergy.js?v=party-tabs-20270101';
+import {triplePlans} from './triple-guide.js?v=full-runes-20270101';
+import {synergyRows} from './skill-synergy.js?v=full-runes-20270101';
 import {imgs,skillArt} from "./icons.js";
 import {skillClasses} from './skill-data.js';
-import {blank,valid,spent,budget,cap,questPoints,questValue,reason,change,planInvestment,encodePlan,decodePlan,turretPreset,hybridPreset,bowPreset,partyPreset} from './skill-model.js?v=party-tabs-20270101';
+import {blank,valid,spent,budget,cap,questPoints,questValue,reason,change,planInvestment,encodePlan,decodePlan,turretPreset,hybridPreset,bowPreset,partyPreset} from './skill-model.js?v=full-runes-20270101';
 import {MAX_BUILDS,normalizeBonus,clonePlan,cleanLibrary,makeRecord,minimumLevel,breakdown,comparePlans,formatPlan} from './skill-library.js?v=skill-studio-20261228';
 const storageKey='hell-archive-skill-plans-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
